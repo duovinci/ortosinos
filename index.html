@@ -108,7 +108,9 @@
   .nav-item:hover { background: var(--line-soft); color: var(--ink); }
   .nav-item.active { background: var(--pine); color: #fff; }
   .nav-item .ic { width: 18px; height: 18px; flex-shrink: 0; }
-  .side-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line-soft); }
+  .side-foot { margin-top: 2px; padding-top: 14px; border-top: 1px solid var(--line-soft); }
+  .nav-bottom { margin-top: auto; }
+  @media (max-width: 920px){ .nav-bottom { display: contents; } }
   .user-chip { display: flex; align-items: center; gap: 10px; padding: 8px 10px; font-size: 13px; color: var(--ink-soft); }
   .user-av { width: 30px; height: 30px; border-radius: 50%; background: var(--clay); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; }
   .logout-btn { font-size: 12.5px; color: var(--ink-faint); padding: 6px 10px; }
@@ -263,7 +265,7 @@
       radial-gradient(1200px 600px at 100% -5%, rgba(31,93,76,.05), transparent 60%),
       radial-gradient(900px 500px at -5% 105%, rgba(194,112,61,.05), transparent 55%),
       var(--paper); }
-  .side { background: linear-gradient(180deg, #ffffff 0%, #fdfcf9 100%); box-shadow: 1px 0 0 var(--line), 4px 0 24px rgba(20,32,28,.03); }
+  .side { background: var(--side); box-shadow: 1px 0 0 var(--line), 4px 0 24px rgba(20,32,28,.03); }
   .nav-item { position: relative; }
   .nav-item.active { box-shadow: 0 6px 16px rgba(31,93,76,.28); }
   .nav-item.active::before { content: ''; position: absolute; left: -14px; top: 50%; transform: translateY(-50%); width: 3px; height: 20px; border-radius: 0 3px 3px 0; background: var(--clay); }
@@ -470,6 +472,15 @@
   .ai-input button { width:40px; flex-shrink:0; background:var(--pine); color:#fff; border-radius:10px; display:flex; align-items:center; justify-content:center; }
   .ai-input button:disabled { opacity:.5; }
   @media (max-width:920px){ .ai-fab{ bottom:calc(82px + env(safe-area-inset-bottom,0px)); } .ai-panel{ bottom:calc(144px + env(safe-area-inset-bottom,0px)); height:62vh; } }
+
+  /* AUTOCOMPLETE DE PACIENTE */
+  .ac-wrap { position: relative; }
+  .ac-list { position: absolute; top: calc(100% + 4px); left: 0; right: 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); z-index: 8; overflow: hidden; max-height: 230px; overflow-y: auto; }
+  .ac-item { display: flex; flex-direction: column; gap: 1px; padding: 9px 13px; cursor: pointer; border-bottom: 1px solid var(--line-soft); }
+  .ac-item:last-child { border-bottom: none; }
+  .ac-item:hover { background: var(--line-soft); }
+  .ac-item b { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .ac-item small { font-size: 11.5px; color: var(--ink-faint); }
 </style>
 </head>
 <body>
@@ -982,8 +993,10 @@ function App({ user, onLogout }) {
         <button className={'nav-item'+(viewAtual==='calendario'?' active':'')} onClick={()=>setView('calendario')}>{Ic.cal}<span>{ehMedico?'Minha agenda':'Calendário'}</span></button>
         <button className={'nav-item'+(viewAtual==='pacientes'?' active':'')} onClick={()=>setView('pacientes')}>{Ic.users}<span>{ehMedico?'Meus pacientes':'Pacientes'}</span></button>
         {!ehMedico && <button className={'nav-item'+(viewAtual==='relatorios'?' active':'')} onClick={()=>setView('relatorios')}>{Ic.chart}<span>Relatórios</span></button>}
-        <button className={'nav-item'+(viewAtual==='novidades'?' active':'')} onClick={()=>{ setView('novidades'); marcarNovidades(); }}>{Ic.spark}<span>Atualizações</span>{!novSeen && <span className="nav-dot"></span>}</button>
-        <button className={'nav-item'+(viewAtual==='config'?' active':'')} onClick={()=>setView('config')}>{Ic.cog}<span>Configurações</span></button>
+        <div className="nav-bottom">
+          <button className={'nav-item'+(viewAtual==='novidades'?' active':'')} onClick={()=>{ setView('novidades'); marcarNovidades(); }}>{Ic.spark}<span>Atualizações</span>{!novSeen && <span className="nav-dot"></span>}</button>
+          <button className={'nav-item'+(viewAtual==='config'?' active':'')} onClick={()=>setView('config')}>{Ic.cog}<span>Configurações</span></button>
+        </div>
         <div className="side-foot">
           <ThemeToggle />
           <div className="user-chip"><div className="user-av">{iniciais(user.nome)}</div><span className="uc-txt">{user.nome}</span></div>
@@ -1001,7 +1014,7 @@ function App({ user, onLogout }) {
           <Pacientes pacientes={ehMedico?pacientesMed:pacientes} atend={ehMedico?agendMed:atend} agend={agend} medicos={medicos} readOnly={ehMedico} onNovo={()=>setModal({type:'paciente'})} onEdit={(p)=>setModal({type:'paciente', paciente:p})} />
         )}
       </main>
-      {modal?.type==='agendar' && <ModalAgendar medicos={medicos} agend={agend} user={user} base={modal} onClose={()=>setModal(null)} onSave={salvarAgendamento} onCancelar={cancelarAgendamento} />}
+      {modal?.type==='agendar' && <ModalAgendar medicos={medicos} agend={agend} pacientes={pacientes} user={user} base={modal} onClose={()=>setModal(null)} onSave={salvarAgendamento} onCancelar={cancelarAgendamento} />}
       {modal?.type==='paciente' && <ModalPaciente base={modal} agend={agend} medById={medById} readOnly={ehMedico} onClose={()=>setModal(null)} onSave={salvarPaciente} />}
       {modal?.type==='consulta' && <ModalConsulta ev={modal.evento} medById={medById} onClose={()=>setModal(null)} />}
       {modal?.type==='detalhes' && <ModalDetalhes a={modal.atend} cols={cols} medicos={medicos} medById={medById} statusBot={statusPorNumero[modal.atend.numero_whatsapp]} onAlternarBot={alternarBot} onClose={()=>setModal(null)} onSalvar={salvarAtendimento} onExcluir={excluirAtendimento} onAgendar={(a)=>setModal({type:'agendar', atend:a})} />}
@@ -1673,7 +1686,7 @@ function ModalDetalhes({ a, cols, medicos, medById, statusBot, onAlternarBot, on
 }
 
 // ---------- MODAL AGENDAR ----------
-function ModalAgendar({ medicos, agend, user, base, onClose, onSave, onCancelar }) {
+function ModalAgendar({ medicos, agend, pacientes, user, base, onClose, onSave, onCancelar }) {
   const pre = base.atend;        // lead da triagem
   const ev = base.evento;        // agendamento existente (edicao)
   const editando = !!ev;
@@ -1687,7 +1700,27 @@ function ModalAgendar({ medicos, agend, user, base, onClose, onSave, onCancelar 
   const [obs, setObs] = useState(ev?.observacao || '');
   const [secretaria, setSecretaria] = useState(ev?.secretaria || user?.nome || '');
   const [aviso, setAviso] = useState('');
+  const [sugAberta, setSugAberta] = useState(false);
   const origem = ev ? ev.origem : (pre ? 'triagem' : 'ligacao');
+
+  const normal = s => (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+  const sugestoes = useMemo(() => {
+    const q = normal(nome);
+    if (q.length < 2) return [];
+    const vistos = new Set(); const out = [];
+    for (const p of (pacientes||[])) {
+      if (!p.nome) continue;
+      const nn = normal(p.nome);
+      if (nn === q) continue;
+      if (nn.includes(q)) {
+        const k = nn + '|' + (p.numero_whatsapp||'');
+        if (vistos.has(k)) continue; vistos.add(k);
+        out.push(p); if (out.length >= 6) break;
+      }
+    }
+    return out;
+  }, [nome, pacientes]);
+  function escolherPac(p){ setNome(p.nome); if(!tel && p.numero_whatsapp) setTel(p.numero_whatsapp); setSugAberta(false); setAviso(''); }
 
   // Detecta sobreposicao de horario no mesmo medico
   function achaConflito(inicio, fim){
@@ -1752,7 +1785,21 @@ function ModalAgendar({ medicos, agend, user, base, onClose, onSave, onCancelar 
               {aviso}
             </div>
           )}
-          <div className="field"><label>Nome do paciente</label><input value={nome} onChange={e=>{setNome(e.target.value);setAviso('');}} placeholder="Nome completo" /></div>
+          <div className="field"><label>Nome do paciente</label>
+            <div className="ac-wrap">
+              <input value={nome} onChange={e=>{setNome(e.target.value);setAviso('');setSugAberta(true);}} onFocus={()=>setSugAberta(true)} onBlur={()=>setTimeout(()=>setSugAberta(false),150)} placeholder="Digite para buscar ou cadastrar um novo" autoComplete="off" />
+              {sugAberta && sugestoes.length>0 && (
+                <div className="ac-list">
+                  {sugestoes.map((p,i)=>(
+                    <div className="ac-item" key={i} onMouseDown={(e)=>{e.preventDefault(); escolherPac(p);}}>
+                      <b>{p.nome}</b>
+                      <small>{[p.numero_whatsapp, p.convenio==='convenio'?'Convênio':(p.convenio==='particular'?'Particular':null)].filter(Boolean).join(' · ') || 'Paciente cadastrado'}</small>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
           <div className="field"><label>Médico</label>
             <select value={medId} onChange={e=>{setMedId(e.target.value);setAviso('');}}>{medicos.map(m=><option key={m.id} value={m.id}>{m.nome}</option>)}</select>
           </div>
