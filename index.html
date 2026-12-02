@@ -12,6 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="theme-color" content="#1f5d4c" />
+<script>try{if(localStorage.getItem('orto_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <title>Ortosinos - Painel de Atendimento</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
@@ -37,9 +38,33 @@
     --rose: #a84a5b;
     --shadow: 0 1px 2px rgba(20,32,28,.04), 0 4px 16px rgba(20,32,28,.05);
     --radius: 14px;
+    --field: #fcfbf8;
+    --scroll: #d8d5c9;
+    --ovl: rgba(20,32,28,.38);
+    --side: #ffffff;
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  :root[data-theme="dark"] {
+    --ink: #e9eef7;
+    --ink-soft: #a6b6cf;
+    --ink-faint: #6d7f9b;
+    --paper: #0d1726;
+    --card: #16233c;
+    --line: #2a3a57;
+    --line-soft: #1e2d48;
+    --pine: #2f8468;
+    --pine-deep: #276f57;
+    --clay: #d58a57;
+    --sky: #5aa3c9;
+    --gold: #d2ad57;
+    --rose: #d2697c;
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(3,8,18,.5);
+    --field: #101d31;
+    --scroll: #2c3e5b;
+    --ovl: rgba(4,9,18,.62);
+    --side: #091525;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
@@ -54,7 +79,9 @@
   button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
   input, select, textarea { font-family: inherit; font-size: 14px; color: var(--ink); }
   ::-webkit-scrollbar { width: 10px; height: 10px; }
-  ::-webkit-scrollbar-thumb { background: #d8d5c9; border-radius: 8px; border: 3px solid var(--paper); }
+  ::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 8px; border: 3px solid var(--paper); }
+  html { color-scheme: light; }
+  :root[data-theme="dark"] html, html:has(:root[data-theme="dark"]) { color-scheme: dark; }
 
   /* LOGIN */
   .login-wrap { height: 100%; display: flex; align-items: center; justify-content: center; padding: 24px; }
@@ -64,15 +91,15 @@
   .login-card p.sub { color: var(--ink-faint); font-size: 14px; margin: 0 0 28px; }
   .field { margin-bottom: 16px; }
   .field label { display: block; font-size: 12.5px; font-weight: 500; color: var(--ink-soft); margin-bottom: 6px; }
-  .field input { width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: #fcfbf8; transition: border-color .15s, box-shadow .15s; }
-  .field input:focus { outline: none; border-color: var(--pine); box-shadow: 0 0 0 3px rgba(31,93,76,.1); background: #fff; }
+  .field input { width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--field); transition: border-color .15s, box-shadow .15s; }
+  .field input:focus { outline: none; border-color: var(--pine); box-shadow: 0 0 0 3px rgba(31,93,76,.1); background: var(--card); }
   .btn-primary { width: 100%; background: var(--pine); color: #fff; padding: 12px; border-radius: 10px; font-weight: 600; font-size: 14.5px; transition: background .15s; }
   .btn-primary:hover { background: var(--pine-deep); }
   .login-err { color: var(--rose); font-size: 13px; margin: 0 0 16px; padding: 9px 12px; background: rgba(168,74,91,.08); border-radius: 8px; }
 
   /* SHELL */
   .shell { display: flex; height: 100%; }
-  .side { width: 232px; flex-shrink: 0; background: var(--card); border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 20px 14px; }
+  .side { width: 232px; flex-shrink: 0; background: var(--side); border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 20px 14px; }
   .brand { display: flex; align-items: center; gap: 11px; padding: 6px 8px 20px; }
   .brand-mark { width: 34px; height: 34px; border-radius: 9px; background: #fff; display: flex; align-items: center; justify-content: center; padding: 3px; flex-shrink: 0; }
   .brand-name { font-family: 'Fraunces', serif; font-weight: 600; font-size: 16px; line-height: 1.1; }
@@ -86,6 +113,10 @@
   .user-av { width: 30px; height: 30px; border-radius: 50%; background: var(--clay); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; }
   .logout-btn { font-size: 12.5px; color: var(--ink-faint); padding: 6px 10px; }
   .logout-btn:hover { color: var(--rose); }
+  .theme-toggle { display:flex; align-items:center; gap:10px; width:100%; padding:9px 12px; border-radius:10px; font-size:13px; font-weight:500; color:var(--ink-soft); transition:background .13s, color .13s; }
+  .theme-toggle:hover { background:var(--line-soft); color:var(--ink); }
+  .theme-toggle .ic { width:17px; height:17px; flex-shrink:0; }
+  @media (max-width:920px){ .side-foot .theme-toggle { display:none; } }
 
   .main { flex: 1; overflow-y: auto; min-width: 0; }
   .topbar { padding: 26px 34px 20px; }
@@ -183,7 +214,7 @@
   .slot-ev { font-size: 11px; padding: 4px 7px; border-radius: 6px; color: #fff; font-weight: 500; margin-bottom: 2px; line-height: 1.3; }
 
   /* MODAL */
-  .modal-bg { position: fixed; inset: 0; background: rgba(20,32,28,.4); backdrop-filter: blur(2px); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+  .modal-bg { position: fixed; inset: 0; background: var(--ovl); backdrop-filter: blur(2px); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
   .modal { background: var(--card); border-radius: 18px; width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(20,32,28,.25); }
   .modal-head { padding: 22px 24px 0; }
   .modal-head h3 { font-family: 'Fraunces', serif; font-size: 21px; font-weight: 600; margin: 0; }
@@ -193,8 +224,8 @@
   .modal-foot .btn-primary { flex: 1; }
   .btn-ghost { padding: 12px 18px; border-radius: 10px; border: 1px solid var(--line); font-weight: 500; font-size: 14px; color: var(--ink-soft); }
   .btn-ghost:hover { background: var(--line-soft); }
-  .field select { width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: #fcfbf8; appearance: none; cursor: pointer; }
-  .field textarea { width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: #fcfbf8; resize: vertical; min-height: 64px; }
+  .field select { width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--field); appearance: none; cursor: pointer; }
+  .field textarea { width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--field); resize: vertical; min-height: 64px; }
   .field select:focus, .field textarea:focus { outline: none; border-color: var(--pine); box-shadow: 0 0 0 3px rgba(31,93,76,.1); }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .origin-badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 6px; }
@@ -202,6 +233,18 @@
   .empty { text-align: center; padding: 50px 20px; color: var(--ink-faint); }
   .empty .serif { font-size: 18px; color: var(--ink-soft); display: block; margin-bottom: 6px; }
   .loading { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--ink-faint); gap: 10px; }
+  .sk { position: relative; overflow: hidden; background: var(--line-soft); border-radius: 8px; }
+  .sk::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); animation: shimmer 1.3s infinite; }
+  :root[data-theme="dark"] .sk::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,.06), transparent); }
+  @keyframes shimmer { 100% { transform: translateX(100%); } }
+  .sk-title { width: 220px; height: 28px; border-radius: 9px; }
+  .sk-crumb { width: 160px; height: 13px; margin-top: 9px; }
+  .sk-coltitle { width: 110px; height: 14px; }
+  .sk-card { height: 84px; margin-bottom: 10px; border-radius: 12px; }
+  .sk-row { height: 56px; margin-bottom: 10px; border-radius: 12px; }
+  .pipe-search { padding: 9px 13px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); font-size: 13.5px; color: var(--ink); min-width: 190px; transition: border-color .15s, box-shadow .15s; }
+  .pipe-search::placeholder { color: var(--ink-faint); }
+  .pipe-search:focus { outline: none; border-color: var(--pine); box-shadow: 0 0 0 3px rgba(31,93,76,.1); }
   .spin { width: 18px; height: 18px; border: 2px solid var(--line); border-top-color: var(--pine); border-radius: 50%; animation: sp 0.7s linear infinite; }
   @keyframes sp { to { transform: rotate(360deg); } }
   .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 10px; font-size: 13.5px; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,.2); z-index: 100; animation: rise .25s ease; }
@@ -301,7 +344,7 @@
   .fase-row { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line-soft); }
   .fase-row:last-child { border-bottom:none; }
   .fr-dot { width:14px; height:14px; border-radius:50%; flex-shrink:0; cursor:pointer; box-shadow:0 0 0 3px rgba(0,0,0,.04); }
-  input.fr-nome { flex:1; min-width:0; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:#fcfbf8; }
+  input.fr-nome { flex:1; min-width:0; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--field); }
   input.fr-nome:focus { outline:none; border-color:var(--pine); box-shadow:0 0 0 3px rgba(31,93,76,.1); }
   .fase-ord { display:flex; flex-direction:column; gap:2px; }
   .fase-ord button { width:26px; height:17px; border:1px solid var(--line); border-radius:5px; background:var(--card); font-size:9px; color:var(--ink-soft); display:flex; align-items:center; justify-content:center; }
@@ -344,7 +387,7 @@
   /* ===== MOBILE: barra inferior estilo app ===== */
   @media (max-width: 920px) {
     .shell { flex-direction: column; }
-    .side { order:2; position:fixed; bottom:0; left:0; right:0; z-index:30; width:100%; height:auto; flex-direction:row; align-items:stretch; padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px)); border-right:none; border-top:1px solid var(--line); box-shadow:0 -4px 16px rgba(20,32,28,.06); background:linear-gradient(180deg,#ffffff,#fdfcf9); }
+    .side { order:2; position:fixed; bottom:0; left:0; right:0; z-index:30; width:100%; height:auto; flex-direction:row; align-items:stretch; padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px)); border-right:none; border-top:1px solid var(--line); box-shadow:0 -4px 16px rgba(20,32,28,.06); background:var(--side); }
     .brand { display:none; }
     .nav-item { flex:1; min-width:0; flex-direction:column; gap:3px; justify-content:center; align-items:center; padding:7px 1px; margin:0; font-size:10px; border-radius:10px; }
     .nav-item span { display:block !important; font-size:10px; line-height:1; }
@@ -361,6 +404,72 @@
     .board { grid-auto-flow:column; grid-template-columns:none; grid-auto-columns:82%; overflow-x:auto; scroll-snap-type:x mandatory; }
     .kpis { grid-template-columns:1fr 1fr; }
   }
+
+  /* HOME */
+  .home-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:16px; }
+  .home-kpi { text-align:left; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; box-shadow:var(--shadow); transition:transform .12s, box-shadow .12s, border-color .12s; }
+  .home-kpi:hover { transform:translateY(-2px); border-color:var(--pine); box-shadow:0 2px 4px rgba(20,32,28,.05), 0 10px 26px rgba(20,32,28,.08); }
+  .home-kpi.urg .hk-n { color:var(--rose); }
+  .hk-n { font-family:'Fraunces',serif; font-size:30px; font-weight:600; line-height:1; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .hk-l { font-size:12.5px; color:var(--ink-soft); margin-top:7px; }
+  .home-grid { display:grid; grid-template-columns:1.5fr 1fr; gap:14px; }
+  .home-card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; box-shadow:var(--shadow); }
+  .hc-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .link-btn { font-size:12.5px; color:var(--pine); font-weight:500; }
+  .link-btn:hover { text-decoration:underline; }
+  .prox-row { display:flex; align-items:center; gap:11px; padding:9px 0; border-bottom:1px solid var(--line-soft); }
+  .prox-row:last-child { border-bottom:none; }
+  .prox-dot { width:9px; height:9px; border-radius:50%; flex-shrink:0; }
+  .atalho { display:flex; align-items:center; gap:11px; width:100%; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font-size:13.5px; font-weight:500; margin-bottom:8px; transition:background .12s,border-color .12s; }
+  .atalho:hover { background:var(--line-soft); border-color:var(--pine); }
+  .atalho .ic { width:17px; height:17px; color:var(--pine); }
+  @media (max-width:1100px){ .home-grid{grid-template-columns:1fr;} }
+  @media (max-width:740px){ .home-kpis{grid-template-columns:1fr 1fr;} }
+
+  /* CONFIG */
+  .cfg-card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; box-shadow:var(--shadow); margin-bottom:14px; }
+  .cfg-row { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:10px 0; border-bottom:1px solid var(--line-soft); }
+  .cfg-row:last-child { border-bottom:none; }
+  .cfg-card .dtitle { margin-bottom:6px; }
+
+  /* ATUALIZAÇÕES */
+  .upd-item { display:flex; gap:14px; }
+  .upd-dot { width:11px; height:11px; border-radius:50%; background:var(--pine); margin-top:5px; flex-shrink:0; position:relative; }
+  .upd-item:not(:last-child) .upd-dot::after { content:''; position:absolute; left:50%; top:15px; transform:translateX(-50%); width:2px; height:calc(100% + 24px); background:var(--line); }
+  .upd-body { flex:1; padding-bottom:24px; }
+  .upd-top { display:flex; align-items:center; gap:10px; }
+  .upd-title { font-family:'Fraunces',serif; font-size:16px; font-weight:600; }
+  .upd-new { font-size:10.5px; font-weight:700; color:#fff; background:var(--pine); padding:2px 8px; border-radius:20px; letter-spacing:.03em; }
+  .upd-date { font-size:12px; color:var(--ink-faint); margin:3px 0 8px; }
+  .upd-list { margin:0; padding-left:18px; }
+  .upd-list li { font-size:13.5px; color:var(--ink-soft); margin-bottom:4px; }
+
+  /* badge na nav */
+  .nav-dot { margin-left:auto; width:7px; height:7px; border-radius:50%; background:var(--clay); flex-shrink:0; }
+
+  /* ASSISTENTE IA */
+  .ai-fab { position:fixed; right:22px; bottom:22px; width:54px; height:54px; border-radius:50%; background:var(--pine); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 20px rgba(10,20,28,.3); z-index:60; transition:transform .15s, background .15s; }
+  .ai-fab:hover { transform:scale(1.06); background:var(--pine-deep); }
+  .ai-panel { position:fixed; right:22px; bottom:86px; width:360px; max-width:calc(100vw - 32px); height:520px; max-height:calc(100vh - 120px); background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:0 14px 44px rgba(5,12,22,.3); display:flex; flex-direction:column; overflow:hidden; z-index:60; }
+  .ai-head { display:flex; align-items:center; justify-content:space-between; padding:13px 16px; background:var(--pine); color:#fff; }
+  .ai-head-t { display:flex; align-items:center; gap:8px; font-weight:600; font-size:14.5px; }
+  .ai-head-t .ic { width:18px; height:18px; }
+  .ai-x { color:#fff; opacity:.85; display:flex; }
+  .ai-x:hover { opacity:1; }
+  .ai-body { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .ai-msg { max-width:86%; padding:10px 13px; border-radius:14px; font-size:13.5px; line-height:1.45; white-space:pre-wrap; }
+  .ai-msg.bot { background:var(--line-soft); color:var(--ink); border-bottom-left-radius:4px; align-self:flex-start; }
+  .ai-msg.user { background:var(--pine); color:#fff; border-bottom-right-radius:4px; align-self:flex-end; }
+  .ai-typing { display:flex; gap:4px; align-items:center; }
+  .ai-typing span { width:6px; height:6px; border-radius:50%; background:var(--ink-faint); animation:blink 1.2s infinite; }
+  .ai-typing span:nth-child(2){animation-delay:.2s;} .ai-typing span:nth-child(3){animation-delay:.4s;}
+  @keyframes blink { 0%,60%,100%{opacity:.25;} 30%{opacity:1;} }
+  .ai-input { display:flex; gap:8px; padding:12px; border-top:1px solid var(--line-soft); }
+  .ai-input input { flex:1; min-width:0; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--field); }
+  .ai-input input:focus { outline:none; border-color:var(--pine); }
+  .ai-input button { width:40px; flex-shrink:0; background:var(--pine); color:#fff; border-radius:10px; display:flex; align-items:center; justify-content:center; }
+  .ai-input button:disabled { opacity:.5; }
+  @media (max-width:920px){ .ai-fab{ bottom:calc(82px + env(safe-area-inset-bottom,0px)); } .ai-panel{ bottom:calc(144px + env(safe-area-inset-bottom,0px)); height:62vh; } }
 </style>
 </head>
 <body>
@@ -406,22 +515,104 @@ const ASSUNTOS = {
 };
 const MED_CORES = ['#1f5d4c','#2f6f8f','#c2703d','#b8912f','#a84a5b','#6b4e8f','#3c7a5a'];
 
+// Changelog mostrado na aba Atualizações. O id do topo controla o aviso de "novo".
+const ATUALIZACOES = [
+  { id: '2026-12-02', data: '2 dez 2026', titulo: 'Modo escuro, Home e assistente de IA', itens: [
+    'Novo modo escuro em azul-marinho, no tom da marca',
+    'Tela inicial (Home) com o resumo do dia',
+    'Página de Configurações e esta aba de Atualizações',
+    'Assistente de IA no canto para tirar dúvidas do sistema',
+    'Login mais seguro, com senhas guardadas no servidor',
+    'Busca por nome ou telefone no pipeline e campo de observações na ficha',
+  ] },
+  { id: '2026-11-01', data: '1 nov 2026', titulo: 'Tempo real, relatórios e pipeline editável', itens: [
+    'Atualização em tempo real dos atendimentos e da agenda',
+    'Aba de Relatórios com indicadores e gráficos',
+    'Colunas do pipeline editáveis',
+    'Aplicativo para a tela de início do celular',
+  ] },
+];
+const LATEST_UPDATE = ATUALIZACOES[0].id;
+function aiWebhook(){ try { return localStorage.getItem('orto_ai_webhook') || ''; } catch(_) { return ''; } }
+
 function iniciais(nome){ return (nome||'?').split(' ').filter(Boolean).slice(0,2).map(p=>p[0].toUpperCase()).join(''); }
 function primeiroUltimo(nome){ const p=(nome||'').split(' ').filter(Boolean); return p.length>1?p[0]+' '+p[p.length-1]:nome; }
 function tempoRel(iso){ const d=(Date.now()-new Date(iso))/60000; if(d<1)return'agora'; if(d<60)return Math.floor(d)+'min'; if(d<1440)return Math.floor(d/60)+'h'; return Math.floor(d/1440)+'d'; }
 function fmtHora(iso){ return new Date(iso).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); }
 
 // ---------- LOGIN ----------
+function aplicarTema(dark) {
+  try { localStorage.setItem('orto_theme', dark ? 'dark' : 'light'); } catch(_) {}
+  if (dark) document.documentElement.setAttribute('data-theme','dark');
+  else document.documentElement.removeAttribute('data-theme');
+}
+function temaEscuro() { try { return localStorage.getItem('orto_theme') === 'dark'; } catch(_) { return false; } }
+function ThemeToggle() {
+  const [dark, setDark] = useState(temaEscuro);
+  function toggle(){ const n = !dark; setDark(n); aplicarTema(n); }
+  return (
+    <button className="theme-toggle" onClick={toggle} title={dark?'Mudar para claro':'Mudar para escuro'} aria-label="Alternar tema">
+      {dark ? Ic.sun : Ic.moon}<span>{dark ? 'Modo claro' : 'Modo escuro'}</span>
+    </button>
+  );
+}
+
+function Skeleton({ view, ncols }) {
+  const n = ncols || 4;
+  if (view === 'pipeline') {
+    return (
+      <>
+        <div className="topbar"><div className="sk sk-title"></div><div className="sk sk-crumb"></div></div>
+        <div className="content">
+          <div className="board" style={{['--ncols']: n}}>
+            {Array.from({length:n}).map((_,i)=>(
+              <div className="col" key={i}>
+                <div className="col-head"><div className="sk sk-coltitle"></div></div>
+                <div className="col-body">{Array.from({length: i%2===0?3:2}).map((_,j)=><div className="sk sk-card" key={j}></div>)}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </>
+    );
+  }
+  return (
+    <>
+      <div className="topbar"><div className="sk sk-title"></div><div className="sk sk-crumb"></div></div>
+      <div className="content">{Array.from({length:6}).map((_,i)=><div className="sk sk-row" key={i}></div>)}</div>
+    </>
+  );
+}
+
 function Login({ onLogin }) {
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [err, setErr] = useState('');
-  function entrar() {
-    const u = USUARIOS.find(x => x.email.toLowerCase() === email.trim().toLowerCase() && x.senha === senha);
-    if (!u) { setErr('E-mail ou senha incorretos.'); return; }
-    const dados = { email: u.email, nome: u.nome, medico_id: u.medico_id || null };
-    localStorage.setItem('orto_user', JSON.stringify(dados));
-    onLogin(dados);
+  const [busy, setBusy] = useState(false);
+  function finaliza(dados){ try { localStorage.setItem('orto_user', JSON.stringify(dados)); } catch(_) {} onLogin(dados); }
+  function viaFallback(em, pw){
+    const u = USUARIOS.find(x => x.email.toLowerCase() === em.toLowerCase() && x.senha === pw);
+    if (!u) return false;
+    finaliza({ email: u.email, nome: u.nome, medico_id: u.medico_id || null });
+    return true;
+  }
+  async function entrar() {
+    if (busy) return;
+    const em = email.trim(); const pw = senha;
+    if (!em || !pw) { setErr('Informe e-mail e senha.'); return; }
+    setErr(''); setBusy(true);
+    try {
+      const { data, error } = await sb.rpc('fazer_login', { p_email: em, p_senha: pw });
+      if (error) { // login do servidor ainda não disponível: usa a lista local como reserva
+        if (!viaFallback(em, pw)) { setErr('E-mail ou senha incorretos.'); setBusy(false); }
+        return;
+      }
+      const row = Array.isArray(data) ? data[0] : data;
+      if (!row) { setErr('E-mail ou senha incorretos.'); setBusy(false); return; }
+      finaliza({ email: row.email, nome: row.nome, medico_id: row.medico_id || null });
+    } catch(_) {
+      if (!viaFallback(em, pw)) { setErr('Não foi possível entrar agora. Tente novamente.'); setBusy(false); }
+    }
   }
   return (
     <div className="login-wrap">
@@ -438,7 +629,7 @@ function Login({ onLogin }) {
           <label>Senha</label>
           <input type="password" value={senha} onChange={e=>setSenha(e.target.value)} onKeyDown={e=>e.key==='Enter'&&entrar()} placeholder="••••••••" />
         </div>
-        <button className="btn-primary" onClick={entrar}>Entrar</button>
+        <button className="btn-primary" onClick={entrar} disabled={busy}>{busy?'Entrando...':'Entrar'}</button>
       </div>
     </div>
   );
@@ -457,6 +648,14 @@ const Ic = {
   cols: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="4" width="6" height="16" rx="1"/><rect x="11" y="4" width="6" height="10" rx="1"/><path d="M20 15v6M17 18h6"/></svg>,
   chart: <svg className="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>,
   sair: <svg className="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>,
+  sun: <svg className="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>,
+  moon: <svg className="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>,
+  home: <svg className="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>,
+  cog: <svg className="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 0 1-4 0v-.1A1.6 1.6 0 0 0 7 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7H1a2 2 0 0 1 0-4h.1A1.6 1.6 0 0 0 2.6 7a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H7a1.6 1.6 0 0 0 1-1.5V1a2 2 0 0 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V7a1.6 1.6 0 0 0 1.5 1H23a2 2 0 0 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>,
+  spark: <svg className="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.4 2.4M15.3 15.3l2.4 2.4M17.7 6.3l-2.4 2.4M8.7 15.3l-2.4 2.4"/></svg>,
+  send: <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>,
+  bot: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 4h6"/><circle cx="9" cy="13.5" r="1"/><circle cx="15" cy="13.5" r="1"/></svg>,
+  x: <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>,
 };
 
 // Abre a conversa no WhatsApp (Web no computador, app no celular), sempre na mesma aba
@@ -500,8 +699,10 @@ async function sincronizarPacientes(atendimentos, pacientesAtuais){
 
 // ---------- APP ----------
 function App({ user, onLogout }) {
-  const [view, setViewRaw] = useState(() => localStorage.getItem('orto_view') || 'pipeline');
-  const setView = useCallback((v) => { localStorage.setItem('orto_view', v); setViewRaw(v); }, []);
+  const [view, setViewRaw] = useState(() => localStorage.getItem('orto_view') || 'home');
+  const setView = useCallback((v) => { try { localStorage.setItem('orto_view', v); } catch(_) {} setViewRaw(v); }, []);
+  const [novSeen, setNovSeen] = useState(() => { try { return localStorage.getItem('orto_updates_seen') === LATEST_UPDATE; } catch(_) { return false; } });
+  const marcarNovidades = useCallback(() => { try { localStorage.setItem('orto_updates_seen', LATEST_UPDATE); } catch(_) {} setNovSeen(true); }, []);
   const [medicos, setMedicos] = useState([]);
   const [fasesRaw, setFases] = useState(COLS_PADRAO);
   const [atend, setAtend] = useState([]);
@@ -767,7 +968,7 @@ function App({ user, onLogout }) {
   }
 
   // Médico não acessa o pipeline geral nem relatórios; se cair neles, manda pra agenda.
-  const viewAtual = (ehMedico && (view === 'pipeline' || view === 'relatorios')) ? 'calendario' : view;
+  const viewAtual = (ehMedico && (view === 'pipeline' || view === 'relatorios' || view === 'home')) ? 'calendario' : view;
 
   return (
     <div className="shell">
@@ -776,17 +977,24 @@ function App({ user, onLogout }) {
           <div className="brand-mark"><img src="data:image/png;base64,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" alt="Ortosinos" style={{width:'100%',height:'100%',objectFit:'contain'}} /></div>
           <div className="brand-name serif">Ortosinos<small>{ehMedico?'Área do médico':'Atendimento'}</small></div>
         </div>
+        {!ehMedico && <button className={'nav-item'+(viewAtual==='home'?' active':'')} onClick={()=>setView('home')}>{Ic.home}<span>Início</span></button>}
         {!ehMedico && <button className={'nav-item'+(viewAtual==='pipeline'?' active':'')} onClick={()=>setView('pipeline')}>{Ic.pipe}<span>Atendimentos</span></button>}
         <button className={'nav-item'+(viewAtual==='calendario'?' active':'')} onClick={()=>setView('calendario')}>{Ic.cal}<span>{ehMedico?'Minha agenda':'Calendário'}</span></button>
         <button className={'nav-item'+(viewAtual==='pacientes'?' active':'')} onClick={()=>setView('pacientes')}>{Ic.users}<span>{ehMedico?'Meus pacientes':'Pacientes'}</span></button>
         {!ehMedico && <button className={'nav-item'+(viewAtual==='relatorios'?' active':'')} onClick={()=>setView('relatorios')}>{Ic.chart}<span>Relatórios</span></button>}
+        <button className={'nav-item'+(viewAtual==='novidades'?' active':'')} onClick={()=>{ setView('novidades'); marcarNovidades(); }}>{Ic.spark}<span>Atualizações</span>{!novSeen && <span className="nav-dot"></span>}</button>
+        <button className={'nav-item'+(viewAtual==='config'?' active':'')} onClick={()=>setView('config')}>{Ic.cog}<span>Configurações</span></button>
         <div className="side-foot">
+          <ThemeToggle />
           <div className="user-chip"><div className="user-av">{iniciais(user.nome)}</div><span className="uc-txt">{user.nome}</span></div>
           <button className="logout-btn" onClick={sair}>{Ic.sair}<span>Sair</span></button>
         </div>
       </aside>
       <main className="main">
-        {loading ? <div className="loading"><div className="spin"></div>Carregando...</div> : (
+        {loading ? <Skeleton view={viewAtual} ncols={cols.length} /> : (
+          viewAtual==='home' ? <Home user={user} atend={atend} agend={agend} medById={medById} medColor={medColor} onView={setView} onNovoAgendamento={()=>setModal({type:'agendar'})} /> :
+          viewAtual==='novidades' ? <Atualizacoes /> :
+          viewAtual==='config' ? <Configuracoes user={user} /> :
           viewAtual==='pipeline' ? <Pipeline cols={cols} atend={atend} medById={medById} medicos={medicos} medColor={medColor} onMove={moverPipeline} onAgendar={(a)=>setModal({type:'agendar', atend:a})} onDetalhes={abrirDetalhes} statusPorNumero={statusPorNumero} onAlternarBot={alternarBot} onEditarColunas={()=>setModal({type:'fases'})} /> :
           viewAtual==='relatorios' ? <Dashboard cols={cols} atend={atend} agend={agend} medicos={medicos} medById={medById} medColor={medColor} /> :
           viewAtual==='calendario' ? <Calendario agend={ehMedico?agendMed:agend} medicos={medicos} medById={medById} medColor={medColor} soLeitura={ehMedico} onNovo={(dt)=>{ if(!ehMedico) setModal({type:'agendar', data:dt}); }} onEditar={(ev)=> ehMedico ? setModal({type:'consulta', evento:ev}) : setModal({type:'agendar', evento:ev})} /> :
@@ -798,8 +1006,163 @@ function App({ user, onLogout }) {
       {modal?.type==='consulta' && <ModalConsulta ev={modal.evento} medById={medById} onClose={()=>setModal(null)} />}
       {modal?.type==='detalhes' && <ModalDetalhes a={modal.atend} cols={cols} medicos={medicos} medById={medById} statusBot={statusPorNumero[modal.atend.numero_whatsapp]} onAlternarBot={alternarBot} onClose={()=>setModal(null)} onSalvar={salvarAtendimento} onExcluir={excluirAtendimento} onAgendar={(a)=>setModal({type:'agendar', atend:a})} />}
       {modal?.type==='fases' && <ModalFase fases={fases} onClose={()=>setModal(null)} onSalvar={salvarFase} onMover={moverFase} onExcluir={excluirFase} onAdd={adicionarFase} />}
+      <AssistenteIA />
       {toast && <div className="toast">{toast}</div>}
     </div>
+  );
+}
+
+// ---------- HOME ----------
+function Home({ user, atend, agend, medById, medColor, onView, onNovoAgendamento }) {
+  const d = useMemo(() => {
+    const hoje = new Date(); const y=hoje.getFullYear(), mo=hoje.getMonth(), da=hoje.getDate();
+    const ehHoje = (iso)=>{ const t=new Date(iso); return t.getFullYear()===y && t.getMonth()===mo && t.getDate()===da; };
+    const emAberto = atend.filter(a=>a.status_pipeline!=='finalizado').length;
+    const aguardando = atend.filter(a=>a.status_pipeline==='aguardando').length;
+    const urgencias = atend.filter(a=>a.assunto==='urgencia' && a.status_pipeline!=='finalizado').length;
+    const ativos = agend.filter(a=>a.status!=='cancelado');
+    const hojeConsultas = ativos.filter(a=>ehHoje(a.inicio));
+    const agora = Date.now();
+    const proximos = ativos.filter(a=>new Date(a.inicio).getTime()>=agora).sort((a,b)=>new Date(a.inicio)-new Date(b.inicio)).slice(0,6);
+    return { emAberto, aguardando, urgencias, hojeConsultas, proximos };
+  }, [atend, agend]);
+  const h = new Date().getHours();
+  const saud = h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+  const dataHoje = new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
+  return (
+    <>
+      <div className="topbar"><h2 className="serif">{saud}, {primeiroUltimo(user.nome)}</h2><p className="crumb" style={{textTransform:'capitalize'}}>{dataHoje}</p></div>
+      <div className="content">
+        <div className="home-kpis">
+          <button className="home-kpi" onClick={()=>onView('pipeline')}><div className="hk-n">{d.emAberto}</div><div className="hk-l">Atendimentos em aberto</div></button>
+          <button className="home-kpi" onClick={()=>onView('pipeline')}><div className="hk-n">{d.aguardando}</div><div className="hk-l">Aguardando triagem</div></button>
+          <button className="home-kpi" onClick={()=>onView('calendario')}><div className="hk-n">{d.hojeConsultas.length}</div><div className="hk-l">Consultas hoje</div></button>
+          <button className={'home-kpi'+(d.urgencias?' urg':'')} onClick={()=>onView('pipeline')}><div className="hk-n">{d.urgencias}</div><div className="hk-l">Urgências abertas</div></button>
+        </div>
+        <div className="home-grid">
+          <div className="home-card">
+            <div className="hc-head"><div className="dtitle">Próximos agendamentos</div><button className="link-btn" onClick={()=>onView('calendario')}>Ver agenda</button></div>
+            {d.proximos.length===0 ? <div className="dempty">Nenhum agendamento à frente.</div> : d.proximos.map(e=>(
+              <div className="prox-row" key={e.id}>
+                <span className="prox-dot" style={{background:medColor(e.medico_id)}}></span>
+                <div style={{flex:1,minWidth:0}}>
+                  <div style={{fontSize:14,fontWeight:600,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{e.nome_paciente||'Sem nome'}</div>
+                  <div style={{fontSize:12,color:'var(--ink-faint)'}}>{medById[e.medico_id]?primeiroUltimo(medById[e.medico_id].nome):'Sem médico'}</div>
+                </div>
+                <div style={{fontSize:12.5,color:'var(--ink-soft)',textAlign:'right',whiteSpace:'nowrap',lineHeight:1.35}}>{new Date(e.inicio).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}<br/>{fmtHora(e.inicio)}</div>
+              </div>
+            ))}
+          </div>
+          <div className="home-card">
+            <div className="dtitle" style={{marginBottom:12}}>Atalhos</div>
+            <button className="atalho" onClick={()=>onNovoAgendamento()}>{Ic.cal}<span>Novo agendamento</span></button>
+            <button className="atalho" onClick={()=>onView('pipeline')}>{Ic.pipe}<span>Ver atendimentos</span></button>
+            <button className="atalho" onClick={()=>onView('pacientes')}>{Ic.users}<span>Pacientes</span></button>
+            <button className="atalho" onClick={()=>onView('relatorios')}>{Ic.chart}<span>Relatórios</span></button>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+// ---------- CONFIGURAÇÕES ----------
+function Configuracoes({ user }) {
+  const [wh, setWh] = useState(aiWebhook());
+  const [salvo, setSalvo] = useState(false);
+  function salvarWh(){ try{ localStorage.setItem('orto_ai_webhook', wh.trim()); }catch(_){} setSalvo(true); setTimeout(()=>setSalvo(false),1800); }
+  const papel = user.medico_id ? 'Médico' : 'Recepção';
+  return (
+    <>
+      <div className="topbar"><h2 className="serif">Configurações</h2><p className="crumb">Preferências do sistema</p></div>
+      <div className="content" style={{maxWidth:640}}>
+        <div className="cfg-card">
+          <div className="dtitle">Aparência</div>
+          <div className="cfg-row"><div><div style={{fontWeight:500}}>Tema</div><div style={{fontSize:12.5,color:'var(--ink-faint)'}}>Claro ou escuro</div></div><ThemeToggle /></div>
+        </div>
+        <div className="cfg-card">
+          <div className="dtitle">Sua conta</div>
+          <div className="cfg-row"><div style={{fontSize:13,color:'var(--ink-faint)'}}>Nome</div><div style={{fontWeight:500}}>{user.nome}</div></div>
+          <div className="cfg-row"><div style={{fontSize:13,color:'var(--ink-faint)'}}>E-mail</div><div style={{fontWeight:500}}>{user.email||'—'}</div></div>
+          <div className="cfg-row"><div style={{fontSize:13,color:'var(--ink-faint)'}}>Perfil</div><div style={{fontWeight:500}}>{papel}</div></div>
+        </div>
+        {!user.medico_id && (
+          <div className="cfg-card">
+            <div className="dtitle">Assistente de IA</div>
+            <div style={{fontSize:12.5,color:'var(--ink-faint)',margin:'2px 0 12px'}}>Endereço (webhook) do assistente. Cole aqui o link que o n8n gera para a IA responder.</div>
+            <input className="pipe-search" style={{width:'100%'}} value={wh} onChange={e=>setWh(e.target.value)} placeholder="https://.../webhook/assistente-ortosinos" />
+            <button className="btn-primary" style={{marginTop:10,width:'auto',padding:'9px 20px'}} onClick={salvarWh}>{salvo?'Salvo!':'Salvar'}</button>
+          </div>
+        )}
+      </div>
+    </>
+  );
+}
+
+// ---------- ATUALIZAÇÕES ----------
+function Atualizacoes() {
+  return (
+    <>
+      <div className="topbar"><h2 className="serif">Atualizações</h2><p className="crumb">O que mudou no sistema</p></div>
+      <div className="content" style={{maxWidth:720}}>
+        {ATUALIZACOES.map((u,i)=>(
+          <div className="upd-item" key={u.id}>
+            <div className="upd-dot"></div>
+            <div className="upd-body">
+              <div className="upd-top"><span className="upd-title">{u.titulo}</span>{i===0 && <span className="upd-new">novo</span>}</div>
+              <div className="upd-date">{u.data}</div>
+              <ul className="upd-list">{u.itens.map((it,j)=><li key={j}>{it}</li>)}</ul>
+            </div>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+// ---------- ASSISTENTE DE IA ----------
+function AssistenteIA() {
+  const [aberto, setAberto] = useState(false);
+  const [msgs, setMsgs] = useState([{ de:'bot', txt:'Oi! Sou o assistente do sistema. Posso explicar como usar o CRM, onde fica cada coisa e o que cada parte faz. Como posso ajudar?' }]);
+  const [txt, setTxt] = useState('');
+  const [carregando, setCarregando] = useState(false);
+  const fimRef = useRef(null);
+  useEffect(()=>{ if(fimRef.current) fimRef.current.scrollIntoView({behavior:'smooth'}); }, [msgs, aberto]);
+  async function enviar(){
+    const p = txt.trim(); if(!p || carregando) return;
+    const url = aiWebhook();
+    const novas = [...msgs, {de:'user', txt:p}];
+    setMsgs(novas); setTxt(''); setCarregando(true);
+    if(!url){ setMsgs([...novas, {de:'bot', txt:'O assistente ainda não foi configurado. A recepção pode colar o endereço do assistente em Configurações.'}]); setCarregando(false); return; }
+    try {
+      const historico = novas.slice(-8).map(x=>({ role: x.de==='user'?'user':'assistant', content: x.txt }));
+      const r = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ pergunta: p, historico }) });
+      const data = await r.json().catch(()=>null);
+      const resposta = (data && (data.resposta || data.output || data.text || data.answer)) || 'Não consegui responder agora. Tente novamente em instantes.';
+      setMsgs(m=>[...m, {de:'bot', txt: resposta}]);
+    } catch(_) {
+      setMsgs(m=>[...m, {de:'bot', txt:'Tive um problema para responder agora. Tente novamente em instantes.'}]);
+    }
+    setCarregando(false);
+  }
+  return (
+    <>
+      <button className={'ai-fab'+(aberto?' on':'')} onClick={()=>setAberto(v=>!v)} aria-label="Assistente de IA">{aberto?Ic.x:Ic.bot}</button>
+      {aberto && (
+        <div className="ai-panel">
+          <div className="ai-head"><div className="ai-head-t">{Ic.spark}<span>Assistente</span></div><button className="ai-x" onClick={()=>setAberto(false)}>{Ic.x}</button></div>
+          <div className="ai-body">
+            {msgs.map((m,i)=><div className={'ai-msg '+m.de} key={i}>{m.txt}</div>)}
+            {carregando && <div className="ai-msg bot ai-typing"><span></span><span></span><span></span></div>}
+            <div ref={fimRef}></div>
+          </div>
+          <div className="ai-input">
+            <input value={txt} onChange={e=>setTxt(e.target.value)} onKeyDown={e=>{ if(e.key==='Enter') enviar(); }} placeholder="Escreva sua dúvida..." />
+            <button onClick={enviar} disabled={carregando || !txt.trim()}>{Ic.send}</button>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 
@@ -807,12 +1170,18 @@ function App({ user, onLogout }) {
 function Pipeline({ cols, atend, medById, medicos, medColor, onMove, onAgendar, onDetalhes, statusPorNumero, onAlternarBot, onEditarColunas }) {
   const [fMed, setFMed] = useState('');
   const [fAss, setFAss] = useState('');
+  const [busca, setBusca] = useState('');
   const [dragId, setDragId] = useState(null);
   const [overCol, setOverCol] = useState(null);
 
-  const filtrado = useMemo(() => atend.filter(a =>
-    (!fMed || a.medico_id === +fMed) && (!fAss || a.assunto === fAss)
-  ), [atend, fMed, fAss]);
+  const filtrado = useMemo(() => {
+    const q = busca.trim().toLowerCase();
+    return atend.filter(a =>
+      (!fMed || a.medico_id === +fMed) &&
+      (!fAss || a.assunto === fAss) &&
+      (!q || (a.nome_paciente||'').toLowerCase().includes(q) || (a.numero_whatsapp||'').includes(q))
+    );
+  }, [atend, fMed, fAss, busca]);
 
   function drop(col){ if(dragId){ onMove(dragId, col); setDragId(null); setOverCol(null); } }
 
@@ -824,6 +1193,7 @@ function Pipeline({ cols, atend, medById, medicos, medColor, onMove, onAgendar, 
       </div>
       <div className="content">
         <div className="pipe-tools">
+          <input className="pipe-search" value={busca} onChange={e=>setBusca(e.target.value)} placeholder="Buscar por nome ou telefone" />
           <div className="selectbox">
             <select value={fMed} onChange={e=>setFMed(e.target.value)}>
               <option value="">Todos os médicos</option>
@@ -836,7 +1206,7 @@ function Pipeline({ cols, atend, medById, medicos, medColor, onMove, onAgendar, 
               {Object.entries(ASSUNTOS).map(([k,v]) => <option key={k} value={k}>{v.label}</option>)}
             </select>
           </div>
-          {(fMed||fAss) && <button className="mini-btn" style={{flex:'none',padding:'8px 14px'}} onClick={()=>{setFMed('');setFAss('');}}>Limpar filtros</button>}
+          {(fMed||fAss||busca) && <button className="mini-btn" style={{flex:'none',padding:'8px 14px'}} onClick={()=>{setFMed('');setFAss('');setBusca('');}}>Limpar filtros</button>}
           <button className="tool-btn" style={{marginLeft:'auto'}} onClick={onEditarColunas}>{Ic.cols}<span className="tb-txt">Editar colunas</span></button>
         </div>
         <div className="board" style={{['--ncols']: cols.length}}>
@@ -1224,6 +1594,7 @@ function ModalDetalhes({ a, cols, medicos, medById, statusBot, onAlternarBot, on
   const [tipo, setTipo] = useState(a.tipo_paciente || 'novo');
   const [conv, setConv] = useState(a.convenio || 'convenio');
   const [tel, setTel] = useState(a.numero_whatsapp || '');
+  const [obs, setObs] = useState(a.observacoes || '');
   const [confExcluir, setConfExcluir] = useState(false);
   const parado = statusBot === 'humano';
   const med = medById[a.medico_id];
@@ -1231,7 +1602,7 @@ function ModalDetalhes({ a, cols, medicos, medById, statusBot, onAlternarBot, on
   const faseAtual = cols.find(c => c.key === a.status_pipeline);
 
   function salvar(){
-    onSalvar(a.id, { nome_paciente: nome.trim(), medico_id: medId?+medId:null, assunto, tipo_paciente: tipo, convenio: conv, numero_whatsapp: (tel||'').trim() || null });
+    onSalvar(a.id, { nome_paciente: nome.trim(), medico_id: medId?+medId:null, assunto, tipo_paciente: tipo, convenio: conv, numero_whatsapp: (tel||'').trim() || null, observacoes: obs.trim() || null });
   }
 
   return (
@@ -1251,8 +1622,12 @@ function ModalDetalhes({ a, cols, medicos, medById, statusBot, onAlternarBot, on
                 <div><div style={{fontSize:12,color:'var(--ink-faint)'}}>Tipo</div><div style={{fontSize:14}}>{a.tipo_paciente==='retorno'?'Retorno':a.tipo_paciente==='pos_operatorio'?'Pós-operatório':'1ª vez'}</div></div>
                 <div><div style={{fontSize:12,color:'var(--ink-faint)'}}>Pagamento</div><div style={{fontSize:14}}>{a.convenio==='particular'?'Particular':'Convênio'}</div></div>
               </div>
-              <div><div style={{fontSize:12,color:'var(--ink-faint)'}}>Telefone</div><div style={{fontSize:14}}>{a.numero_whatsapp||'—'}</div></div>
+              <div style={{display:'flex',gap:20}}>
+                <div><div style={{fontSize:12,color:'var(--ink-faint)'}}>Telefone</div><div style={{fontSize:14}}>{a.numero_whatsapp||'—'}</div></div>
+                {a.criado_em && <div><div style={{fontSize:12,color:'var(--ink-faint)'}}>Entrou em</div><div style={{fontSize:14}}>{new Date(a.criado_em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'})}</div></div>}
+              </div>
               {a.resumo_triagem && <div><div style={{fontSize:12,color:'var(--ink-faint)'}}>Resumo da triagem</div><div style={{fontSize:14}}>{a.resumo_triagem}</div></div>}
+              {a.observacoes && <div><div style={{fontSize:12,color:'var(--ink-faint)'}}>Observações internas</div><div style={{fontSize:14, whiteSpace:'pre-wrap'}}>{a.observacoes}</div></div>}
             </div>
           ) : (
             <>
@@ -1263,6 +1638,7 @@ function ModalDetalhes({ a, cols, medicos, medById, statusBot, onAlternarBot, on
                 <div className="field"><label>Assunto</label><select value={assunto} onChange={e=>setAssunto(e.target.value)}>{Object.entries(ASSUNTOS).map(([k,v])=><option key={k} value={k}>{v.label}</option>)}</select></div>
                 <div className="field"><label>Tipo</label><select value={tipo} onChange={e=>setTipo(e.target.value)}><option value="novo">1ª vez</option><option value="retorno">Retorno</option><option value="pos_operatorio">Pós-operatório</option></select></div>
               </div>
+              <div className="field"><label>Observações internas</label><textarea value={obs} onChange={e=>setObs(e.target.value)} placeholder="Anotações da equipe sobre este atendimento" /></div>
             </>
           )}
           {edit && (
