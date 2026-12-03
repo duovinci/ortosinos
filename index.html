@@ -481,6 +481,76 @@
   .ac-item:hover { background: var(--line-soft); }
   .ac-item b { font-size: 13.5px; font-weight: 600; color: var(--ink); }
   .ac-item small { font-size: 11.5px; color: var(--ink-faint); }
+
+  /* NAV contador (conversas) */
+  .nav-count { margin-left:auto; min-width:19px; height:19px; padding:0 5px; border-radius:10px; background:var(--pine); color:#fff; font-size:10.5px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  @media (max-width:920px){ .nav-count { position:absolute; top:4px; right:calc(50% - 17px); margin:0; } }
+
+  /* CONVERSAS */
+  .conversas-wrap { padding:0 !important; display:grid; grid-template-columns:330px 1fr; height:calc(100dvh - 148px); min-height:440px; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--card); }
+  .conv-list { border-right:1px solid var(--line); overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:2px; }
+  .conv-item { display:flex; align-items:center; gap:11px; width:100%; padding:10px; border-radius:10px; text-align:left; position:relative; transition:background .12s; }
+  .conv-item:hover, .conv-item.on { background:var(--line-soft); }
+  .conv-av { width:40px; height:40px; border-radius:50%; background:var(--pine); color:#fff; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; flex-shrink:0; }
+  .conv-av.sm { width:36px; height:36px; font-size:12px; }
+  .conv-meta { flex:1; min-width:0; }
+  .conv-top { display:flex; justify-content:space-between; gap:8px; }
+  .conv-nome { font-size:13.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .conv-hora { font-size:11px; color:var(--ink-faint); flex-shrink:0; }
+  .conv-prev { font-size:12.5px; color:var(--ink-faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
+  .conv-badge { min-width:18px; height:18px; padding:0 5px; border-radius:9px; background:var(--pine); color:#fff; font-size:10.5px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .conv-thread { display:flex; flex-direction:column; min-width:0; }
+  .conv-empty { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; color:var(--ink-faint); }
+  .conv-empty svg { width:42px; height:42px; opacity:.45; }
+  .thread-head { display:flex; align-items:center; gap:11px; padding:12px 16px; border-bottom:1px solid var(--line-soft); }
+  .thread-back { display:none; font-size:22px; line-height:1; color:var(--ink-soft); padding-right:2px; }
+  .thread-nome { font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .thread-num { font-size:11.5px; color:var(--ink-faint); }
+  .janela { font-size:11px; font-weight:600; padding:4px 9px; border-radius:20px; white-space:nowrap; flex-shrink:0; }
+  .janela.ok { background:rgba(31,93,76,.14); color:var(--pine); }
+  .janela.off { background:rgba(184,145,47,.18); color:var(--gold); }
+  .thread-body { flex:1; overflow-y:auto; padding:18px 16px; display:flex; flex-direction:column; gap:7px; background:var(--paper); }
+  .bolha-row { display:flex; }
+  .bolha-row.saida { justify-content:flex-end; }
+  .bolha { max-width:74%; padding:8px 11px; border-radius:12px; font-size:13.5px; line-height:1.4; box-shadow:0 1px 1px rgba(0,0,0,.05); }
+  .bolha.entrada { background:var(--card); border-bottom-left-radius:4px; }
+  .bolha.saida { background:var(--pine); color:#fff; border-bottom-right-radius:4px; }
+  .bolha-txt { white-space:pre-wrap; word-break:break-word; }
+  .bolha-img { max-width:240px; width:100%; border-radius:8px; display:block; margin-bottom:4px; }
+  .bolha-audio { width:220px; max-width:100%; margin-bottom:2px; height:38px; }
+  .bolha-doc { display:flex; align-items:center; gap:8px; padding:4px 2px; color:inherit; font-size:13px; }
+  .bolha-meta { font-size:10.5px; opacity:.72; text-align:right; margin-top:3px; display:flex; gap:4px; justify-content:flex-end; align-items:center; }
+  .bolha-autor { font-weight:600; opacity:.9; }
+  .tick.lida { color:#8fd0ff; }
+  .thread-input { display:flex; gap:8px; align-items:center; padding:12px; border-top:1px solid var(--line-soft); }
+  .thread-input > input { flex:1; min-width:0; padding:11px 15px; border:1px solid var(--line); border-radius:22px; background:var(--field); color:var(--ink); }
+  .thread-input > input:focus { outline:none; border-color:var(--pine); }
+  .thread-attach { color:var(--ink-soft); flex-shrink:0; display:flex; padding:4px; }
+  .thread-attach:hover { color:var(--pine); }
+  .thread-send { width:42px; height:42px; flex-shrink:0; background:var(--pine); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+  .thread-send:disabled { opacity:.5; }
+  .thread-fechada { padding:14px 16px; border-top:1px solid var(--line-soft); background:var(--card); }
+  @media (max-width:860px){
+    .conversas-wrap { grid-template-columns:1fr; height:calc(100dvh - 150px); }
+    .conv-list { border-right:none; }
+    .conversas-wrap.has-sel .conv-list { display:none; }
+    .conversas-wrap:not(.has-sel) .conv-thread { display:none; }
+    .thread-back { display:block; }
+  }
+
+  /* MODELOS / AUTOMAÇÕES */
+  .tpl-row { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--line-soft); }
+  .tpl-status { font-size:10px; font-weight:700; padding:2px 7px; border-radius:20px; margin-left:4px; }
+  .tpl-status.rascunho { background:var(--line-soft); color:var(--ink-soft); }
+  .tpl-status.pendente { background:rgba(184,145,47,.18); color:var(--gold); }
+  .tpl-status.aprovado { background:rgba(31,93,76,.14); color:var(--pine); }
+  .tpl-edit { margin-top:12px; padding-top:14px; border-top:1px solid var(--line); }
+  .mini-num { width:56px; padding:5px 7px; border:1px solid var(--line); border-radius:7px; background:var(--field); color:var(--ink); }
+  .mini-sel { padding:5px 7px; border:1px solid var(--line); border-radius:7px; background:var(--field); color:var(--ink); max-width:150px; }
+  .switch { width:42px; height:24px; border-radius:14px; background:var(--line); position:relative; flex-shrink:0; transition:background .15s; }
+  .switch.on { background:var(--pine); }
+  .switch span { position:absolute; top:2px; left:2px; width:20px; height:20px; border-radius:50%; background:#fff; transition:left .15s; box-shadow:0 1px 2px rgba(0,0,0,.2); }
+  .switch.on span { left:20px; }
 </style>
 </head>
 <body>
@@ -494,17 +564,7 @@ const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // ===== LOGIN TEMPORARIO DE TESTE — TROCAR POR SUPABASE AUTH ANTES DE PRODUCAO =====
-const USUARIOS = [
-  { email: "recepcao@ortosinos.com.br", senha: "ortosinos123", nome: "Recepção" },
-  { email: "enzo@duovinci.com.br", senha: "duovinci", nome: "Enzo" },
-  // Médicos: visão restrita (só a própria agenda e pacientes). Senhas temporárias — trocar.
-  { email: "jose.pantoja@ortosinos.com.br", senha: "pantoja2026", nome: "Dr. Pantoja", medico_id: 1 },
-  { email: "guilherme.ricci@ortosinos.com.br", senha: "ricci2026", nome: "Dr. Ricci", medico_id: 2 },
-  { email: "fernando.konarzewski@ortosinos.com.br", senha: "konarzewski2026", nome: "Dr. Konarzewski", medico_id: 3 },
-  { email: "giana.hexsel@ortosinos.com.br", senha: "hexsel2026", nome: "Dra. Giana", medico_id: 4 },
-  { email: "guilherme.lyra@ortosinos.com.br", senha: "lyra2026", nome: "Dr. Lyra", medico_id: 5 },
-  { email: "marina.rodrigues@ortosinos.com.br", senha: "marina2026", nome: "Dra. Marina", medico_id: 6 },
-];
+// Login via Supabase (função fazer_login): usuários e senhas ficam no servidor, com hash. Nada de senha no código.
 // ==================================================================================
 
 // Fases padrão (fallback). As reais vêm da tabela pipeline_fases e são editáveis.
@@ -528,6 +588,13 @@ const MED_CORES = ['#1f5d4c','#2f6f8f','#c2703d','#b8912f','#a84a5b','#6b4e8f','
 
 // Changelog mostrado na aba Atualizações. O id do topo controla o aviso de "novo".
 const ATUALIZACOES = [
+  { id: '2026-12-03', data: '3 dez 2026', titulo: 'Conversas pelo CRM (WhatsApp oficial)', itens: [
+    'Nova aba Conversas: fale com o paciente direto pelo sistema',
+    'Mensagens em tempo real, com foto, áudio e PDF',
+    'Indicador da janela de 24h e status das mensagens',
+    'Modelos de mensagem e automações (lembrete e confirmação) em Configurações',
+    'Login agora com senha guardada e criptografada no servidor',
+  ] },
   { id: '2026-12-02', data: '2 dez 2026', titulo: 'Modo escuro, Home e assistente de IA', itens: [
     'Novo modo escuro em azul-marinho, no tom da marca',
     'Tela inicial (Home) com o resumo do dia',
@@ -550,6 +617,9 @@ function iniciais(nome){ return (nome||'?').split(' ').filter(Boolean).slice(0,2
 function primeiroUltimo(nome){ const p=(nome||'').split(' ').filter(Boolean); return p.length>1?p[0]+' '+p[p.length-1]:nome; }
 function tempoRel(iso){ const d=(Date.now()-new Date(iso))/60000; if(d<1)return'agora'; if(d<60)return Math.floor(d)+'min'; if(d<1440)return Math.floor(d/60)+'h'; return Math.floor(d/1440)+'d'; }
 function fmtHora(iso){ return new Date(iso).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); }
+function quando(iso){ const d=new Date(iso), h=new Date(); return d.toDateString()===h.toDateString() ? fmtHora(iso) : d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}); }
+function previaMsg(m){ if(m.texto) return m.texto; const r={imagem:'Foto',audio:'Áudio',documento:'Documento',video:'Vídeo',template:'Modelo'}; return r[m.tipo]||'Mensagem'; }
+function waWebhook(){ try { return localStorage.getItem('orto_wa_webhook') || ''; } catch(_) { return ''; } }
 
 // ---------- LOGIN ----------
 function aplicarTema(dark) {
@@ -601,12 +671,6 @@ function Login({ onLogin }) {
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   function finaliza(dados){ try { localStorage.setItem('orto_user', JSON.stringify(dados)); } catch(_) {} onLogin(dados); }
-  function viaFallback(em, pw){
-    const u = USUARIOS.find(x => x.email.toLowerCase() === em.toLowerCase() && x.senha === pw);
-    if (!u) return false;
-    finaliza({ email: u.email, nome: u.nome, medico_id: u.medico_id || null });
-    return true;
-  }
   async function entrar() {
     if (busy) return;
     const em = email.trim(); const pw = senha;
@@ -614,16 +678,11 @@ function Login({ onLogin }) {
     setErr(''); setBusy(true);
     try {
       const { data, error } = await sb.rpc('fazer_login', { p_email: em, p_senha: pw });
-      if (error) { // login do servidor ainda não disponível: usa a lista local como reserva
-        if (!viaFallback(em, pw)) { setErr('E-mail ou senha incorretos.'); setBusy(false); }
-        return;
-      }
+      if (error) { setErr('Não foi possível entrar agora. Tente novamente.'); setBusy(false); return; }
       const row = Array.isArray(data) ? data[0] : data;
       if (!row) { setErr('E-mail ou senha incorretos.'); setBusy(false); return; }
       finaliza({ email: row.email, nome: row.nome, medico_id: row.medico_id || null });
-    } catch(_) {
-      if (!viaFallback(em, pw)) { setErr('Não foi possível entrar agora. Tente novamente.'); setBusy(false); }
-    }
+    } catch(_) { setErr('Não foi possível entrar agora. Tente novamente.'); setBusy(false); }
   }
   return (
     <div className="login-wrap">
@@ -667,6 +726,9 @@ const Ic = {
   send: <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>,
   bot: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 4h6"/><circle cx="9" cy="13.5" r="1"/><circle cx="15" cy="13.5" r="1"/></svg>,
   x: <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>,
+  conv: <svg className="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.6L3 21l1.3-4a8.4 8.4 0 0 1-.8-3.6A8.4 8.4 0 0 1 12 5a8.4 8.4 0 0 1 9 6.5z"/></svg>,
+  clip: <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5 12 20.5a5 5 0 0 1-7-7l9-9a3.3 3.3 0 0 1 4.7 4.7l-9 9a1.7 1.7 0 0 1-2.4-2.4l8-8"/></svg>,
+  doc: <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>,
 };
 
 // Abre a conversa no WhatsApp (Web no computador, app no celular), sempre na mesma aba
@@ -720,6 +782,10 @@ function App({ user, onLogout }) {
   const [agend, setAgend] = useState([]);
   const [pacientes, setPacientes] = useState([]);
   const [sessoes, setSessoes] = useState([]);
+  const [mensagens, setMensagens] = useState([]);
+  const [conversas, setConversas] = useState([]);
+  const [templates, setTemplates] = useState([]);
+  const [automacoes, setAutomacoes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [toast, setToast] = useState('');
   const [modal, setModal] = useState(null);
@@ -728,24 +794,36 @@ function App({ user, onLogout }) {
   // Fases do pipeline (ordenadas) e versão normalizada para os componentes
   const fases = useMemo(() => [...fasesRaw].sort((a,b)=>a.ordem-b.ordem), [fasesRaw]);
   const cols = useMemo(() => fases.map(f => ({ key:f.chave, label:f.nome, color:f.cor, fixa:f.fixa, ordem:f.ordem })), [fases]);
+  const naoLidasTotal = useMemo(() => {
+    const visto = Object.fromEntries(conversas.map(c => [c.numero_whatsapp, c.visto_em ? new Date(c.visto_em) : null]));
+    return mensagens.filter(m => m.direcao==='entrada' && (!visto[m.numero_whatsapp] || new Date(m.criado_em) > visto[m.numero_whatsapp])).length;
+  }, [mensagens, conversas]);
 
   const showToast = useCallback((m) => { setToast(m); setTimeout(()=>setToast(''), 2200); }, []);
 
   const carregar = useCallback(async (silencioso) => {
     if (!silencioso) setLoading(true);
-    const [m, a, g, p, s, f] = await Promise.all([
+    const [m, a, g, p, s, f, msg, conv, tpl, aut] = await Promise.all([
       sb.from('medicos').select('*').eq('ativo', true).order('id'),
       sb.from('atendimentos').select('*').order('criado_em', { ascending: true }),
       sb.from('agendamentos').select('*').order('inicio'),
       sb.from('pacientes').select('*').order('nome'),
       sb.from('sessoes').select('numero_whatsapp,status'),
       sb.from('pipeline_fases').select('*').order('ordem'),
+      sb.from('mensagens').select('*').order('criado_em', { ascending: true }).limit(1500),
+      sb.from('conversas').select('*'),
+      sb.from('templates').select('*').order('criado_em', { ascending: true }),
+      sb.from('automacoes').select('*'),
     ]);
     if (m.data) setMedicos(m.data);
     if (f.data && f.data.length) setFases(f.data);
     if (a.data) setAtend(a.data);
     if (g.data) setAgend(g.data);
     if (s.data) setSessoes(s.data);
+    if (msg.data) setMensagens(msg.data);
+    if (conv.data) setConversas(conv.data);
+    if (tpl.data) setTemplates(tpl.data);
+    if (aut.data) setAutomacoes(aut.data);
     // Backfill: todo atendimento fora de "aguardando" tem que estar em pacientes
     let pacs = p.data || [];
     if (a.data) pacs = await sincronizarPacientes(a.data, pacs);
@@ -786,12 +864,70 @@ function App({ user, onLogout }) {
         const resto = prev.filter(x => x.chave !== k);
         return p.eventType === 'DELETE' ? resto : [...resto, p.new];
       }))
+      .on('postgres_changes', { event:'*', schema:'public', table:'mensagens' }, p => {
+        setMensagens(prev => {
+          if (p.eventType === 'DELETE') return prev.filter(x => x.id !== p.old.id);
+          const row = p.new; const i = prev.findIndex(x => x.id === row.id);
+          return i < 0 ? [...prev, row] : prev.map(x => x.id === row.id ? row : x);
+        });
+        if (p.eventType === 'INSERT' && p.new.direcao === 'entrada') showToast('Nova mensagem no WhatsApp');
+      })
+      .on('postgres_changes', { event:'*', schema:'public', table:'conversas' }, p => setConversas(prev => {
+        const num = p.eventType === 'DELETE' ? p.old.numero_whatsapp : p.new.numero_whatsapp;
+        const resto = prev.filter(c => c.numero_whatsapp !== num);
+        return p.eventType === 'DELETE' ? resto : [...resto, p.new];
+      }))
       .subscribe();
     const onFocus = () => { if (!document.hidden) carregar(true); };
     window.addEventListener('focus', onFocus);
     const id = setInterval(() => { if (!document.hidden) carregar(true); }, 60000);
     return () => { sb.removeChannel(ch); window.removeEventListener('focus', onFocus); clearInterval(id); };
   }, [user, carregar, showToast]);
+
+  // ----- Conversas / WhatsApp -----
+  async function enviarMensagem({ numero, texto, tipo, midia_url, midia_mime, midia_nome }) {
+    const linha = { numero_whatsapp: numero, direcao: 'saida', tipo: tipo || 'texto', texto: texto || null, midia_url: midia_url || null, midia_mime: midia_mime || null, midia_nome: midia_nome || null, status: 'enviando', autor: user.nome };
+    const { data, error } = await sb.from('mensagens').insert(linha).select();
+    if (error) { showToast('Erro ao registrar a mensagem'); return; }
+    const salva = data && data[0];
+    const url = waWebhook();
+    if (!url) { showToast('Mensagem registrada. Envio pelo WhatsApp ainda não configurado.'); return; }
+    try {
+      const r = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ id: salva?.id, numero, texto: texto||null, tipo: tipo||'texto', midia_url: midia_url||null }) });
+      if (!r.ok) throw new Error('falha');
+      if (salva) await sb.from('mensagens').update({ status:'enviada' }).eq('id', salva.id);
+    } catch(_) {
+      if (salva) await sb.from('mensagens').update({ status:'falhou' }).eq('id', salva.id);
+    }
+  }
+  async function marcarConversaVista(numero, nome) {
+    const payload = { numero_whatsapp: numero, visto_em: new Date().toISOString(), atualizado_em: new Date().toISOString() };
+    if (nome) payload.nome = nome;
+    try { await sb.from('conversas').upsert(payload, { onConflict: 'numero_whatsapp' }); } catch(_) {}
+  }
+  async function enviarMidia(numero, file) {
+    if (!file) return;
+    const ext = (file.name.split('.').pop() || 'bin').toLowerCase();
+    const path = numero + '/' + Date.now() + '.' + ext;
+    const up = await sb.storage.from('midias').upload(path, file, { upsert: true, contentType: file.type });
+    if (up.error) { showToast('Para enviar arquivos, falta liberar o armazenamento de mídia.'); return; }
+    const pub = sb.storage.from('midias').getPublicUrl(path);
+    const tipo = file.type.startsWith('image/') ? 'imagem' : file.type.startsWith('audio/') ? 'audio' : file.type.startsWith('video/') ? 'video' : 'documento';
+    await enviarMensagem({ numero, tipo, midia_url: pub.data && pub.data.publicUrl, midia_mime: file.type, midia_nome: file.name });
+  }
+  // CRUD de modelos e automações
+  async function salvarTemplate(t) {
+    if (t.id) { const { data } = await sb.from('templates').update({ nome:t.nome, categoria:t.categoria, conteudo:t.conteudo, status:t.status }).eq('id', t.id).select(); if (data&&data[0]) setTemplates(p=>p.map(x=>x.id===t.id?data[0]:x)); }
+    else { const { data } = await sb.from('templates').insert({ nome:t.nome, categoria:t.categoria, conteudo:t.conteudo, status:t.status||'rascunho' }).select(); if (data&&data[0]) setTemplates(p=>[...p, data[0]]); }
+    showToast('Modelo salvo');
+  }
+  async function excluirTemplate(id) { setTemplates(p=>p.filter(x=>x.id!==id)); await sb.from('templates').delete().eq('id', id); }
+  async function salvarAutomacao(a) {
+    const payload = { tipo:a.tipo, ativo:a.ativo, horas_antes:a.horas_antes, template_id:a.template_id||null };
+    setAutomacoes(p => { const resto=p.filter(x=>x.tipo!==a.tipo); return [...resto, { ...(p.find(x=>x.tipo===a.tipo)||{}), ...payload }]; });
+    const { data } = await sb.from('automacoes').upsert(payload, { onConflict:'tipo' }).select();
+    if (data&&data[0]) setAutomacoes(p => { const resto=p.filter(x=>x.tipo!==a.tipo); return [...resto, data[0]]; });
+  }
 
   const medById = useMemo(() => Object.fromEntries(medicos.map(m => [m.id, m])), [medicos]);
   const medColor = useCallback((id) => MED_CORES[(medicos.findIndex(m=>m.id===id)) % MED_CORES.length] || '#1f5d4c', [medicos]);
@@ -979,7 +1115,7 @@ function App({ user, onLogout }) {
   }
 
   // Médico não acessa o pipeline geral nem relatórios; se cair neles, manda pra agenda.
-  const viewAtual = (ehMedico && (view === 'pipeline' || view === 'relatorios' || view === 'home')) ? 'calendario' : view;
+  const viewAtual = (ehMedico && (view === 'pipeline' || view === 'relatorios' || view === 'home' || view === 'conversas')) ? 'calendario' : view;
 
   return (
     <div className="shell">
@@ -990,6 +1126,7 @@ function App({ user, onLogout }) {
         </div>
         {!ehMedico && <button className={'nav-item'+(viewAtual==='home'?' active':'')} onClick={()=>setView('home')}>{Ic.home}<span>Início</span></button>}
         {!ehMedico && <button className={'nav-item'+(viewAtual==='pipeline'?' active':'')} onClick={()=>setView('pipeline')}>{Ic.pipe}<span>Atendimentos</span></button>}
+        {!ehMedico && <button className={'nav-item'+(viewAtual==='conversas'?' active':'')} onClick={()=>setView('conversas')}>{Ic.conv}<span>Conversas</span>{naoLidasTotal>0 && <span className="nav-count">{naoLidasTotal}</span>}</button>}
         <button className={'nav-item'+(viewAtual==='calendario'?' active':'')} onClick={()=>setView('calendario')}>{Ic.cal}<span>{ehMedico?'Minha agenda':'Calendário'}</span></button>
         <button className={'nav-item'+(viewAtual==='pacientes'?' active':'')} onClick={()=>setView('pacientes')}>{Ic.users}<span>{ehMedico?'Meus pacientes':'Pacientes'}</span></button>
         {!ehMedico && <button className={'nav-item'+(viewAtual==='relatorios'?' active':'')} onClick={()=>setView('relatorios')}>{Ic.chart}<span>Relatórios</span></button>}
@@ -1006,8 +1143,9 @@ function App({ user, onLogout }) {
       <main className="main">
         {loading ? <Skeleton view={viewAtual} ncols={cols.length} /> : (
           viewAtual==='home' ? <Home user={user} atend={atend} agend={agend} medById={medById} medColor={medColor} onView={setView} onNovoAgendamento={()=>setModal({type:'agendar'})} /> :
+          viewAtual==='conversas' ? <Conversas mensagens={mensagens} conversas={conversas} pacientes={pacientes} atend={atend} templates={templates} onEnviar={enviarMensagem} onEnviarMidia={enviarMidia} onVista={marcarConversaVista} waConfigurado={!!waWebhook()} /> :
           viewAtual==='novidades' ? <Atualizacoes /> :
-          viewAtual==='config' ? <Configuracoes user={user} /> :
+          viewAtual==='config' ? <Configuracoes user={user} templates={templates} automacoes={automacoes} onSalvarTemplate={salvarTemplate} onExcluirTemplate={excluirTemplate} onSalvarAutomacao={salvarAutomacao} /> :
           viewAtual==='pipeline' ? <Pipeline cols={cols} atend={atend} medById={medById} medicos={medicos} medColor={medColor} onMove={moverPipeline} onAgendar={(a)=>setModal({type:'agendar', atend:a})} onDetalhes={abrirDetalhes} statusPorNumero={statusPorNumero} onAlternarBot={alternarBot} onEditarColunas={()=>setModal({type:'fases'})} /> :
           viewAtual==='relatorios' ? <Dashboard cols={cols} atend={atend} agend={agend} medicos={medicos} medById={medById} medColor={medColor} /> :
           viewAtual==='calendario' ? <Calendario agend={ehMedico?agendMed:agend} medicos={medicos} medById={medById} medColor={medColor} soLeitura={ehMedico} onNovo={(dt)=>{ if(!ehMedico) setModal({type:'agendar', data:dt}); }} onEditar={(ev)=> ehMedico ? setModal({type:'consulta', evento:ev}) : setModal({type:'agendar', evento:ev})} /> :
@@ -1080,15 +1218,82 @@ function Home({ user, atend, agend, medById, medColor, onView, onNovoAgendamento
 }
 
 // ---------- CONFIGURAÇÕES ----------
-function Configuracoes({ user }) {
+function TemplateEditor({ t, onClose, onSalvar, onExcluir }) {
+  const [nome,setNome]=useState(t.nome); const [cat,setCat]=useState(t.categoria); const [cont,setCont]=useState(t.conteudo); const [st,setSt]=useState(t.status);
+  return (
+    <div className="tpl-edit">
+      <div className="field"><label>Nome</label><input value={nome} onChange={e=>setNome(e.target.value)} placeholder="Ex: Lembrete de consulta" /></div>
+      <div className="row2">
+        <div className="field"><label>Categoria</label><select value={cat} onChange={e=>setCat(e.target.value)}><option value="lembrete">Lembrete</option><option value="confirmacao">Confirmação</option><option value="utilitario">Outro</option></select></div>
+        <div className="field"><label>Status na Meta</label><select value={st} onChange={e=>setSt(e.target.value)}><option value="rascunho">Rascunho</option><option value="pendente">Em análise</option><option value="aprovado">Aprovado</option></select></div>
+      </div>
+      <div className="field"><label>Mensagem</label><textarea value={cont} onChange={e=>setCont(e.target.value)} placeholder="Olá! Passando para lembrar da sua consulta..." /></div>
+      <div style={{display:'flex',gap:8,justifyContent:'flex-end',alignItems:'center'}}>
+        {onExcluir && <button className="mini-btn stop" style={{flex:'none',padding:'8px 12px',marginRight:'auto'}} onClick={onExcluir}>Excluir</button>}
+        <button className="btn-ghost" onClick={onClose}>Cancelar</button>
+        <button className="btn-primary" style={{width:'auto',padding:'9px 18px'}} disabled={!nome.trim()||!cont.trim()} onClick={()=>onSalvar({ id:t.id, nome:nome.trim(), categoria:cat, conteudo:cont.trim(), status:st })}>Salvar</button>
+      </div>
+    </div>
+  );
+}
+function TemplatesCard({ templates, onSalvar, onExcluir }) {
+  const [edit, setEdit] = useState(null);
+  const vazio = { nome:'', categoria:'lembrete', conteudo:'', status:'rascunho' };
+  const rotStatus = { rascunho:'rascunho', pendente:'em análise', aprovado:'aprovado' };
+  return (
+    <div className="cfg-card">
+      <div className="hc-head"><div className="dtitle">Modelos de mensagem</div>{!edit && <button className="link-btn" onClick={()=>setEdit(vazio)}>+ Novo modelo</button>}</div>
+      <div className="dsub" style={{marginTop:2}}>Mensagens que a clínica inicia (lembrete, confirmação). Precisam ser aprovadas pela Meta.</div>
+      {templates.length===0 && !edit && <div className="dempty">Nenhum modelo ainda.</div>}
+      {templates.map(t => (
+        <div className="tpl-row" key={t.id}>
+          <div style={{flex:1,minWidth:0}}>
+            <div style={{fontWeight:600,fontSize:13.5}}>{t.nome} <span className={'tpl-status '+t.status}>{rotStatus[t.status]}</span></div>
+            <div style={{fontSize:12,color:'var(--ink-faint)',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{t.conteudo}</div>
+          </div>
+          <button className="mini-btn" style={{flex:'none',padding:'6px 10px'}} onClick={()=>setEdit(t)}>Editar</button>
+        </div>
+      ))}
+      {edit && <TemplateEditor t={edit} onClose={()=>setEdit(null)} onSalvar={(x)=>{onSalvar(x);setEdit(null);}} onExcluir={edit.id?()=>{onExcluir(edit.id);setEdit(null);}:null} />}
+    </div>
+  );
+}
+function AutomacoesCard({ automacoes, templates, onSalvar }) {
+  function linha(tipo, rotulo, padraoHoras){
+    const a = automacoes.find(x=>x.tipo===tipo) || { tipo, ativo:false, horas_antes:padraoHoras, template_id:null };
+    return (
+      <div className="cfg-row" style={{alignItems:'flex-start'}}>
+        <div style={{flex:1}}>
+          <div style={{fontWeight:500}}>{rotulo}</div>
+          <div style={{fontSize:12,color:'var(--ink-soft)',display:'flex',alignItems:'center',gap:6,marginTop:6,flexWrap:'wrap'}}>
+            enviar <input type="number" min="1" value={a.horas_antes} onChange={e=>onSalvar({...a, horas_antes:+e.target.value||1})} className="mini-num" /> h antes, com o modelo
+            <select value={a.template_id||''} onChange={e=>onSalvar({...a, template_id:e.target.value||null})} className="mini-sel"><option value="">escolher...</option>{templates.map(t=><option key={t.id} value={t.id}>{t.nome}</option>)}</select>
+          </div>
+        </div>
+        <button className={'switch'+(a.ativo?' on':'')} onClick={()=>onSalvar({...a, ativo:!a.ativo})} aria-label="Ativar"><span></span></button>
+      </div>
+    );
+  }
+  return (
+    <div className="cfg-card">
+      <div className="dtitle">Automações</div>
+      <div className="dsub" style={{marginTop:2}}>Mensagens automáticas de agenda. Passam a funcionar quando o WhatsApp oficial estiver ligado.</div>
+      {linha('lembrete','Lembrete de consulta',24)}
+      {linha('confirmacao','Confirmação de consulta',48)}
+    </div>
+  );
+}
+function Configuracoes({ user, templates, automacoes, onSalvarTemplate, onExcluirTemplate, onSalvarAutomacao }) {
   const [wh, setWh] = useState(aiWebhook());
-  const [salvo, setSalvo] = useState(false);
-  function salvarWh(){ try{ localStorage.setItem('orto_ai_webhook', wh.trim()); }catch(_){} setSalvo(true); setTimeout(()=>setSalvo(false),1800); }
+  const [waUrl, setWaUrl] = useState(waWebhook());
+  const [salvo, setSalvo] = useState('');
+  const recep = !user.medico_id;
+  function salvar(chave, valor, tag){ try{ localStorage.setItem(chave, (valor||'').trim()); }catch(_){} setSalvo(tag); setTimeout(()=>setSalvo(''),1600); }
   const papel = user.medico_id ? 'Médico' : 'Recepção';
   return (
     <>
       <div className="topbar"><h2 className="serif">Configurações</h2><p className="crumb">Preferências do sistema</p></div>
-      <div className="content" style={{maxWidth:640}}>
+      <div className="content" style={{maxWidth:680}}>
         <div className="cfg-card">
           <div className="dtitle">Aparência</div>
           <div className="cfg-row"><div><div style={{fontWeight:500}}>Tema</div><div style={{fontSize:12.5,color:'var(--ink-faint)'}}>Claro ou escuro</div></div><ThemeToggle /></div>
@@ -1099,12 +1304,22 @@ function Configuracoes({ user }) {
           <div className="cfg-row"><div style={{fontSize:13,color:'var(--ink-faint)'}}>E-mail</div><div style={{fontWeight:500}}>{user.email||'—'}</div></div>
           <div className="cfg-row"><div style={{fontSize:13,color:'var(--ink-faint)'}}>Perfil</div><div style={{fontWeight:500}}>{papel}</div></div>
         </div>
-        {!user.medico_id && (
+        {recep && (
+          <div className="cfg-card">
+            <div className="dtitle">WhatsApp (envio)</div>
+            <div style={{fontSize:12.5,color:'var(--ink-faint)',margin:'2px 0 12px'}}>Endereço que envia as mensagens pela Meta. Cole o link que o n8n vai gerar quando o WhatsApp oficial estiver ligado.</div>
+            <input className="pipe-search" style={{width:'100%'}} value={waUrl} onChange={e=>setWaUrl(e.target.value)} placeholder="https://.../webhook/enviar-whatsapp" />
+            <button className="btn-primary" style={{marginTop:10,width:'auto',padding:'9px 20px'}} onClick={()=>salvar('orto_wa_webhook', waUrl, 'wa')}>{salvo==='wa'?'Salvo!':'Salvar'}</button>
+          </div>
+        )}
+        {recep && <TemplatesCard templates={templates} onSalvar={onSalvarTemplate} onExcluir={onExcluirTemplate} />}
+        {recep && <AutomacoesCard automacoes={automacoes} templates={templates} onSalvar={onSalvarAutomacao} />}
+        {recep && (
           <div className="cfg-card">
             <div className="dtitle">Assistente de IA</div>
-            <div style={{fontSize:12.5,color:'var(--ink-faint)',margin:'2px 0 12px'}}>Endereço (webhook) do assistente. Cole aqui o link que o n8n gera para a IA responder.</div>
+            <div style={{fontSize:12.5,color:'var(--ink-faint)',margin:'2px 0 12px'}}>Endereço (webhook) do assistente que tira dúvidas do sistema.</div>
             <input className="pipe-search" style={{width:'100%'}} value={wh} onChange={e=>setWh(e.target.value)} placeholder="https://.../webhook/assistente-ortosinos" />
-            <button className="btn-primary" style={{marginTop:10,width:'auto',padding:'9px 20px'}} onClick={salvarWh}>{salvo?'Salvo!':'Salvar'}</button>
+            <button className="btn-primary" style={{marginTop:10,width:'auto',padding:'9px 20px'}} onClick={()=>salvar('orto_ai_webhook', wh, 'ai')}>{salvo==='ai'?'Salvo!':'Salvar'}</button>
           </div>
         )}
       </div>
@@ -1175,6 +1390,118 @@ function AssistenteIA() {
           </div>
         </div>
       )}
+    </>
+  );
+}
+
+// ---------- CONVERSAS (inbox) ----------
+function Bolha({ m }) {
+  const saida = m.direcao === 'saida';
+  const tick = saida ? ({ enviando:'·', enviada:'✓', entregue:'✓✓', lida:'✓✓', falhou:'!' }[m.status||'enviada'] || '✓') : '';
+  return (
+    <div className={'bolha-row '+(saida?'saida':'entrada')}>
+      <div className={'bolha '+(saida?'saida':'entrada')}>
+        {m.tipo==='imagem' && m.midia_url && <img src={m.midia_url} alt="" className="bolha-img" />}
+        {m.tipo==='audio' && m.midia_url && <audio controls src={m.midia_url} className="bolha-audio"></audio>}
+        {(m.tipo==='documento' || m.tipo==='video') && m.midia_url && <a href={m.midia_url} target="_blank" rel="noreferrer" className="bolha-doc">{Ic.doc}<span>{m.midia_nome || (m.tipo==='video'?'Vídeo':'Documento')}</span></a>}
+        {m.texto && <div className="bolha-txt">{m.texto}</div>}
+        <div className="bolha-meta">{m.autor && saida && m.autor!=='bot' ? <span className="bolha-autor">{primeiroUltimo(m.autor)} · </span> : (m.autor==='bot' && saida ? <span className="bolha-autor">Bot · </span> : null)}{fmtHora(m.criado_em)}{saida && <span className={'tick '+(m.status==='lida'?'lida':'')}>{tick}</span>}</div>
+      </div>
+    </div>
+  );
+}
+function Conversas({ mensagens, conversas, pacientes, atend, templates, onEnviar, onEnviarMidia, onVista, waConfigurado }) {
+  const [sel, setSel] = useState(null);
+  const [busca, setBusca] = useState('');
+  const [txt, setTxt] = useState('');
+  const fimRef = useRef(null);
+  const fileRef = useRef(null);
+
+  const nomePorNumero = useMemo(() => {
+    const map = {};
+    pacientes.forEach(p => { if (p.numero_whatsapp && p.nome) map[p.numero_whatsapp] = p.nome; });
+    atend.forEach(a => { if (a.numero_whatsapp && a.nome_paciente) map[a.numero_whatsapp] = a.nome_paciente; });
+    conversas.forEach(c => { if (c.nome) map[c.numero_whatsapp] = c.nome; });
+    return map;
+  }, [pacientes, atend, conversas]);
+  const porNumero = useMemo(() => {
+    const g = {};
+    mensagens.forEach(m => { (g[m.numero_whatsapp] = g[m.numero_whatsapp] || []).push(m); });
+    Object.values(g).forEach(arr => arr.sort((a,b)=>new Date(a.criado_em)-new Date(b.criado_em)));
+    return g;
+  }, [mensagens]);
+  const vistoPorNumero = useMemo(() => Object.fromEntries(conversas.map(c => [c.numero_whatsapp, c.visto_em])), [conversas]);
+  const lista = useMemo(() => {
+    const out = Object.keys(porNumero).map(num => {
+      const msgs = porNumero[num];
+      const ultima = msgs[msgs.length-1];
+      const visto = vistoPorNumero[num] ? new Date(vistoPorNumero[num]) : null;
+      const naoLidas = msgs.filter(m => m.direcao==='entrada' && (!visto || new Date(m.criado_em) > visto)).length;
+      return { num, nome: nomePorNumero[num] || num, ultima, naoLidas };
+    }).sort((a,b)=>new Date(b.ultima.criado_em)-new Date(a.ultima.criado_em));
+    const q = busca.trim().toLowerCase();
+    return q ? out.filter(c => (c.nome||'').toLowerCase().includes(q) || c.num.includes(q)) : out;
+  }, [porNumero, nomePorNumero, vistoPorNumero, busca]);
+
+  const conversa = sel ? (porNumero[sel] || []) : [];
+  const ultEntrada = sel ? [...conversa].reverse().find(m => m.direcao==='entrada') : null;
+  const janelaAberta = ultEntrada ? (Date.now() - new Date(ultEntrada.criado_em).getTime() < 24*3600*1000) : false;
+  const modelosAprovados = templates.filter(t => t.status==='aprovado');
+
+  useEffect(() => { if (fimRef.current) fimRef.current.scrollIntoView(); }, [sel, conversa.length]);
+  useEffect(() => { if (sel) onVista(sel, nomePorNumero[sel]); /* eslint-disable-next-line */ }, [sel, conversa.length]);
+
+  function enviar() { const t = txt.trim(); if (!t || !sel) return; onEnviar({ numero: sel, texto: t, tipo:'texto' }); setTxt(''); }
+
+  return (
+    <>
+      <div className="topbar"><h2 className="serif">Conversas</h2><p className="crumb">WhatsApp da clínica{!waConfigurado && ' · envio ainda não configurado'}</p></div>
+      <div className={'content conversas-wrap'+(sel?' has-sel':'')}>
+        <div className="conv-list">
+          <input className="pipe-search" style={{width:'100%',marginBottom:10}} value={busca} onChange={e=>setBusca(e.target.value)} placeholder="Buscar conversa" />
+          {lista.length===0 ? <div className="dempty">Nenhuma conversa ainda.</div> : lista.map(c => (
+            <button key={c.num} className={'conv-item'+(sel===c.num?' on':'')} onClick={()=>setSel(c.num)}>
+              <div className="conv-av">{iniciais(c.nome)}</div>
+              <div className="conv-meta">
+                <div className="conv-top"><span className="conv-nome">{c.nome}</span><span className="conv-hora">{quando(c.ultima.criado_em)}</span></div>
+                <div className="conv-prev">{c.ultima.direcao==='saida'?'Você: ':''}{previaMsg(c.ultima)}</div>
+              </div>
+              {c.naoLidas>0 && <span className="conv-badge">{c.naoLidas}</span>}
+            </button>
+          ))}
+        </div>
+        <div className="conv-thread">
+          {!sel ? <div className="conv-empty">{Ic.conv}<p>Selecione uma conversa para começar</p></div> : (
+            <>
+              <div className="thread-head">
+                <button className="thread-back" onClick={()=>setSel(null)}>←</button>
+                <div className="conv-av sm">{iniciais(nomePorNumero[sel]||sel)}</div>
+                <div style={{flex:1,minWidth:0}}><div className="thread-nome">{nomePorNumero[sel]||sel}</div><div className="thread-num">{sel}</div></div>
+                <span className={'janela '+(janelaAberta?'ok':'off')}>{janelaAberta?'Janela 24h aberta':'Fora da janela 24h'}</span>
+              </div>
+              <div className="thread-body">
+                {conversa.map(m => <Bolha key={m.id} m={m} />)}
+                <div ref={fimRef}></div>
+              </div>
+              {janelaAberta ? (
+                <div className="thread-input">
+                  <input ref={fileRef} type="file" style={{display:'none'}} onChange={e=>{ const f=e.target.files[0]; if(f) onEnviarMidia(sel, f); e.target.value=''; }} />
+                  <button className="thread-attach" title="Anexar arquivo" onClick={()=>fileRef.current && fileRef.current.click()}>{Ic.clip}</button>
+                  <input value={txt} onChange={e=>setTxt(e.target.value)} onKeyDown={e=>{ if(e.key==='Enter') enviar(); }} placeholder="Escreva uma mensagem..." />
+                  <button className="thread-send" onClick={enviar} disabled={!txt.trim()}>{Ic.send}</button>
+                </div>
+              ) : (
+                <div className="thread-fechada">
+                  <div style={{fontSize:13,color:'var(--ink-soft)',marginBottom:ultEntrada?8:0}}>{ultEntrada?'Passaram 24h desde a última mensagem do paciente. Só dá para enviar um modelo aprovado.':'Esta conversa ainda não teve mensagem recebida.'}</div>
+                  {modelosAprovados.length>0
+                    ? <select className="pipe-search" style={{width:'100%'}} defaultValue="" onChange={e=>{ const tp=modelosAprovados.find(t=>t.id===e.target.value); if(tp) onEnviar({numero:sel, texto:tp.conteudo, tipo:'template'}); e.target.value=''; }}><option value="">Enviar um modelo...</option>{modelosAprovados.map(t=><option key={t.id} value={t.id}>{t.nome}</option>)}</select>
+                    : <div style={{fontSize:12.5,color:'var(--ink-faint)'}}>Cadastre modelos aprovados em Configurações para enviar nessas horas.</div>}
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </div>
     </>
   );
 }
