@@ -153,6 +153,16 @@
   .chip.pos { background: rgba(194,112,61,.16); color: #a85a28; }
   .lead-resumo { margin-top: 8px; padding: 6px 9px; border-radius: 7px; background: #fbfaf6; border: 1px solid var(--line-soft); font-size: 12px; color: var(--ink-soft); line-height: 1.35; }
   .alerta-msg { display: flex; align-items: center; gap: 7px; margin-top: 10px; padding: 7px 10px; border-radius: 8px; background: rgba(168,74,91,.1); border: 1px solid rgba(168,74,91,.28); color: var(--rose); font-size: 12px; font-weight: 600; }
+  button.alerta-msg { width:100%; text-align:left; cursor:pointer; font-family:inherit; }
+  button.alerta-msg:hover { background:rgba(168,74,91,.16); }
+  .alerta-ir { margin-left:auto; font-weight:700; }
+  .wa-btn { position:relative; }
+  .wa-btn .ic { width:16px; height:16px; }
+  .wa-badge { position:absolute; top:-5px; right:-5px; min-width:16px; height:16px; padding:0 4px; border-radius:8px; background:var(--rose); color:#fff; font-size:10px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .pac-conv { display:inline-flex !important; width:30px !important; height:28px; margin-right:10px; vertical-align:middle; }
+  :root[data-theme="dark"] .toast { background:#1d3352; color:#fff; border:1px solid rgba(255,255,255,.1); }
+  .toast.com-acao { display:flex; align-items:center; gap:14px; padding:10px 10px 10px 18px; }
+  .toast-btn { background:var(--pine); color:#fff; font-weight:600; font-size:13px; padding:7px 14px; border-radius:8px; }
   .alerta-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rose); flex-shrink: 0; animation: pulseAlerta 1.4s ease-in-out infinite; }
   @keyframes pulseAlerta { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
   .lead-time { font-size: 11.5px; color: var(--ink-faint); margin-left: auto; }
@@ -451,6 +461,10 @@
 
   /* ASSISTENTE IA */
   .ai-fab { position:fixed; right:22px; bottom:22px; width:54px; height:54px; border-radius:50%; background:var(--pine); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 20px rgba(10,20,28,.3); z-index:60; transition:transform .15s, background .15s; }
+  .cfg-mobile { display:none; gap:8px; margin-top:12px; }
+  @media (max-width:560px){ .cfg-mobile { display:flex; } .nav-extra, .side-foot .logout-btn { display:none !important; } .side-foot { flex:0 0 0 !important; } }
+  .btn-primary > svg.ic, .btn-ghost > svg.ic { width:17px; height:17px; flex:none; }
+  .alerta-ir { white-space:nowrap; }
   .ai-fab:hover { transform:scale(1.06); background:var(--pine-deep); }
   .ai-panel { position:fixed; right:22px; bottom:86px; width:360px; max-width:calc(100vw - 32px); height:520px; max-height:calc(100vh - 120px); background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:0 14px 44px rgba(5,12,22,.3); display:flex; flex-direction:column; overflow:hidden; z-index:60; }
   .ai-head { display:flex; align-items:center; justify-content:space-between; padding:13px 16px; background:var(--pine); color:#fff; }
@@ -530,6 +544,20 @@
   .thread-send { width:42px; height:42px; flex-shrink:0; background:var(--pine); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; }
   .thread-send:disabled { opacity:.5; }
   .thread-fechada { padding:14px 16px; border-top:1px solid var(--line-soft); background:var(--card); }
+  .thread-acoes { display:flex; gap:6px; flex-shrink:0; }
+  .th-btn { display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:7px 11px; border-radius:20px; background:var(--line-soft); color:var(--ink-soft); white-space:nowrap; transition:background .13s, color .13s; }
+  .th-btn svg { width:16px; height:16px; }
+  .th-btn:hover { background:var(--line); color:var(--ink); }
+  .th-btn.bot-on { background:rgba(31,93,76,.12); color:var(--pine); }
+  .th-btn.bot-off { background:rgba(184,145,47,.18); color:var(--gold); }
+  .thread-sub { display:flex; flex-wrap:wrap; gap:6px; padding:8px 16px; border-bottom:1px solid var(--line-soft); }
+  .thread-sub .janela { white-space:normal; }
+  .conv-sec { font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-faint); padding:12px 10px 4px; }
+  .bolha.falhou { cursor:pointer; outline:2px solid var(--rose); outline-offset:1px; }
+  .bolha-falhou { font-size:11px; font-weight:600; margin-top:4px; opacity:.95; }
+  .bolha-tag { font-size:10px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; opacity:.75; margin-bottom:3px; }
+  .tick.falhou { color:#ffb4b4; font-weight:700; }
+  @media (max-width:560px){ .th-btn span { display:none; } .th-btn { padding:8px; } }
   @media (max-width:860px){
     .conversas-wrap { grid-template-columns:1fr; height:calc(100dvh - 150px); }
     .conv-list { border-right:none; }
@@ -563,9 +591,7 @@ const SUPABASE_URL = "https://vmiptszijvmefnnmrfgy.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZtaXB0c3ppanZtZWZubm1yZmd5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMzNTg3MDMsImV4cCI6MjA5ODkzNDcwM30.FWKCASPdHxeVj0gZ9hIW8AnyE1g9XQOopz0WTEOuSVw";
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-// ===== LOGIN TEMPORARIO DE TESTE — TROCAR POR SUPABASE AUTH ANTES DE PRODUCAO =====
 // Login via Supabase (função fazer_login): usuários e senhas ficam no servidor, com hash. Nada de senha no código.
-// ==================================================================================
 
 // Fases padrão (fallback). As reais vêm da tabela pipeline_fases e são editáveis.
 const COLS_PADRAO = [
@@ -588,6 +614,14 @@ const MED_CORES = ['#1f5d4c','#2f6f8f','#c2703d','#b8912f','#a84a5b','#6b4e8f','
 
 // Changelog mostrado na aba Atualizações. O id do topo controla o aviso de "novo".
 const ATUALIZACOES = [
+  { id: '2026-12-03b', data: '3 dez 2026', titulo: 'Tudo leva para a conversa no CRM', itens: [
+    'O botão de conversa nos atendimentos, pacientes e agenda abre o chat aqui dentro, não mais no WhatsApp',
+    'Aviso de mensagem nova com botão "Abrir", direto na conversa certa',
+    'Ao responder pelo CRM, o bot pausa sozinho naquele número para não atropelar a equipe',
+    'Na conversa: ativar ou pausar o bot, ver a ficha ou agendar com um toque',
+    'Mensagem que falhar pode ser reenviada com um toque',
+    'Busca de pacientes sem conversa para iniciar contato com um modelo aprovado',
+  ] },
   { id: '2026-12-03', data: '3 dez 2026', titulo: 'Conversas pelo CRM (WhatsApp oficial)', itens: [
     'Nova aba Conversas: fale com o paciente direto pelo sistema',
     'Mensagens em tempo real, com foto, áudio e PDF',
@@ -611,7 +645,11 @@ const ATUALIZACOES = [
   ] },
 ];
 const LATEST_UPDATE = ATUALIZACOES[0].id;
-function aiWebhook(){ try { return localStorage.getItem('orto_ai_webhook') || ''; } catch(_) { return ''; } }
+// Endereços do n8n. Ficam fixos aqui para valer em todos os computadores e celulares da clínica.
+// O campo em Configurações só sobrescreve neste navegador (uso de teste).
+const AI_WEBHOOK_PADRAO = '';
+const WA_WEBHOOK_PADRAO = '';
+function aiWebhook(){ try { return localStorage.getItem('orto_ai_webhook') || AI_WEBHOOK_PADRAO; } catch(_) { return AI_WEBHOOK_PADRAO; } }
 
 function iniciais(nome){ return (nome||'?').split(' ').filter(Boolean).slice(0,2).map(p=>p[0].toUpperCase()).join(''); }
 function primeiroUltimo(nome){ const p=(nome||'').split(' ').filter(Boolean); return p.length>1?p[0]+' '+p[p.length-1]:nome; }
@@ -619,7 +657,7 @@ function tempoRel(iso){ const d=(Date.now()-new Date(iso))/60000; if(d<1)return'
 function fmtHora(iso){ return new Date(iso).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); }
 function quando(iso){ const d=new Date(iso), h=new Date(); return d.toDateString()===h.toDateString() ? fmtHora(iso) : d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}); }
 function previaMsg(m){ if(m.texto) return m.texto; const r={imagem:'Foto',audio:'Áudio',documento:'Documento',video:'Vídeo',template:'Modelo'}; return r[m.tipo]||'Mensagem'; }
-function waWebhook(){ try { return localStorage.getItem('orto_wa_webhook') || ''; } catch(_) { return ''; } }
+function waWebhook(){ try { return localStorage.getItem('orto_wa_webhook') || WA_WEBHOOK_PADRAO; } catch(_) { return WA_WEBHOOK_PADRAO; } }
 
 // ---------- LOGIN ----------
 function aplicarTema(dark) {
@@ -731,21 +769,24 @@ const Ic = {
   doc: <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>,
 };
 
-// Abre a conversa no WhatsApp (Web no computador, app no celular), sempre na mesma aba
-function linkWhats(n){
-  const d = (n || '').replace(/\D/g, '');
-  if (!d) return null;
-  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  return mobile ? 'https://wa.me/' + d : 'https://web.whatsapp.com/send?phone=' + d;
+// Chave do telefone: DDD + últimos 8 dígitos. Casa o mesmo número escrito de jeitos
+// diferentes (com/sem 55, com/sem o 9 extra, que a Meta às vezes omite no wa_id).
+function numKey(n){
+  let d = (n || '').replace(/\D/g, '');
+  if (!d) return '';
+  if (d.length >= 12 && d.startsWith('55')) d = d.slice(2);
+  if (d.length < 10) return d.slice(-8);
+  return d.slice(0, 2) + d.slice(-8);
 }
-function abrirWhats(n, e){
-  if (e) e.stopPropagation();
-  const u = linkWhats(n);
-  if (!u) return;
-  // Reusa sempre a mesma aba nomeada: se o WhatsApp ja estiver aberto por aqui,
-  // navega nela em vez de abrir outra. focus() tenta trazer a aba pra frente.
-  const w = window.open(u, 'whatsapp-orto');
-  if (w) { try { w.focus(); } catch (_) {} }
+// Busca sem acento e sem maiúscula: "joao" acha "João"
+function semAc(t){ return (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+// Telefone legível: (51) 99268-9686
+function fmtTel(n){
+  let d = (n || '').replace(/\D/g, '');
+  if (d.length >= 12 && d.startsWith('55')) d = d.slice(2);
+  if (d.length === 11) return '(' + d.slice(0,2) + ') ' + d.slice(2,7) + '-' + d.slice(7);
+  if (d.length === 10) return '(' + d.slice(0,2) + ') ' + d.slice(2,6) + '-' + d.slice(6);
+  return n || '';
 }
 
 // Garante que todo atendimento fora de "aguardando" tenha cadastro em pacientes.
@@ -787,9 +828,12 @@ function App({ user, onLogout }) {
   const [templates, setTemplates] = useState([]);
   const [automacoes, setAutomacoes] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [toast, setToast] = useState('');
+  const [toast, setToast] = useState(null);
   const [modal, setModal] = useState(null);
+  const [convAlvo, setConvAlvo] = useState(null);   // conversa a abrir ao entrar em Conversas
   const atendRef = useRef([]); atendRef.current = atend;
+  const convAbertaRef = useRef(null);               // conversa aberta na tela agora (não avisa dela)
+  const ultimoAvisoRef = useRef({});                // evita aviso duplicado da mesma mensagem
 
   // Fases do pipeline (ordenadas) e versão normalizada para os componentes
   const fases = useMemo(() => [...fasesRaw].sort((a,b)=>a.ordem-b.ordem), [fasesRaw]);
@@ -799,7 +843,30 @@ function App({ user, onLogout }) {
     return mensagens.filter(m => m.direcao==='entrada' && (!visto[m.numero_whatsapp] || new Date(m.criado_em) > visto[m.numero_whatsapp])).length;
   }, [mensagens, conversas]);
 
-  const showToast = useCallback((m) => { setToast(m); setTimeout(()=>setToast(''), 2200); }, []);
+  // Não lidas por telefone (chave normalizada), para cards e contadores
+  const naoLidasPorChave = useMemo(() => {
+    const visto = {};
+    conversas.forEach(c => { const k = numKey(c.numero_whatsapp); const t = c.visto_em ? new Date(c.visto_em) : null; if (t && (!visto[k] || t > visto[k])) visto[k] = t; });
+    const out = {};
+    mensagens.forEach(m => { if (m.direcao !== 'entrada') return; const k = numKey(m.numero_whatsapp); if (!visto[k] || new Date(m.criado_em) > visto[k]) out[k] = (out[k]||0) + 1; });
+    return out;
+  }, [mensagens, conversas]);
+
+  const toastTimer = useRef(null);
+  const showToast = useCallback((m, acao) => {
+    clearTimeout(toastTimer.current);
+    setToast({ msg: m, acao: acao || null });
+    toastTimer.current = setTimeout(()=>setToast(null), acao ? 6000 : 2200);
+  }, []);
+  // Aviso de mensagem nova: uma vez por número a cada 15s, e nunca da conversa que já está aberta
+  const avisarMensagem = useCallback((numero, nome) => {
+    const k = numKey(numero);
+    if (!k || convAbertaRef.current === k) return;
+    const agora = Date.now();
+    if (ultimoAvisoRef.current[k] && agora - ultimoAvisoRef.current[k] < 15000) return;
+    ultimoAvisoRef.current[k] = agora;
+    showToast('Nova mensagem de ' + (nome || fmtTel(numero) || 'paciente'), { label: 'Abrir', numero });
+  }, [showToast]);
 
   const carregar = useCallback(async (silencioso) => {
     if (!silencioso) setLoading(true);
@@ -847,7 +914,7 @@ function App({ user, onLogout }) {
       .on('postgres_changes', { event:'*', schema:'public', table:'atendimentos' }, p => {
         if (p.eventType === 'UPDATE' && p.new.nova_mensagem_em) {
           const antes = atendRef.current.find(x => x.id === p.new.id);
-          if (antes && antes.nova_mensagem_em !== p.new.nova_mensagem_em) showToast('Nova mensagem de ' + (p.new.nome_paciente || 'paciente'));
+          if (antes && antes.nova_mensagem_em !== p.new.nova_mensagem_em) avisarMensagem(p.new.numero_whatsapp, p.new.nome_paciente);
         }
         aplicar(setAtend, p);
         if (p.eventType === 'INSERT') showToast('Novo atendimento: ' + (p.new.nome_paciente || 'sem nome'));
@@ -870,7 +937,11 @@ function App({ user, onLogout }) {
           const row = p.new; const i = prev.findIndex(x => x.id === row.id);
           return i < 0 ? [...prev, row] : prev.map(x => x.id === row.id ? row : x);
         });
-        if (p.eventType === 'INSERT' && p.new.direcao === 'entrada') showToast('Nova mensagem no WhatsApp');
+        if (p.eventType === 'INSERT' && p.new.direcao === 'entrada') {
+          const k = numKey(p.new.numero_whatsapp);
+          const a = atendRef.current.find(x => numKey(x.numero_whatsapp) === k);
+          avisarMensagem(p.new.numero_whatsapp, a && a.nome_paciente);
+        }
       })
       .on('postgres_changes', { event:'*', schema:'public', table:'conversas' }, p => setConversas(prev => {
         const num = p.eventType === 'DELETE' ? p.old.numero_whatsapp : p.new.numero_whatsapp;
@@ -882,28 +953,63 @@ function App({ user, onLogout }) {
     window.addEventListener('focus', onFocus);
     const id = setInterval(() => { if (!document.hidden) carregar(true); }, 60000);
     return () => { sb.removeChannel(ch); window.removeEventListener('focus', onFocus); clearInterval(id); };
-  }, [user, carregar, showToast]);
+  }, [user, carregar, showToast, avisarMensagem]);
 
   // ----- Conversas / WhatsApp -----
-  async function enviarMensagem({ numero, texto, tipo, midia_url, midia_mime, midia_nome }) {
+  async function enviarMensagem({ numero, texto, tipo, midia_url, midia_mime, midia_nome, template, variaveis }) {
     const linha = { numero_whatsapp: numero, direcao: 'saida', tipo: tipo || 'texto', texto: texto || null, midia_url: midia_url || null, midia_mime: midia_mime || null, midia_nome: midia_nome || null, status: 'enviando', autor: user.nome };
     const { data, error } = await sb.from('mensagens').insert(linha).select();
     if (error) { showToast('Erro ao registrar a mensagem'); return; }
     const salva = data && data[0];
+    if (salva) setMensagens(prev => prev.some(x => x.id === salva.id) ? prev : [...prev, salva]);
+    // Atendente assumiu: pausa o bot nesse número pra ele não responder por cima
+    if (statusPorChave[numKey(numero)] !== 'humano') alternarBot(numero, true, true);
+    await dispararEnvio(salva, { numero, texto, tipo, midia_url, midia_mime, midia_nome, template, variaveis });
+  }
+  // Manda pro n8n (que fala com a Meta). A Meta devolve entregue/lida/falhou depois.
+  async function dispararEnvio(salva, { numero, texto, tipo, midia_url, midia_mime, midia_nome, template, variaveis }) {
+    const marcar = async (st) => {
+      if (!salva) return;
+      setMensagens(prev => prev.map(x => x.id === salva.id ? { ...x, status: st } : x));
+      await sb.from('mensagens').update({ status: st }).eq('id', salva.id);
+    };
     const url = waWebhook();
-    if (!url) { showToast('Mensagem registrada. Envio pelo WhatsApp ainda não configurado.'); return; }
+    if (!url) { await marcar('falhou'); showToast('Envio pelo WhatsApp ainda não configurado'); return; }
     try {
-      const r = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ id: salva?.id, numero, texto: texto||null, tipo: tipo||'texto', midia_url: midia_url||null }) });
+      const r = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ id: salva?.id, numero, texto: texto||null, tipo: tipo||'texto', midia_url: midia_url||null, midia_mime: midia_mime||null, midia_nome: midia_nome||null, template: template||null, variaveis: variaveis||null }) });
       if (!r.ok) throw new Error('falha');
-      if (salva) await sb.from('mensagens').update({ status:'enviada' }).eq('id', salva.id);
+      await marcar('enviada');
     } catch(_) {
-      if (salva) await sb.from('mensagens').update({ status:'falhou' }).eq('id', salva.id);
+      await marcar('falhou');
+      showToast('Mensagem não enviada. Toque nela para tentar de novo.');
     }
+  }
+  async function reenviarMensagem(m) {
+    if (!m || m.status !== 'falhou') return;
+    setMensagens(prev => prev.map(x => x.id === m.id ? { ...x, status: 'enviando' } : x));
+    await dispararEnvio(m, { numero: m.numero_whatsapp, texto: m.texto, tipo: m.tipo, midia_url: m.midia_url, midia_mime: m.midia_mime, midia_nome: m.midia_nome });
+  }
+  // Abre a conversa do paciente dentro do CRM (de qualquer tela)
+  function abrirConversa(numero) {
+    if (!numero) { showToast('Paciente sem telefone cadastrado'); return; }
+    setModal(null);
+    setToast(null);
+    setConvAlvo({ numero, t: Date.now() });
+    setView('conversas');
   }
   async function marcarConversaVista(numero, nome) {
     const payload = { numero_whatsapp: numero, visto_em: new Date().toISOString(), atualizado_em: new Date().toISOString() };
     if (nome) payload.nome = nome;
+    setConversas(prev => { const resto = prev.filter(c => c.numero_whatsapp !== numero); const ant = prev.find(c => c.numero_whatsapp === numero); return [...resto, { ...(ant||{}), ...payload }]; });
     try { await sb.from('conversas').upsert(payload, { onConflict: 'numero_whatsapp' }); } catch(_) {}
+    // Leu a conversa: some o alerta "nova mensagem" dos cards desse número
+    const k = numKey(numero);
+    const comAlerta = atendRef.current.filter(a => a.nova_mensagem_em && numKey(a.numero_whatsapp) === k);
+    if (comAlerta.length) {
+      const ids = comAlerta.map(a => a.id);
+      setAtend(prev => prev.map(a => ids.includes(a.id) ? { ...a, nova_mensagem_em: null } : a));
+      await sb.from('atendimentos').update({ nova_mensagem_em: null }).in('id', ids);
+    }
   }
   async function enviarMidia(numero, file) {
     if (!file) return;
@@ -994,20 +1100,26 @@ function App({ user, onLogout }) {
   }
 
   // Status do bot por numero (bot = respondendo / humano = parado)
-  const statusPorNumero = useMemo(() => Object.fromEntries(sessoes.map(s => [s.numero_whatsapp, s.status])), [sessoes]);
+  // Busca por chave normalizada: o número pode vir escrito diferente do bot, do CRM e da Meta
+  const statusPorChave = useMemo(() => {
+    const m = {};
+    sessoes.forEach(s => { const k = numKey(s.numero_whatsapp); if (k && (m[k] !== 'humano')) m[k] = s.status; });
+    return m;
+  }, [sessoes]);
 
-  async function alternarBot(numero, parar){
+  async function alternarBot(numero, parar, silencioso){
     if (!numero) { showToast('Sem telefone para controlar o bot'); return; }
     const novo = parar ? 'humano' : 'bot';
-    // upsert: cria a sessao se nao existir, senao atualiza o status
-    const { error } = await sb.from('sessoes').upsert({ numero_whatsapp: numero, status: novo }, { onConflict: 'numero_whatsapp' });
+    const k = numKey(numero);
+    // Atualiza todas as sessões desse telefone (mesmo número salvo com formatos diferentes)
+    const alvos = Array.from(new Set([numero, ...sessoes.filter(s => numKey(s.numero_whatsapp) === k).map(s => s.numero_whatsapp)]));
+    const { error } = await sb.from('sessoes').upsert(alvos.map(n => ({ numero_whatsapp: n, status: novo })), { onConflict: 'numero_whatsapp' });
     if (error) { showToast('Erro ao mudar o bot'); return; }
     setSessoes(prev => {
-      const existe = prev.find(s => s.numero_whatsapp === numero);
-      if (existe) return prev.map(s => s.numero_whatsapp===numero ? {...s, status: novo} : s);
-      return [...prev, { numero_whatsapp: numero, status: novo }];
+      const resto = prev.filter(s => !alvos.includes(s.numero_whatsapp));
+      return [...resto, ...alvos.map(n => ({ numero_whatsapp: n, status: novo }))];
     });
-    showToast(parar ? 'Bot pausado nesta conversa' : 'Bot reativado');
+    if (!silencioso) showToast(parar ? 'Bot pausado: a equipe assume a conversa' : 'Bot reativado nesta conversa');
   }
 
   async function upsertPaciente({ nome, numero_whatsapp, convenio, tipo_paciente }){
@@ -1131,7 +1243,7 @@ function App({ user, onLogout }) {
         <button className={'nav-item'+(viewAtual==='pacientes'?' active':'')} onClick={()=>setView('pacientes')}>{Ic.users}<span>{ehMedico?'Meus pacientes':'Pacientes'}</span></button>
         {!ehMedico && <button className={'nav-item'+(viewAtual==='relatorios'?' active':'')} onClick={()=>setView('relatorios')}>{Ic.chart}<span>Relatórios</span></button>}
         <div className="nav-bottom">
-          <button className={'nav-item'+(viewAtual==='novidades'?' active':'')} onClick={()=>{ setView('novidades'); marcarNovidades(); }}>{Ic.spark}<span>Atualizações</span>{!novSeen && <span className="nav-dot"></span>}</button>
+          <button className={'nav-item nav-extra'+(viewAtual==='novidades'?' active':'')} onClick={()=>{ setView('novidades'); marcarNovidades(); }}>{Ic.spark}<span>Atualizações</span>{!novSeen && <span className="nav-dot"></span>}</button>
           <button className={'nav-item'+(viewAtual==='config'?' active':'')} onClick={()=>setView('config')}>{Ic.cog}<span>Configurações</span></button>
         </div>
         <div className="side-foot">
@@ -1142,29 +1254,29 @@ function App({ user, onLogout }) {
       </aside>
       <main className="main">
         {loading ? <Skeleton view={viewAtual} ncols={cols.length} /> : (
-          viewAtual==='home' ? <Home user={user} atend={atend} agend={agend} medById={medById} medColor={medColor} onView={setView} onNovoAgendamento={()=>setModal({type:'agendar'})} /> :
-          viewAtual==='conversas' ? <Conversas mensagens={mensagens} conversas={conversas} pacientes={pacientes} atend={atend} templates={templates} onEnviar={enviarMensagem} onEnviarMidia={enviarMidia} onVista={marcarConversaVista} waConfigurado={!!waWebhook()} /> :
+          viewAtual==='home' ? <Home user={user} atend={atend} agend={agend} medById={medById} medColor={medColor} naoLidas={naoLidasTotal} onView={setView} onNovoAgendamento={()=>setModal({type:'agendar'})} /> :
+          viewAtual==='conversas' ? <Conversas mensagens={mensagens} conversas={conversas} pacientes={pacientes} atend={atend} templates={templates} alvo={convAlvo} statusPorChave={statusPorChave} onAlternarBot={alternarBot} onAbrirAtend={abrirDetalhes} onAgendar={(a)=>setModal({type:'agendar', atend:a})} onSelChange={(n)=>{ convAbertaRef.current = n ? numKey(n) : null; }} onEnviar={enviarMensagem} onReenviar={reenviarMensagem} onEnviarMidia={enviarMidia} onVista={marcarConversaVista} waConfigurado={!!waWebhook()} /> :
           viewAtual==='novidades' ? <Atualizacoes /> :
-          viewAtual==='config' ? <Configuracoes user={user} templates={templates} automacoes={automacoes} onSalvarTemplate={salvarTemplate} onExcluirTemplate={excluirTemplate} onSalvarAutomacao={salvarAutomacao} /> :
-          viewAtual==='pipeline' ? <Pipeline cols={cols} atend={atend} medById={medById} medicos={medicos} medColor={medColor} onMove={moverPipeline} onAgendar={(a)=>setModal({type:'agendar', atend:a})} onDetalhes={abrirDetalhes} statusPorNumero={statusPorNumero} onAlternarBot={alternarBot} onEditarColunas={()=>setModal({type:'fases'})} /> :
+          viewAtual==='config' ? <Configuracoes user={user} templates={templates} automacoes={automacoes} onSalvarTemplate={salvarTemplate} onExcluirTemplate={excluirTemplate} onSalvarAutomacao={salvarAutomacao} onSair={sair} onAtualizacoes={()=>{ setView('novidades'); marcarNovidades(); }} /> :
+          viewAtual==='pipeline' ? <Pipeline cols={cols} atend={atend} medById={medById} medicos={medicos} medColor={medColor} onMove={moverPipeline} onAgendar={(a)=>setModal({type:'agendar', atend:a})} onDetalhes={abrirDetalhes} statusPorNumero={statusPorChave} naoLidasPorChave={naoLidasPorChave} onAbrirConversa={abrirConversa} onAlternarBot={alternarBot} onEditarColunas={()=>setModal({type:'fases'})} /> :
           viewAtual==='relatorios' ? <Dashboard cols={cols} atend={atend} agend={agend} medicos={medicos} medById={medById} medColor={medColor} /> :
           viewAtual==='calendario' ? <Calendario agend={ehMedico?agendMed:agend} medicos={medicos} medById={medById} medColor={medColor} soLeitura={ehMedico} onNovo={(dt)=>{ if(!ehMedico) setModal({type:'agendar', data:dt}); }} onEditar={(ev)=> ehMedico ? setModal({type:'consulta', evento:ev}) : setModal({type:'agendar', evento:ev})} /> :
-          <Pacientes pacientes={ehMedico?pacientesMed:pacientes} atend={ehMedico?agendMed:atend} agend={agend} medicos={medicos} readOnly={ehMedico} onNovo={()=>setModal({type:'paciente'})} onEdit={(p)=>setModal({type:'paciente', paciente:p})} />
+          <Pacientes pacientes={ehMedico?pacientesMed:pacientes} atend={ehMedico?agendMed:atend} agend={agend} medicos={medicos} readOnly={ehMedico} onNovo={()=>setModal({type:'paciente'})} onEdit={(p)=>setModal({type:'paciente', paciente:p})} onAbrirConversa={ehMedico?null:abrirConversa} />
         )}
       </main>
-      {modal?.type==='agendar' && <ModalAgendar medicos={medicos} agend={agend} pacientes={pacientes} user={user} base={modal} onClose={()=>setModal(null)} onSave={salvarAgendamento} onCancelar={cancelarAgendamento} />}
-      {modal?.type==='paciente' && <ModalPaciente base={modal} agend={agend} medById={medById} readOnly={ehMedico} onClose={()=>setModal(null)} onSave={salvarPaciente} />}
+      {modal?.type==='agendar' && <ModalAgendar medicos={medicos} agend={agend} pacientes={pacientes} user={user} base={modal} onAbrirConversa={abrirConversa} onClose={()=>setModal(null)} onSave={salvarAgendamento} onCancelar={cancelarAgendamento} />}
+      {modal?.type==='paciente' && <ModalPaciente base={modal} agend={agend} medById={medById} readOnly={ehMedico} onAbrirConversa={ehMedico?null:abrirConversa} onClose={()=>setModal(null)} onSave={salvarPaciente} />}
       {modal?.type==='consulta' && <ModalConsulta ev={modal.evento} medById={medById} onClose={()=>setModal(null)} />}
-      {modal?.type==='detalhes' && <ModalDetalhes a={modal.atend} cols={cols} medicos={medicos} medById={medById} statusBot={statusPorNumero[modal.atend.numero_whatsapp]} onAlternarBot={alternarBot} onClose={()=>setModal(null)} onSalvar={salvarAtendimento} onExcluir={excluirAtendimento} onAgendar={(a)=>setModal({type:'agendar', atend:a})} />}
+      {modal?.type==='detalhes' && <ModalDetalhes a={modal.atend} cols={cols} medicos={medicos} medById={medById} statusBot={statusPorChave[numKey(modal.atend.numero_whatsapp)]} naoLidas={naoLidasPorChave[numKey(modal.atend.numero_whatsapp)]||0} onAbrirConversa={abrirConversa} onAlternarBot={alternarBot} onClose={()=>setModal(null)} onSalvar={salvarAtendimento} onExcluir={excluirAtendimento} onAgendar={(a)=>setModal({type:'agendar', atend:a})} />}
       {modal?.type==='fases' && <ModalFase fases={fases} onClose={()=>setModal(null)} onSalvar={salvarFase} onMover={moverFase} onExcluir={excluirFase} onAdd={adicionarFase} />}
-      <AssistenteIA />
-      {toast && <div className="toast">{toast}</div>}
+      <AssistenteIA esconder={viewAtual==='conversas'} />
+      {toast && <div className={'toast'+(toast.acao?' com-acao':'')}><span>{toast.msg}</span>{toast.acao && <button className="toast-btn" onClick={()=>abrirConversa(toast.acao.numero)}>{toast.acao.label}</button>}</div>}
     </div>
   );
 }
 
 // ---------- HOME ----------
-function Home({ user, atend, agend, medById, medColor, onView, onNovoAgendamento }) {
+function Home({ user, atend, agend, medById, medColor, naoLidas, onView, onNovoAgendamento }) {
   const d = useMemo(() => {
     const hoje = new Date(); const y=hoje.getFullYear(), mo=hoje.getMonth(), da=hoje.getDate();
     const ehHoje = (iso)=>{ const t=new Date(iso); return t.getFullYear()===y && t.getMonth()===mo && t.getDate()===da; };
@@ -1207,6 +1319,7 @@ function Home({ user, atend, agend, medById, medColor, onView, onNovoAgendamento
           <div className="home-card">
             <div className="dtitle" style={{marginBottom:12}}>Atalhos</div>
             <button className="atalho" onClick={()=>onNovoAgendamento()}>{Ic.cal}<span>Novo agendamento</span></button>
+            <button className="atalho" onClick={()=>onView('conversas')}>{Ic.conv}<span>Conversas</span>{naoLidas>0 && <span className="nav-count" style={{marginLeft:'auto'}}>{naoLidas}</span>}</button>
             <button className="atalho" onClick={()=>onView('pipeline')}>{Ic.pipe}<span>Ver atendimentos</span></button>
             <button className="atalho" onClick={()=>onView('pacientes')}>{Ic.users}<span>Pacientes</span></button>
             <button className="atalho" onClick={()=>onView('relatorios')}>{Ic.chart}<span>Relatórios</span></button>
@@ -1227,7 +1340,8 @@ function TemplateEditor({ t, onClose, onSalvar, onExcluir }) {
         <div className="field"><label>Categoria</label><select value={cat} onChange={e=>setCat(e.target.value)}><option value="lembrete">Lembrete</option><option value="confirmacao">Confirmação</option><option value="utilitario">Outro</option></select></div>
         <div className="field"><label>Status na Meta</label><select value={st} onChange={e=>setSt(e.target.value)}><option value="rascunho">Rascunho</option><option value="pendente">Em análise</option><option value="aprovado">Aprovado</option></select></div>
       </div>
-      <div className="field"><label>Mensagem</label><textarea value={cont} onChange={e=>setCont(e.target.value)} placeholder="Olá! Passando para lembrar da sua consulta..." /></div>
+      <div className="field"><label>Mensagem</label><textarea value={cont} onChange={e=>setCont(e.target.value)} placeholder="Olá, {{nome}}! Passando para lembrar da sua consulta..." /></div>
+      <div style={{fontSize:12,color:'var(--ink-faint)',margin:'-4px 0 12px'}}>Use <b>{'{{nome}}'}</b> para o primeiro nome do paciente. O nome e o texto precisam ser iguais aos do modelo aprovado na Meta.</div>
       <div style={{display:'flex',gap:8,justifyContent:'flex-end',alignItems:'center'}}>
         {onExcluir && <button className="mini-btn stop" style={{flex:'none',padding:'8px 12px',marginRight:'auto'}} onClick={onExcluir}>Excluir</button>}
         <button className="btn-ghost" onClick={onClose}>Cancelar</button>
@@ -1283,7 +1397,7 @@ function AutomacoesCard({ automacoes, templates, onSalvar }) {
     </div>
   );
 }
-function Configuracoes({ user, templates, automacoes, onSalvarTemplate, onExcluirTemplate, onSalvarAutomacao }) {
+function Configuracoes({ user, templates, automacoes, onSalvarTemplate, onExcluirTemplate, onSalvarAutomacao, onSair, onAtualizacoes }) {
   const [wh, setWh] = useState(aiWebhook());
   const [waUrl, setWaUrl] = useState(waWebhook());
   const [salvo, setSalvo] = useState('');
@@ -1303,11 +1417,15 @@ function Configuracoes({ user, templates, automacoes, onSalvarTemplate, onExclui
           <div className="cfg-row"><div style={{fontSize:13,color:'var(--ink-faint)'}}>Nome</div><div style={{fontWeight:500}}>{user.nome}</div></div>
           <div className="cfg-row"><div style={{fontSize:13,color:'var(--ink-faint)'}}>E-mail</div><div style={{fontWeight:500}}>{user.email||'—'}</div></div>
           <div className="cfg-row"><div style={{fontSize:13,color:'var(--ink-faint)'}}>Perfil</div><div style={{fontWeight:500}}>{papel}</div></div>
+          <div className="cfg-mobile">
+            <button className="btn-ghost" style={{flex:1}} onClick={onAtualizacoes}>Ver atualizações</button>
+            <button className="btn-ghost" style={{flex:1,color:'var(--rose)',borderColor:'rgba(168,74,91,.3)'}} onClick={onSair}>Sair da conta</button>
+          </div>
         </div>
         {recep && (
           <div className="cfg-card">
             <div className="dtitle">WhatsApp (envio)</div>
-            <div style={{fontSize:12.5,color:'var(--ink-faint)',margin:'2px 0 12px'}}>Endereço que envia as mensagens pela Meta. Cole o link que o n8n vai gerar quando o WhatsApp oficial estiver ligado.</div>
+            <div style={{fontSize:12.5,color:'var(--ink-faint)',margin:'2px 0 12px'}}>{WA_WEBHOOK_PADRAO ? 'Envio já configurado para toda a clínica. Preencha abaixo só se precisar testar outro endereço neste navegador.' : 'Será configurado para toda a clínica quando a Meta for ligada. Este campo serve só para teste neste navegador.'}</div>
             <input className="pipe-search" style={{width:'100%'}} value={waUrl} onChange={e=>setWaUrl(e.target.value)} placeholder="https://.../webhook/enviar-whatsapp" />
             <button className="btn-primary" style={{marginTop:10,width:'auto',padding:'9px 20px'}} onClick={()=>salvar('orto_wa_webhook', waUrl, 'wa')}>{salvo==='wa'?'Salvo!':'Salvar'}</button>
           </div>
@@ -1349,7 +1467,7 @@ function Atualizacoes() {
 }
 
 // ---------- ASSISTENTE DE IA ----------
-function AssistenteIA() {
+function AssistenteIA({ esconder }) {
   const [aberto, setAberto] = useState(false);
   const [msgs, setMsgs] = useState([{ de:'bot', txt:'Oi! Sou o assistente do sistema. Posso explicar como usar o CRM, onde fica cada coisa e o que cada parte faz. Como posso ajudar?' }]);
   const [txt, setTxt] = useState('');
@@ -1373,6 +1491,7 @@ function AssistenteIA() {
     }
     setCarregando(false);
   }
+  if (esconder && !aberto) return null;
   return (
     <>
       <button className={'ai-fab'+(aberto?' on':'')} onClick={()=>setAberto(v=>!v)} aria-label="Assistente de IA">{aberto?Ic.x:Ic.bot}</button>
@@ -1395,35 +1514,41 @@ function AssistenteIA() {
 }
 
 // ---------- CONVERSAS (inbox) ----------
-function Bolha({ m }) {
+function Bolha({ m, onReenviar }) {
   const saida = m.direcao === 'saida';
+  const falhou = saida && m.status === 'falhou';
   const tick = saida ? ({ enviando:'·', enviada:'✓', entregue:'✓✓', lida:'✓✓', falhou:'!' }[m.status||'enviada'] || '✓') : '';
   return (
     <div className={'bolha-row '+(saida?'saida':'entrada')}>
-      <div className={'bolha '+(saida?'saida':'entrada')}>
+      <div className={'bolha '+(saida?'saida':'entrada')+(falhou?' falhou':'')} onClick={falhou && onReenviar ? ()=>onReenviar(m) : undefined} title={falhou?'Não enviada. Toque para tentar de novo':undefined}>
+        {m.tipo==='template' && <div className="bolha-tag">Modelo</div>}
         {m.tipo==='imagem' && m.midia_url && <img src={m.midia_url} alt="" className="bolha-img" />}
         {m.tipo==='audio' && m.midia_url && <audio controls src={m.midia_url} className="bolha-audio"></audio>}
         {(m.tipo==='documento' || m.tipo==='video') && m.midia_url && <a href={m.midia_url} target="_blank" rel="noreferrer" className="bolha-doc">{Ic.doc}<span>{m.midia_nome || (m.tipo==='video'?'Vídeo':'Documento')}</span></a>}
         {m.texto && <div className="bolha-txt">{m.texto}</div>}
-        <div className="bolha-meta">{m.autor && saida && m.autor!=='bot' ? <span className="bolha-autor">{primeiroUltimo(m.autor)} · </span> : (m.autor==='bot' && saida ? <span className="bolha-autor">Bot · </span> : null)}{fmtHora(m.criado_em)}{saida && <span className={'tick '+(m.status==='lida'?'lida':'')}>{tick}</span>}</div>
+        <div className="bolha-meta">{m.autor && saida && m.autor!=='bot' ? <span className="bolha-autor">{primeiroUltimo(m.autor)} · </span> : (m.autor==='bot' && saida ? <span className="bolha-autor">Bot · </span> : null)}{fmtHora(m.criado_em)}{saida && <span className={'tick '+(m.status==='lida'?'lida':'')+(falhou?' falhou':'')}>{tick}</span>}</div>
+        {falhou && <div className="bolha-falhou">Não enviada · tocar para reenviar</div>}
       </div>
     </div>
   );
 }
-function Conversas({ mensagens, conversas, pacientes, atend, templates, onEnviar, onEnviarMidia, onVista, waConfigurado }) {
+function Conversas({ mensagens, conversas, pacientes, atend, templates, alvo, statusPorChave, onAlternarBot, onAbrirAtend, onAgendar, onSelChange, onEnviar, onReenviar, onEnviarMidia, onVista, waConfigurado }) {
   const [sel, setSel] = useState(null);
   const [busca, setBusca] = useState('');
   const [txt, setTxt] = useState('');
   const fimRef = useRef(null);
   const fileRef = useRef(null);
+  const inputRef = useRef(null);
 
-  const nomePorNumero = useMemo(() => {
+  // Nome por telefone (chave normalizada): conversa > atendimento > paciente
+  const nomePorChave = useMemo(() => {
     const map = {};
-    pacientes.forEach(p => { if (p.numero_whatsapp && p.nome) map[p.numero_whatsapp] = p.nome; });
-    atend.forEach(a => { if (a.numero_whatsapp && a.nome_paciente) map[a.numero_whatsapp] = a.nome_paciente; });
-    conversas.forEach(c => { if (c.nome) map[c.numero_whatsapp] = c.nome; });
+    pacientes.forEach(p => { const k = numKey(p.numero_whatsapp); if (k && p.nome) map[k] = p.nome; });
+    atend.forEach(a => { const k = numKey(a.numero_whatsapp); if (k && a.nome_paciente) map[k] = a.nome_paciente; });
+    conversas.forEach(c => { const k = numKey(c.numero_whatsapp); if (k && c.nome) map[k] = c.nome; });
     return map;
   }, [pacientes, atend, conversas]);
+  const nomeDe = (num) => nomePorChave[numKey(num)] || fmtTel(num) || num;
   const porNumero = useMemo(() => {
     const g = {};
     mensagens.forEach(m => { (g[m.numero_whatsapp] = g[m.numero_whatsapp] || []).push(m); });
@@ -1432,70 +1557,138 @@ function Conversas({ mensagens, conversas, pacientes, atend, templates, onEnviar
   }, [mensagens]);
   const vistoPorNumero = useMemo(() => Object.fromEntries(conversas.map(c => [c.numero_whatsapp, c.visto_em])), [conversas]);
   const lista = useMemo(() => {
-    const out = Object.keys(porNumero).map(num => {
+    let out = Object.keys(porNumero).map(num => {
       const msgs = porNumero[num];
       const ultima = msgs[msgs.length-1];
       const visto = vistoPorNumero[num] ? new Date(vistoPorNumero[num]) : null;
       const naoLidas = msgs.filter(m => m.direcao==='entrada' && (!visto || new Date(m.criado_em) > visto)).length;
-      return { num, nome: nomePorNumero[num] || num, ultima, naoLidas };
+      return { num, nome: nomeDe(num), ultima, naoLidas };
     }).sort((a,b)=>new Date(b.ultima.criado_em)-new Date(a.ultima.criado_em));
-    const q = busca.trim().toLowerCase();
-    return q ? out.filter(c => (c.nome||'').toLowerCase().includes(q) || c.num.includes(q)) : out;
-  }, [porNumero, nomePorNumero, vistoPorNumero, busca]);
+    // Conversa aberta pelo card/ficha mas ainda sem mensagens: aparece no topo
+    if (sel && !porNumero[sel]) out = [{ num: sel, nome: nomeDe(sel), ultima: null, naoLidas: 0 }, ...out];
+    const q = semAc(busca.trim());
+    return q ? out.filter(c => semAc(c.nome).includes(q) || c.num.includes(q.replace(/\D/g,'')||'§')) : out;
+    // eslint-disable-next-line
+  }, [porNumero, nomePorChave, vistoPorNumero, busca, sel]);
+  // Na busca, pacientes que ainda não têm conversa (para iniciar com um modelo)
+  const pacientesSemConversa = useMemo(() => {
+    const q = semAc(busca.trim());
+    if (q.length < 2) return [];
+    const comConversa = new Set(Object.keys(porNumero).map(numKey));
+    const vistos = new Set();
+    const candidatos = [...pacientes, ...atend.map(x => ({ id: 'a'+x.id, nome: x.nome_paciente, numero_whatsapp: x.numero_whatsapp }))];
+    return candidatos.filter(p => {
+      const k = numKey(p.numero_whatsapp);
+      if (!k || comConversa.has(k) || vistos.has(k)) return false;
+      const ok = semAc(p.nome).includes(q) || (p.numero_whatsapp||'').includes(q.replace(/\D/g,'')||'§');
+      if (ok) vistos.add(k);
+      return ok;
+    }).slice(0, 6);
+  }, [busca, pacientes, atend, porNumero]);
+
+  // Veio de outra tela (card, ficha, aviso): abre a conversa daquele telefone
+  useEffect(() => {
+    if (!alvo || !alvo.numero) return;
+    const k = numKey(alvo.numero);
+    const existente = Object.keys(porNumero).find(n => numKey(n) === k);
+    setSel(existente || (alvo.numero || '').replace(/\D/g, ''));
+    setBusca('');
+    // eslint-disable-next-line
+  }, [alvo && alvo.t]);
+  useEffect(() => { onSelChange && onSelChange(sel); }, [sel]); // eslint-disable-line
+  useEffect(() => () => { onSelChange && onSelChange(null); }, []); // eslint-disable-line
 
   const conversa = sel ? (porNumero[sel] || []) : [];
   const ultEntrada = sel ? [...conversa].reverse().find(m => m.direcao==='entrada') : null;
   const janelaAberta = ultEntrada ? (Date.now() - new Date(ultEntrada.criado_em).getTime() < 24*3600*1000) : false;
+  const horasRestantes = ultEntrada ? Math.max(0, 24 - Math.floor((Date.now() - new Date(ultEntrada.criado_em).getTime())/3600000)) : 0;
   const modelosAprovados = templates.filter(t => t.status==='aprovado');
+  const chaveSel = sel ? numKey(sel) : '';
+  const botParado = statusPorChave && statusPorChave[chaveSel] === 'humano';
+  const atendSel = useMemo(() => {
+    if (!chaveSel) return null;
+    const doNum = atend.filter(a => numKey(a.numero_whatsapp) === chaveSel).sort((a,b)=>new Date(b.criado_em)-new Date(a.criado_em));
+    return doNum.find(a => a.status_pipeline !== 'finalizado') || doNum[0] || null;
+  }, [atend, chaveSel]);
 
   useEffect(() => { if (fimRef.current) fimRef.current.scrollIntoView(); }, [sel, conversa.length]);
-  useEffect(() => { if (sel) onVista(sel, nomePorNumero[sel]); /* eslint-disable-next-line */ }, [sel, conversa.length]);
+  useEffect(() => { if (sel && conversa.length) onVista(sel, nomePorChave[chaveSel]); /* eslint-disable-next-line */ }, [sel, conversa.length]);
+  useEffect(() => { if (sel && janelaAberta && inputRef.current && window.matchMedia('(min-width: 861px)').matches) inputRef.current.focus(); }, [sel]); // eslint-disable-line
 
   function enviar() { const t = txt.trim(); if (!t || !sel) return; onEnviar({ numero: sel, texto: t, tipo:'texto' }); setTxt(''); }
+  function enviarModelo(tp) {
+    const primeiro = (nomePorChave[chaveSel] || '').trim().split(/\s+/)[0] || '';
+    const texto = tp.conteudo.replace(/\{\{\s*nome\s*\}\}/gi, primeiro);
+    onEnviar({ numero: sel, texto, tipo:'template', template: tp.nome, variaveis: { nome: primeiro } });
+  }
 
   return (
     <>
       <div className="topbar"><h2 className="serif">Conversas</h2><p className="crumb">WhatsApp da clínica{!waConfigurado && ' · envio ainda não configurado'}</p></div>
       <div className={'content conversas-wrap'+(sel?' has-sel':'')}>
         <div className="conv-list">
-          <input className="pipe-search" style={{width:'100%',marginBottom:10}} value={busca} onChange={e=>setBusca(e.target.value)} placeholder="Buscar conversa" />
-          {lista.length===0 ? <div className="dempty">Nenhuma conversa ainda.</div> : lista.map(c => (
+          <input className="pipe-search" style={{width:'100%',marginBottom:10}} value={busca} onChange={e=>setBusca(e.target.value)} placeholder="Buscar conversa ou paciente" />
+          {lista.length===0 && pacientesSemConversa.length===0 ? <div className="dempty">{busca?'Nada encontrado.':'Nenhuma conversa ainda.'}</div> : lista.map(c => (
             <button key={c.num} className={'conv-item'+(sel===c.num?' on':'')} onClick={()=>setSel(c.num)}>
               <div className="conv-av">{iniciais(c.nome)}</div>
               <div className="conv-meta">
-                <div className="conv-top"><span className="conv-nome">{c.nome}</span><span className="conv-hora">{quando(c.ultima.criado_em)}</span></div>
-                <div className="conv-prev">{c.ultima.direcao==='saida'?'Você: ':''}{previaMsg(c.ultima)}</div>
+                <div className="conv-top"><span className="conv-nome">{c.nome}</span><span className="conv-hora">{c.ultima ? quando(c.ultima.criado_em) : ''}</span></div>
+                <div className="conv-prev">{c.ultima ? <>{c.ultima.direcao==='saida'?'Você: ':''}{previaMsg(c.ultima)}</> : 'Nova conversa'}</div>
               </div>
               {c.naoLidas>0 && <span className="conv-badge">{c.naoLidas}</span>}
             </button>
           ))}
+          {pacientesSemConversa.length>0 && (
+            <>
+              <div className="conv-sec">Iniciar conversa</div>
+              {pacientesSemConversa.map(p => (
+                <button key={p.id} className="conv-item" onClick={()=>{ setSel((p.numero_whatsapp||'').replace(/\D/g,'')); setBusca(''); }}>
+                  <div className="conv-av">{iniciais(p.nome)}</div>
+                  <div className="conv-meta"><div className="conv-top"><span className="conv-nome">{p.nome}</span></div><div className="conv-prev">{fmtTel(p.numero_whatsapp)}</div></div>
+                </button>
+              ))}
+            </>
+          )}
         </div>
         <div className="conv-thread">
           {!sel ? <div className="conv-empty">{Ic.conv}<p>Selecione uma conversa para começar</p></div> : (
             <>
               <div className="thread-head">
                 <button className="thread-back" onClick={()=>setSel(null)}>←</button>
-                <div className="conv-av sm">{iniciais(nomePorNumero[sel]||sel)}</div>
-                <div style={{flex:1,minWidth:0}}><div className="thread-nome">{nomePorNumero[sel]||sel}</div><div className="thread-num">{sel}</div></div>
-                <span className={'janela '+(janelaAberta?'ok':'off')}>{janelaAberta?'Janela 24h aberta':'Fora da janela 24h'}</span>
+                <div className="conv-av sm">{iniciais(nomeDe(sel))}</div>
+                <div style={{flex:1,minWidth:0}}>
+                  <div className="thread-nome">{nomeDe(sel)}</div>
+                  <div className="thread-num">{fmtTel(sel)}</div>
+                </div>
+                <div className="thread-acoes">
+                  <button className={'th-btn '+(botParado?'bot-off':'bot-on')} onClick={()=>onAlternarBot(sel, !botParado)} title={botParado?'Devolver a conversa para o bot':'Pausar o bot e assumir a conversa'}>{Ic.bot}<span>{botParado?'Equipe atendendo':'Bot ativo'}</span></button>
+                  {atendSel
+                    ? <button className="th-btn" onClick={()=>onAbrirAtend(atendSel)} title="Ver ficha do atendimento">{Ic.pipe}<span>Ficha</span></button>
+                    : <button className="th-btn" onClick={()=>onAgendar({ nome_paciente: nomePorChave[chaveSel] || '', numero_whatsapp: sel })} title="Agendar consulta">{Ic.cal}<span>Agendar</span></button>}
+                </div>
+              </div>
+              <div className="thread-sub">
+                <span className={'janela '+(janelaAberta?'ok':'off')}>{janelaAberta ? 'Pode responder livremente por mais '+horasRestantes+'h' : 'Fora da janela de 24h: só modelo aprovado'}</span>
+                {botParado && <span className="janela off" style={{background:'transparent'}}>O bot não responde enquanto a equipe estiver atendendo</span>}
               </div>
               <div className="thread-body">
-                {conversa.map(m => <Bolha key={m.id} m={m} />)}
+                {conversa.length===0 && <div className="conv-empty" style={{minHeight:160}}><p>Ainda não há mensagens com este número.</p></div>}
+                {conversa.map(m => <Bolha key={m.id} m={m} onReenviar={onReenviar} />)}
                 <div ref={fimRef}></div>
               </div>
               {janelaAberta ? (
                 <div className="thread-input">
-                  <input ref={fileRef} type="file" style={{display:'none'}} onChange={e=>{ const f=e.target.files[0]; if(f) onEnviarMidia(sel, f); e.target.value=''; }} />
+                  <input ref={fileRef} type="file" accept="image/*,application/pdf,audio/*,video/*,.doc,.docx" style={{display:'none'}} onChange={e=>{ const f=e.target.files[0]; if(f) onEnviarMidia(sel, f); e.target.value=''; }} />
                   <button className="thread-attach" title="Anexar arquivo" onClick={()=>fileRef.current && fileRef.current.click()}>{Ic.clip}</button>
-                  <input value={txt} onChange={e=>setTxt(e.target.value)} onKeyDown={e=>{ if(e.key==='Enter') enviar(); }} placeholder="Escreva uma mensagem..." />
+                  <input ref={inputRef} value={txt} onChange={e=>setTxt(e.target.value)} onKeyDown={e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); enviar(); } }} placeholder="Escreva uma mensagem..." />
                   <button className="thread-send" onClick={enviar} disabled={!txt.trim()}>{Ic.send}</button>
                 </div>
               ) : (
                 <div className="thread-fechada">
-                  <div style={{fontSize:13,color:'var(--ink-soft)',marginBottom:ultEntrada?8:0}}>{ultEntrada?'Passaram 24h desde a última mensagem do paciente. Só dá para enviar um modelo aprovado.':'Esta conversa ainda não teve mensagem recebida.'}</div>
+                  <div style={{fontSize:13,color:'var(--ink-soft)',marginBottom:8}}>{ultEntrada?'Passaram 24h desde a última mensagem do paciente. Pela regra da Meta, só dá para enviar um modelo aprovado. Quando ele responder, a conversa libera de novo.':'O paciente ainda não mandou mensagem para este número. Para iniciar, envie um modelo aprovado.'}</div>
                   {modelosAprovados.length>0
-                    ? <select className="pipe-search" style={{width:'100%'}} defaultValue="" onChange={e=>{ const tp=modelosAprovados.find(t=>t.id===e.target.value); if(tp) onEnviar({numero:sel, texto:tp.conteudo, tipo:'template'}); e.target.value=''; }}><option value="">Enviar um modelo...</option>{modelosAprovados.map(t=><option key={t.id} value={t.id}>{t.nome}</option>)}</select>
-                    : <div style={{fontSize:12.5,color:'var(--ink-faint)'}}>Cadastre modelos aprovados em Configurações para enviar nessas horas.</div>}
+                    ? <select className="pipe-search" style={{width:'100%'}} defaultValue="" onChange={e=>{ const tp=modelosAprovados.find(t=>String(t.id)===e.target.value); if(tp) enviarModelo(tp); e.target.value=''; }}><option value="">Enviar um modelo...</option>{modelosAprovados.map(t=><option key={t.id} value={t.id}>{t.nome}</option>)}</select>
+                    : <div style={{fontSize:12.5,color:'var(--ink-faint)'}}>Nenhum modelo aprovado ainda. Cadastre em Configurações → Modelos de mensagem.</div>}
                 </div>
               )}
             </>
@@ -1507,7 +1700,7 @@ function Conversas({ mensagens, conversas, pacientes, atend, templates, onEnviar
 }
 
 // ---------- PIPELINE ----------
-function Pipeline({ cols, atend, medById, medicos, medColor, onMove, onAgendar, onDetalhes, statusPorNumero, onAlternarBot, onEditarColunas }) {
+function Pipeline({ cols, atend, medById, medicos, medColor, onMove, onAgendar, onDetalhes, statusPorNumero, naoLidasPorChave, onAbrirConversa, onAlternarBot, onEditarColunas }) {
   const [fMed, setFMed] = useState('');
   const [fAss, setFAss] = useState('');
   const [busca, setBusca] = useState('');
@@ -1515,11 +1708,11 @@ function Pipeline({ cols, atend, medById, medicos, medColor, onMove, onAgendar, 
   const [overCol, setOverCol] = useState(null);
 
   const filtrado = useMemo(() => {
-    const q = busca.trim().toLowerCase();
+    const q = semAc(busca.trim());
     return atend.filter(a =>
       (!fMed || a.medico_id === +fMed) &&
       (!fAss || a.assunto === fAss) &&
-      (!q || (a.nome_paciente||'').toLowerCase().includes(q) || (a.numero_whatsapp||'').includes(q))
+      (!q || semAc(a.nome_paciente).includes(q) || (a.numero_whatsapp||'').includes(q))
     );
   }, [atend, fMed, fAss, busca]);
 
@@ -1564,7 +1757,7 @@ function Pipeline({ cols, atend, medById, medicos, medColor, onMove, onAgendar, 
                   onDrop={()=>drop(col.key)}>
                   {items.map(a => (
                     <LeadCard key={a.id} a={a} cols={cols} med={medById[a.medico_id]} medColor={medColor} onAgendar={onAgendar} onMove={onMove}
-                      onDetalhes={onDetalhes} statusBot={statusPorNumero[a.numero_whatsapp]} onAlternarBot={onAlternarBot}
+                      onDetalhes={onDetalhes} statusBot={statusPorNumero[numKey(a.numero_whatsapp)]} naoLidas={(naoLidasPorChave||{})[numKey(a.numero_whatsapp)]||0} onAbrirConversa={onAbrirConversa} onAlternarBot={onAlternarBot}
                       onDragStart={()=>setDragId(a.id)} onDragEnd={()=>setDragId(null)} dragging={dragId===a.id} />
                   ))}
                   {items.length===0 && <div style={{fontSize:12,color:'var(--ink-faint)',textAlign:'center',padding:'14px 0'}}>Vazio</div>}
@@ -1578,7 +1771,7 @@ function Pipeline({ cols, atend, medById, medicos, medColor, onMove, onAgendar, 
   );
 }
 
-function LeadCard({ a, cols, med, medColor, onAgendar, onDragStart, onDragEnd, dragging, onMove, onDetalhes, statusBot, onAlternarBot }) {
+function LeadCard({ a, cols, med, medColor, onAgendar, onDragStart, onDragEnd, dragging, onMove, onDetalhes, statusBot, naoLidas, onAbrirConversa, onAlternarBot }) {
   const ass = ASSUNTOS[a.assunto] || ASSUNTOS.outro;
   const idx = cols.findIndex(c => c.key === a.status_pipeline);
   const parado = statusBot === 'humano';
@@ -1592,7 +1785,7 @@ function LeadCard({ a, cols, med, medColor, onAgendar, onDragStart, onDragEnd, d
         <span className="assunto-tag" style={{background:ass.bg,color:ass.fg}}>{ass.label}</span>
       </div>
       {a.resumo_triagem && <div className="lead-resumo">{a.resumo_triagem}</div>}
-      {a.nova_mensagem_em && <div className="alerta-msg"><span className="alerta-dot"></span>Nova mensagem no WhatsApp</div>}
+      {(naoLidas>0 || a.nova_mensagem_em) && a.numero_whatsapp && <button className="alerta-msg" onClick={(e)=>{e.stopPropagation();onAbrirConversa(a.numero_whatsapp);}}><span className="alerta-dot"></span>{naoLidas>1 ? naoLidas+' mensagens novas' : 'Mensagem nova'}<span className="alerta-ir">Responder →</span></button>}
       <div className="lead-meta">
         <span className={'chip'+(a.tipo_paciente==='retorno'?' ret':a.tipo_paciente==='pos_operatorio'?' pos':'')}>{a.tipo_paciente==='retorno'?'Retorno':a.tipo_paciente==='pos_operatorio'?'Pós-op':'1ª vez'}</span>
         <span className="chip">{a.convenio==='particular'?'Particular':'Convênio'}</span>
@@ -1605,7 +1798,7 @@ function LeadCard({ a, cols, med, medColor, onAgendar, onDragStart, onDragEnd, d
       </div>
       <div className="lead-actions">
         {a.status_pipeline==='aguardando' && <button className="mini-btn" onClick={(e)=>{e.stopPropagation();onAgendar(a);}}>Agendar</button>}
-        {a.numero_whatsapp && <button className="mini-btn wa-btn" title="Abrir conversa no WhatsApp" onClick={(e)=>abrirWhats(a.numero_whatsapp, e)}>{Ic.whats}</button>}
+        {a.numero_whatsapp && <button className="mini-btn wa-btn" title="Abrir conversa" onClick={(e)=>{e.stopPropagation();onAbrirConversa(a.numero_whatsapp);}}>{Ic.conv}{naoLidas>0 && <span className="wa-badge">{naoLidas}</span>}</button>}
         {a.numero_whatsapp && <button className={'mini-btn'+(parado?'':' stop')} onClick={(e)=>{e.stopPropagation();onAlternarBot(a.numero_whatsapp, !parado);}} title={parado?'Reativar bot':'Pausar bot'}>{parado?'Reativar':'Parar bot'}</button>}
       </div>
     </div>
@@ -1613,7 +1806,7 @@ function LeadCard({ a, cols, med, medColor, onAgendar, onDragStart, onDragEnd, d
 }
 
 // ---------- PACIENTES ----------
-function Pacientes({ pacientes, atend, agend, medicos, onNovo, onEdit, readOnly }) {
+function Pacientes({ pacientes, atend, agend, medicos, onNovo, onEdit, onAbrirConversa, readOnly }) {
   const [q, setQ] = useState('');
   const [fMed, setFMed] = useState('');
   const norm = s => (s||'').trim().toLowerCase();
@@ -1639,7 +1832,7 @@ function Pacientes({ pacientes, atend, agend, medicos, onNovo, onEdit, readOnly 
   }
   const lista = useMemo(() => {
     let arr = pacientes;
-    if (q) arr = arr.filter(p => (p.nome||'').toLowerCase().includes(q.toLowerCase()) || (p.numero_whatsapp||'').includes(q));
+    if (q) arr = arr.filter(p => semAc(p.nome).includes(semAc(q)) || (p.numero_whatsapp||'').includes(q));
     if (fMed) arr = arr.filter(p => temMedico(p, +fMed));
     return arr;
   }, [pacientes, q, fMed, medsPorChave]);
@@ -1661,11 +1854,11 @@ function Pacientes({ pacientes, atend, agend, medicos, onNovo, onEdit, readOnly 
                 {lista.map(p => (
                   <tr key={p.id} onClick={()=>onEdit(p)} style={{cursor:'pointer'}}>
                     <td><span className="pac-av">{iniciais(p.nome)}</span><span className="pac-name">{p.nome}</span></td>
-                    <td data-lbl="Telefone">{p.numero_whatsapp||'—'}</td>
+                    <td data-lbl="Telefone">{p.numero_whatsapp?fmtTel(p.numero_whatsapp):'—'}</td>
                     <td data-lbl="Tipo">{p.tipo_paciente==='retorno'?'Retorno':p.tipo_paciente==='pos_operatorio'?'Pós-operatório':p.tipo_paciente==='novo'?'1ª vez':'—'}</td>
                     <td data-lbl="Convênio">{p.convenio==='particular'?'Particular':p.convenio?'Convênio':'—'}</td>
                     <td data-lbl={readOnly?'Consultas':'Contatos'}>{visitasPorTel[p.numero_whatsapp]||0}</td>
-                    <td style={{color:'var(--ink-faint)',fontSize:12}}>{readOnly?'Ver':'Editar'}</td>
+                    <td style={{color:'var(--ink-faint)',fontSize:12,whiteSpace:'nowrap'}}>{onAbrirConversa && p.numero_whatsapp && <button className="mini-btn wa-btn pac-conv" title="Abrir conversa" onClick={(e)=>{e.stopPropagation();onAbrirConversa(p.numero_whatsapp);}}>{Ic.conv}</button>}{readOnly?'Ver':'Editar'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -1677,7 +1870,7 @@ function Pacientes({ pacientes, atend, agend, medicos, onNovo, onEdit, readOnly 
   );
 }
 
-function ModalPaciente({ base, agend, medById, onClose, onSave, readOnly }) {
+function ModalPaciente({ base, agend, medById, onClose, onSave, onAbrirConversa, readOnly }) {
   const ed = base.paciente;
   const [nome, setNome] = useState(ed?.nome || '');
   const [tel, setTel] = useState(ed?.numero_whatsapp || '');
@@ -1737,6 +1930,9 @@ function ModalPaciente({ base, agend, medById, onClose, onSave, readOnly }) {
           <div className="field"><label>Data de nascimento</label><input type="date" value={nasc} onChange={e=>setNasc(e.target.value)} disabled={readOnly} /></div>
           <div className="field"><label>Observação</label><textarea value={obs} onChange={e=>setObs(e.target.value)} placeholder="Opcional" disabled={readOnly} /></div>
 
+          {ed && ed.numero_whatsapp && onAbrirConversa && (
+            <button className="btn-ghost" style={{width:'100%',display:'flex',alignItems:'center',justifyContent:'center',gap:8,marginBottom:14}} onClick={()=>onAbrirConversa(ed.numero_whatsapp)}>{Ic.conv}Abrir conversa</button>
+          )}
           {ed && (
             <div className="hist-block">
               {consultas.futuras.length > 0 && (
@@ -1926,7 +2122,7 @@ function DiaView({ refDate, evs, medColor, onNovo }) {
 }
 
 // ---------- MODAL DETALHES DO CARD ----------
-function ModalDetalhes({ a, cols, medicos, medById, statusBot, onAlternarBot, onClose, onSalvar, onExcluir, onAgendar }) {
+function ModalDetalhes({ a, cols, medicos, medById, statusBot, naoLidas, onAbrirConversa, onAlternarBot, onClose, onSalvar, onExcluir, onAgendar }) {
   const [edit, setEdit] = useState(false);
   const [nome, setNome] = useState(a.nome_paciente || '');
   const [medId, setMedId] = useState(a.medico_id || '');
@@ -1963,7 +2159,7 @@ function ModalDetalhes({ a, cols, medicos, medById, statusBot, onAlternarBot, on
                 <div><div style={{fontSize:12,color:'var(--ink-faint)'}}>Pagamento</div><div style={{fontSize:14}}>{a.convenio==='particular'?'Particular':'Convênio'}</div></div>
               </div>
               <div style={{display:'flex',gap:20}}>
-                <div><div style={{fontSize:12,color:'var(--ink-faint)'}}>Telefone</div><div style={{fontSize:14}}>{a.numero_whatsapp||'—'}</div></div>
+                <div><div style={{fontSize:12,color:'var(--ink-faint)'}}>Telefone</div><div style={{fontSize:14}}>{a.numero_whatsapp?fmtTel(a.numero_whatsapp):'—'}</div></div>
                 {a.criado_em && <div><div style={{fontSize:12,color:'var(--ink-faint)'}}>Entrou em</div><div style={{fontSize:14}}>{new Date(a.criado_em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'})}</div></div>}
               </div>
               {a.resumo_triagem && <div><div style={{fontSize:12,color:'var(--ink-faint)'}}>Resumo da triagem</div><div style={{fontSize:14}}>{a.resumo_triagem}</div></div>}
@@ -1997,8 +2193,8 @@ function ModalDetalhes({ a, cols, medicos, medById, statusBot, onAlternarBot, on
           )}
           {a.numero_whatsapp && !edit && (
             <div style={{display:'flex',flexDirection:'column',gap:8,marginTop:16}}>
-              <button className="btn-ghost" style={{width:'100%',display:'flex',alignItems:'center',justifyContent:'center',gap:8}} onClick={()=>abrirWhats(a.numero_whatsapp)}>{Ic.whats}Abrir conversa no WhatsApp</button>
-              <button className="btn-ghost" style={{width:'100%',color:parado?'var(--pine)':'var(--rose)',borderColor:parado?'rgba(31,93,76,.3)':'rgba(168,74,91,.3)'}} onClick={()=>onAlternarBot(a.numero_whatsapp, !parado)}>{parado?'Reativar o bot nesta conversa':'Pausar o bot (assumir conversa)'}</button>
+              <button className="btn-primary" style={{width:'100%',display:'flex',alignItems:'center',justifyContent:'center',gap:8}} onClick={()=>onAbrirConversa(a.numero_whatsapp)}>{Ic.conv}{naoLidas>0 ? 'Responder ('+naoLidas+(naoLidas>1?' novas':' nova')+')' : 'Abrir conversa'}</button>
+              <button className="btn-ghost" style={{width:'100%',color:parado?'var(--pine)':'var(--rose)',borderColor:parado?'rgba(31,93,76,.3)':'rgba(168,74,91,.3)'}} onClick={()=>onAlternarBot(a.numero_whatsapp, !parado)}>{parado?'Devolver a conversa para o bot':'Pausar o bot (equipe assume)'}</button>
             </div>
           )}
         </div>
@@ -2013,7 +2209,7 @@ function ModalDetalhes({ a, cols, medicos, medById, statusBot, onAlternarBot, on
 }
 
 // ---------- MODAL AGENDAR ----------
-function ModalAgendar({ medicos, agend, pacientes, user, base, onClose, onSave, onCancelar }) {
+function ModalAgendar({ medicos, agend, pacientes, user, base, onClose, onSave, onCancelar, onAbrirConversa }) {
   const pre = base.atend;        // lead da triagem
   const ev = base.evento;        // agendamento existente (edicao)
   const editando = !!ev;
@@ -2140,6 +2336,7 @@ function ModalAgendar({ medicos, agend, pacientes, user, base, onClose, onSave, 
           </div>
           <div className="field"><label>Observação</label><textarea value={obs} onChange={e=>setObs(e.target.value)} placeholder="Opcional" /></div>
           <div className="field"><label>Secretária responsável</label><input value={secretaria} onChange={e=>setSecretaria(e.target.value)} placeholder="Quem está agendando" /></div>
+          {ev && tel && onAbrirConversa && <button className="btn-ghost" style={{width:'100%',display:'flex',alignItems:'center',justifyContent:'center',gap:8}} onClick={()=>onAbrirConversa(tel)}>{Ic.conv}Abrir conversa com o paciente</button>}
         </div>
         <div className="modal-foot">
           {editando
