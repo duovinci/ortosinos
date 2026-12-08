@@ -648,7 +648,7 @@ const LATEST_UPDATE = ATUALIZACOES[0].id;
 // Endereços do n8n. Ficam fixos aqui para valer em todos os computadores e celulares da clínica.
 // O campo em Configurações só sobrescreve neste navegador (uso de teste).
 const AI_WEBHOOK_PADRAO = '';
-const WA_WEBHOOK_PADRAO = '';
+const WA_WEBHOOK_PADRAO = 'https://n8n.duovinci.tech/webhook/ortosinos-enviar';
 function aiWebhook(){ try { return localStorage.getItem('orto_ai_webhook') || AI_WEBHOOK_PADRAO; } catch(_) { return AI_WEBHOOK_PADRAO; } }
 
 function iniciais(nome){ return (nome||'?').split(' ').filter(Boolean).slice(0,2).map(p=>p[0].toUpperCase()).join(''); }
@@ -978,7 +978,8 @@ function App({ user, onLogout }) {
     try {
       const r = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ id: salva?.id, numero, texto: texto||null, tipo: tipo||'texto', midia_url: midia_url||null, midia_mime: midia_mime||null, midia_nome: midia_nome||null, template: template||null, variaveis: variaveis||null }) });
       if (!r.ok) throw new Error('falha');
-      await marcar('enviada');
+      // O n8n já gravou 'enviada' e o ID da Meta; aqui só atualiza a tela (sem sobrescrever 'entregue'/'lida')
+      if (salva) setMensagens(prev => prev.map(x => x.id === salva.id && x.status === 'enviando' ? { ...x, status: 'enviada' } : x));
     } catch(_) {
       await marcar('falhou');
       showToast('Mensagem não enviada. Toque nela para tentar de novo.');
@@ -1619,7 +1620,8 @@ function Conversas({ mensagens, conversas, pacientes, atend, templates, alvo, st
   function enviarModelo(tp) {
     const primeiro = (nomePorChave[chaveSel] || '').trim().split(/\s+/)[0] || '';
     const texto = tp.conteudo.replace(/\{\{\s*nome\s*\}\}/gi, primeiro);
-    onEnviar({ numero: sel, texto, tipo:'template', template: tp.nome, variaveis: { nome: primeiro } });
+    const temNome = /\{\{\s*nome\s*\}\}/i.test(tp.conteudo);
+    onEnviar({ numero: sel, texto, tipo:'template', template: tp.nome, variaveis: temNome ? { nome: primeiro } : null });
   }
 
   return (
