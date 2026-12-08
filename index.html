@@ -596,6 +596,7 @@
   .bolha.saida.bot .tick.lida { color:#2a86c7; }
   .bolha-txt { white-space:pre-wrap; word-break:break-word; }
   .bolha-img { max-width:280px; width:100%; border-radius:8px; display:block; margin-bottom:4px; cursor:zoom-in; background:rgba(0,0,0,.05); }
+  .bolha-img-vazia { width:240px; height:160px; }
   .bolha-audio { width:240px; max-width:100%; margin-bottom:2px; height:38px; }
   .bolha-doc { display:flex; align-items:center; gap:8px; padding:8px 10px; margin-bottom:3px; color:inherit; font-size:13px; background:rgba(0,0,0,.06); border-radius:8px; text-decoration:none; }
   .bolha-doc svg { width:20px; height:20px; flex-shrink:0; }
@@ -772,8 +773,38 @@ const { useState, useEffect, useMemo, useCallback, useRef, useLayoutEffect } = R
 const SUPABASE_URL = "https://vmiptszijvmefnnmrfgy.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZtaXB0c3ppanZtZWZubm1yZmd5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMzNTg3MDMsImV4cCI6MjA5ODkzNDcwM30.FWKCASPdHxeVj0gZ9hIW8AnyE1g9XQOopz0WTEOuSVw";
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+// Perfil de quem entrou (nome e médico vêm do cadastro de login)
+function perfilDoLogin(au){
+  const md = (au && au.user_metadata) || {};
+  return { email: (au && au.email) || '', nome: md.nome || (au && au.email) || 'Usuário', medico_id: md.medico_id || null };
+}
+// Arquivos (fotos, áudios, documentos) ficam privados: abrem por link temporário gerado na hora para quem está logado
+function caminhoMidia(url){
+  if (!url) return null;
+  const m = String(url).match(/\/storage\/v1\/object\/(?:public|sign|authenticated)\/midias\/([^?#]+)/);
+  return m ? decodeURIComponent(m[1]) : null;
+}
+const _midiaAssinada = new Map();
+async function assinarMidia(url, segundos){
+  const c = caminhoMidia(url);
+  if (!c) return url;
+  const seg = segundos || 3600;
+  const hit = _midiaAssinada.get(c);
+  if (hit && hit.ate > Date.now() + 120000) return hit.url;
+  try {
+    const { data, error } = await sb.storage.from('midias').createSignedUrl(c, seg);
+    if (error || !data || !data.signedUrl) return url;
+    _midiaAssinada.set(c, { url: data.signedUrl, ate: Date.now() + seg * 1000 });
+    return data.signedUrl;
+  } catch(_) { return url; }
+}
+function useMidiaUrl(url){
+  const [u, setU] = useState(() => { const c = caminhoMidia(url); const hit = c && _midiaAssinada.get(c); return hit ? hit.url : (c ? null : url); });
+  useEffect(() => { let vivo = true; if (url) assinarMidia(url).then(x => { if (vivo) setU(x); }); return () => { vivo = false; }; }, [url]);
+  return u;
+}
 
-// Login via Supabase (função fazer_login): usuários e senhas ficam no servidor, com hash. Nada de senha no código.
+// Login pelo Supabase Auth: a sessão libera o acesso às tabelas e arquivos. Nada de senha no código.
 
 // Fases padrão (fallback). As reais vêm da tabela pipeline_fases e são editáveis.
 const COLS_PADRAO = [
@@ -902,18 +933,16 @@ function Login({ onLogin }) {
   const [senha, setSenha] = useState('');
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
-  function finaliza(dados){ try { localStorage.setItem('orto_user', JSON.stringify(dados)); } catch(_) {} onLogin(dados); }
+  function finaliza(dados){ onLogin(dados); }
   async function entrar() {
     if (busy) return;
     const em = email.trim(); const pw = senha;
     if (!em || !pw) { setErr('Informe e-mail e senha.'); return; }
     setErr(''); setBusy(true);
     try {
-      const { data, error } = await sb.rpc('fazer_login', { p_email: em, p_senha: pw });
-      if (error) { setErr('Não foi possível entrar agora. Tente novamente.'); setBusy(false); return; }
-      const row = Array.isArray(data) ? data[0] : data;
-      if (!row) { setErr('E-mail ou senha incorretos.'); setBusy(false); return; }
-      finaliza({ email: row.email, nome: row.nome, medico_id: row.medico_id || null });
+      const { data, error } = await sb.auth.signInWithPassword({ email: em.toLowerCase(), password: pw });
+      if (error) { setErr(/invalid|credentials/i.test(error.message || '') ? 'E-mail ou senha incorretos.' : 'Não foi possível entrar agora. Tente novamente.'); setBusy(false); return; }
+      finaliza(perfilDoLogin(data.user));
     } catch(_) { setErr('Não foi possível entrar agora. Tente novamente.'); setBusy(false); }
   }
   return (
@@ -1173,6 +1202,7 @@ function App({ user, onLogout }) {
     };
     const url = waWebhook();
     if (!url) { await marcar('falhou'); showToast('Envio pelo WhatsApp ainda não configurado'); return; }
+    if (midia_url) midia_url = await assinarMidia(midia_url, 7200);
     try {
       const r = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ id: salva?.id, numero, texto: texto||null, tipo: tipo||'texto', midia_url: midia_url||null, midia_mime: midia_mime||null, midia_nome: midia_nome||null, template: template||null, variaveis: variaveis||null }) });
       if (!r.ok) throw new Error('falha');
@@ -1868,6 +1898,7 @@ const ROT_FASE = { aguardando: 'Aguardando', agendado: 'Agendado', pos_consulta:
 const ROT_ASSUNTO = { agendamento: 'Agendamento', cirurgico: 'Cirurgia', documento: 'Documentos', revisao: 'Retorno', duvida: 'Dúvida', urgencia: 'Urgência', outro: 'Outro' };
 
 function Bolha({ m, onReenviar, onAbrirImagem }) {
+  const src = useMidiaUrl(m.midia_url);
   const saida = m.direcao === 'saida';
   const ehBot = saida && m.autor === 'bot';
   const falhou = saida && m.status === 'falhou';
@@ -1878,10 +1909,10 @@ function Bolha({ m, onReenviar, onAbrirImagem }) {
     <div className={'bolha-row ' + (saida ? 'saida' : 'entrada')}>
       <div className={'bolha ' + (saida ? 'saida' : 'entrada') + (ehBot ? ' bot' : '') + (falhou ? ' falhou' : '')} onClick={falhou && onReenviar ? () => onReenviar(m) : undefined} title={falhou ? 'Não enviada. Toque para tentar de novo' : undefined}>
         {m.tipo === 'template' && <div className="bolha-tag">Modelo</div>}
-        {m.tipo === 'imagem' && m.midia_url && <img src={m.midia_url} alt="" className="bolha-img" loading="lazy" onClick={(e) => { e.stopPropagation(); onAbrirImagem(m.midia_url); }} />}
-        {m.tipo === 'audio' && m.midia_url && <audio controls preload="none" src={m.midia_url} className="bolha-audio"></audio>}
-        {m.tipo === 'video' && m.midia_url && <video controls preload="metadata" src={m.midia_url} className="bolha-img"></video>}
-        {m.tipo === 'documento' && m.midia_url && <a href={m.midia_url} target="_blank" rel="noreferrer" className="bolha-doc" onClick={e => e.stopPropagation()}>{Ic.doc}<span>{m.midia_nome || 'Documento'}</span></a>}
+        {m.tipo === 'imagem' && m.midia_url && (src ? <img src={src} alt="" className="bolha-img" loading="lazy" onClick={(e) => { e.stopPropagation(); onAbrirImagem(src); }} /> : <div className="bolha-img bolha-img-vazia"></div>)}
+        {m.tipo === 'audio' && m.midia_url && src && <audio controls preload="none" src={src} className="bolha-audio"></audio>}
+        {m.tipo === 'video' && m.midia_url && src && <video controls preload="metadata" src={src} className="bolha-img"></video>}
+        {m.tipo === 'documento' && m.midia_url && <a href={src || '#'} target="_blank" rel="noreferrer" className="bolha-doc" onClick={e => e.stopPropagation()}>{Ic.doc}<span>{m.midia_nome || 'Documento'}</span></a>}
         {baixando && <div className="bolha-carregando">{rotMidia}{m.direcao === 'entrada' ? ' · carregando...' : ''}</div>}
         {m.texto && <div className="bolha-txt">{m.texto}</div>}
         <div className="bolha-meta">{ehBot ? <span className="bolha-autor">Bot · </span> : (saida && m.autor ? <span className="bolha-autor">{primeiroUltimo(m.autor)} · </span> : null)}{fmtHora(m.criado_em)}{saida && <span className={'tick ' + (m.status === 'lida' ? 'lida' : '') + (falhou ? ' falhou' : '')}>{tick}</span>}</div>
@@ -3234,10 +3265,24 @@ function Dashboard({ cols, atend, agend, medicos, medById, medColor }) {
 
 // Raiz: cuida só do login. Monta o App do zero a cada entrada (key),
 // evitando tela branca / estado preso ao trocar de usuário.
+// Sessão: o login é do Supabase (tabelas e arquivos só abrem para quem entrou). Ao reabrir o app, a sessão continua.
 function Root(){
-  const [user, setUser] = useState(() => { try { return JSON.parse(localStorage.getItem('orto_user')); } catch { return null; } });
-  function logout(){ try { localStorage.removeItem('orto_user'); } catch(_) {} setUser(null); }
-  if (!user) return <Login onLogin={setUser} />;
+  const [estado, setEstado] = useState('carregando');
+  const [user, setUser] = useState(null);
+  useEffect(() => {
+    let vivo = true;
+    sb.auth.getSession().then(({ data }) => {
+      if (!vivo) return;
+      const sess = data && data.session;
+      if (!sess) { try { localStorage.removeItem('orto_user'); } catch(_) {} setEstado('fora'); return; }
+      setUser(perfilDoLogin(sess.user)); setEstado('dentro');
+    }).catch(() => { if (vivo) setEstado('fora'); });
+    const { data: sub } = sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT') { setUser(null); setEstado('fora'); } });
+    return () => { vivo = false; try { sub.subscription.unsubscribe(); } catch(_) {} };
+  }, []);
+  async function logout(){ try { localStorage.removeItem('orto_user'); } catch(_) {} try { await sb.auth.signOut(); } catch(_) {} setUser(null); setEstado('fora'); }
+  if (estado === 'carregando') return <div className="login-wrap"><div className="dempty">Carregando...</div></div>;
+  if (estado === 'fora' || !user) return <Login onLogin={(u) => { setUser(u); setEstado('dentro'); }} />;
   return <App key={user.email} user={user} onLogout={logout} />;
 }
 ReactDOM.createRoot(document.getElementById('root')).render(<Root />);
