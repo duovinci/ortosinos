@@ -583,6 +583,7 @@
   .thread-sub .janela { white-space:normal; }
   .conv-sec { font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-faint); padding:12px 10px 4px; }
   .bolha.falhou { cursor:pointer; outline:2px solid var(--rose); outline-offset:1px; }
+  .bolha-carregando { font-size:12.5px; opacity:.75; font-style:italic; }
   .bolha-falhou { font-size:11px; font-weight:600; margin-top:4px; opacity:.95; }
   .bolha-tag { font-size:10px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; opacity:.75; margin-bottom:3px; }
   .tick.falhou { color:#ffb4b4; font-weight:700; }
@@ -1050,13 +1051,21 @@ function App({ user, onLogout }) {
   }
   async function enviarMidia(numero, file) {
     if (!file) return;
-    const ext = (file.name.split('.').pop() || 'bin').toLowerCase();
-    const path = numero + '/' + Date.now() + '.' + ext;
-    const up = await sb.storage.from('midias').upload(path, file, { upsert: true, contentType: file.type });
-    if (up.error) { showToast('Para enviar arquivos, falta liberar o armazenamento de mídia.'); return; }
+    const mime = (file.type || '').toLowerCase();
+    // Formatos que o WhatsApp aceita em cada tipo; o resto vai como documento (ex.: foto HEIC do iPhone)
+    let tipo = 'documento';
+    if (['image/jpeg','image/png'].includes(mime)) tipo = 'imagem';
+    else if (['audio/aac','audio/mp4','audio/mpeg','audio/amr','audio/ogg'].includes(mime)) tipo = 'audio';
+    else if (['video/mp4','video/3gpp'].includes(mime)) tipo = 'video';
+    const limiteMB = { imagem: 5, audio: 16, video: 16, documento: 100 }[tipo];
+    if (file.size > limiteMB * 1024 * 1024) { showToast('Arquivo muito grande. O limite do WhatsApp para ' + (tipo==='imagem'?'fotos':tipo==='documento'?'documentos':tipo+'s') + ' é ' + limiteMB + ' MB.'); return; }
+    const ext = ((file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g,'') || 'bin').slice(0,8);
+    const path = 'saida/' + numero.replace(/\D/g,'') + '/' + Date.now() + '-' + Math.random().toString(36).slice(2,8) + '.' + ext;
+    showToast('Enviando arquivo...');
+    const up = await sb.storage.from('midias').upload(path, file, { upsert: false, contentType: mime || 'application/octet-stream' });
+    if (up.error) { showToast('Não foi possível subir o arquivo. Tente de novo.'); return; }
     const pub = sb.storage.from('midias').getPublicUrl(path);
-    const tipo = file.type.startsWith('image/') ? 'imagem' : file.type.startsWith('audio/') ? 'audio' : file.type.startsWith('video/') ? 'video' : 'documento';
-    await enviarMensagem({ numero, tipo, midia_url: pub.data && pub.data.publicUrl, midia_mime: file.type, midia_nome: file.name });
+    await enviarMensagem({ numero, tipo, midia_url: pub.data && pub.data.publicUrl, midia_mime: mime, midia_nome: file.name });
   }
   // CRUD de modelos e automações
   async function salvarTemplate(t) {
@@ -1681,7 +1690,8 @@ function Bolha({ m, onReenviar }) {
     <div className={'bolha-row '+(saida?'saida':'entrada')}>
       <div className={'bolha '+(saida?'saida':'entrada')+(falhou?' falhou':'')} onClick={falhou && onReenviar ? ()=>onReenviar(m) : undefined} title={falhou?'Não enviada. Toque para tentar de novo':undefined}>
         {m.tipo==='template' && <div className="bolha-tag">Modelo</div>}
-        {m.tipo==='imagem' && m.midia_url && <img src={m.midia_url} alt="" className="bolha-img" />}
+        {m.tipo==='imagem' && m.midia_url && <a href={m.midia_url} target="_blank" rel="noreferrer"><img src={m.midia_url} alt="" className="bolha-img" loading="lazy" /></a>}
+        {m.tipo!=='texto' && m.tipo!=='template' && !m.midia_url && !(m.texto||'').includes('não pôde ser baixado') && <div className="bolha-carregando">{({imagem:'Foto',audio:'Áudio',video:'Vídeo',documento:'Documento'}[m.tipo]||'Arquivo')}{m.direcao==='entrada' ? ' · carregando...' : ''}</div>}
         {m.tipo==='audio' && m.midia_url && <audio controls src={m.midia_url} className="bolha-audio"></audio>}
         {(m.tipo==='documento' || m.tipo==='video') && m.midia_url && <a href={m.midia_url} target="_blank" rel="noreferrer" className="bolha-doc">{Ic.doc}<span>{m.midia_nome || (m.tipo==='video'?'Vídeo':'Documento')}</span></a>}
         {m.texto && <div className="bolha-txt">{m.texto}</div>}
