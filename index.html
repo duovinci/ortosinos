@@ -1473,7 +1473,7 @@ function Home({ user, atend, agend, medById, medColor, naoLidas, onView, onNovoA
               <div className="prox-row" key={e.id}>
                 <span className="prox-dot" style={{background:medColor(e.medico_id)}}></span>
                 <div style={{flex:1,minWidth:0}}>
-                  <div style={{fontSize:14,fontWeight:600,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{e.nome_paciente||'Sem nome'}</div>
+                  <div style={{fontSize:14,fontWeight:600,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{e.status==='confirmado'?'✓ ':''}{e.nome_paciente||'Sem nome'}</div>
                   <div style={{fontSize:12,color:'var(--ink-faint)'}}>{medById[e.medico_id]?primeiroUltimo(medById[e.medico_id].nome):'Sem médico'}</div>
                 </div>
                 <div style={{fontSize:12.5,color:'var(--ink-soft)',textAlign:'right',whiteSpace:'nowrap',lineHeight:1.35}}>{new Date(e.inicio).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}<br/>{fmtHora(e.inicio)}</div>
@@ -1555,7 +1555,7 @@ function AutomacoesCard({ automacoes, templates, onSalvar }) {
   return (
     <div className="cfg-card">
       <div className="dtitle">Automações</div>
-      <div className="dsub" style={{marginTop:2}}>Mensagens automáticas de agenda. Passam a funcionar quando o WhatsApp oficial estiver ligado.</div>
+      <div className="dsub" style={{marginTop:2}}>Enviadas sozinhas pelo WhatsApp, das 8h às 20h, só depois que o modelo for aprovado pela Meta. A confirmação vai com os botões Confirmar e Preciso remarcar: quem confirma fica com ✓ na agenda, quem pede para remarcar vai para a equipe. O lembrete só vai para quem ainda não confirmou.</div>
       {linha('lembrete','Lembrete de consulta',24)}
       {linha('confirmacao','Confirmação de consulta',48)}
     </div>
@@ -1640,7 +1640,7 @@ function waFormat(txt) {
     .replace(/~([^~\n]+)~/g, '<s>$1</s>')
     .replace(/\n/g, '<br>');
 }
-const BOT_EXEMPLOS = { nome:'Maria', medico:'Dr. José Salvador', especialidade:'especialista em cirurgia de joelho, quadril e ombro', dor:'no joelho, quadril ou ombro', artigo:'o', opcoes:'1, 2 ou 3' };
+const BOT_EXEMPLOS = { data:'10/12', hora:'14h30', nome:'Maria', medico:'Dr. José Salvador', especialidade:'especialista em cirurgia de joelho, quadril e ombro', dor:'no joelho, quadril ou ombro', artigo:'o', opcoes:'1, 2 ou 3' };
 const numerosOpcoes = (t) => Array.from(new Set(((t||'').match(/^\s*(\d{1,2})\s*-/gm) || []).map(x => x.replace(/\D/g,''))));
 
 function BotTextoCard({ item, user, onSalvo, aberto, onToggle }) {
@@ -2664,7 +2664,7 @@ function MesView({ refDate, evs, medColor, ehHoje, onNovo, onEditar }) {
         return (
           <div className={'day-cell'+(outro?' other':'')+(ehHoje(d)?' today':'')} key={i} onClick={()=>onNovo(new Date(d.getFullYear(),d.getMonth(),d.getDate(),9,0))}>
             <div className="day-num">{d.getDate()}</div>
-            {evd.slice(0,3).map(e=><div className="ev" key={e.id} style={{background:medColor(e.medico_id)}} title={e.nome_paciente} onClick={(ev)=>{ev.stopPropagation();onEditar(e);}}>{fmtHora(e.inicio)} {primeiroUltimo(e.nome_paciente)}</div>)}
+            {evd.slice(0,3).map(e=><div className="ev" key={e.id} style={{background:medColor(e.medico_id)}} title={e.nome_paciente} onClick={(ev)=>{ev.stopPropagation();onEditar(e);}}>{fmtHora(e.inicio)} {e.status==='confirmado'?'✓ ':''}{primeiroUltimo(e.nome_paciente)}</div>)}
             {evd.length>3 && <div style={{fontSize:10,color:'var(--ink-faint)',paddingLeft:2}}>+{evd.length-3} mais</div>}
           </div>
         );
@@ -2709,7 +2709,7 @@ function DiaView({ refDate, evs, medColor, onNovo }) {
           return (
             <div className="hour-row day" key={h}>
               <div className="hour-label">{h}:00</div>
-              <div className="hour-slot" onClick={()=>onNovo(cel)}>{evh.map(e=><div className="slot-ev" key={e.id} style={{background:medColor(e.medico_id)}} onClick={(ev)=>{ev.stopPropagation();onEditar(e);}}>{fmtHora(e.inicio)} · {e.nome_paciente} {e.origem==='ligacao'?'(ligação)':''}</div>)}</div>
+              <div className="hour-slot" onClick={()=>onNovo(cel)}>{evh.map(e=><div className="slot-ev" key={e.id} style={{background:medColor(e.medico_id)}} onClick={(ev)=>{ev.stopPropagation();onEditar(e);}}>{fmtHora(e.inicio)} · {e.status==='confirmado'?'✓ ':''}{e.nome_paciente} {e.origem==='ligacao'?'(ligação)':''}</div>)}</div>
             </div>
           );
         })}
