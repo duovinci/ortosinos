@@ -602,6 +602,7 @@
   .tpl-status.rascunho { background:var(--line-soft); color:var(--ink-soft); }
   .tpl-status.pendente { background:rgba(184,145,47,.18); color:var(--gold); }
   .tpl-status.aprovado { background:rgba(31,93,76,.14); color:var(--pine); }
+  .tpl-status.rejeitado, .tpl-status.desativado, .tpl-status.pausado { background:rgba(168,74,91,.12); color:var(--rose); }
   .tpl-edit { margin-top:12px; padding-top:14px; border-top:1px solid var(--line); }
   .mini-num { width:56px; padding:5px 7px; border:1px solid var(--line); border-radius:7px; background:var(--field); color:var(--ink); }
   .mini-sel { padding:5px 7px; border:1px solid var(--line); border-radius:7px; background:var(--field); color:var(--ink); max-width:150px; }
@@ -1391,7 +1392,7 @@ function TemplateEditor({ t, onClose, onSalvar, onExcluir }) {
 function TemplatesCard({ templates, onSalvar, onExcluir }) {
   const [edit, setEdit] = useState(null);
   const vazio = { nome:'', categoria:'lembrete', conteudo:'', status:'rascunho' };
-  const rotStatus = { rascunho:'rascunho', pendente:'em análise', aprovado:'aprovado' };
+  const rotStatus = { rascunho:'rascunho', pendente:'em análise', aprovado:'aprovado', rejeitado:'recusado', pausado:'pausado', desativado:'desativado' };
   return (
     <div className="cfg-card">
       <div className="hc-head"><div className="dtitle">Modelos de mensagem</div>{!edit && <button className="link-btn" onClick={()=>setEdit(vazio)}>+ Novo modelo</button>}</div>
@@ -1780,7 +1781,8 @@ function Conversas({ mensagens, conversas, pacientes, atend, templates, alvo, st
   const ultEntrada = sel ? [...conversa].reverse().find(m => m.direcao==='entrada') : null;
   const janelaAberta = ultEntrada ? (Date.now() - new Date(ultEntrada.criado_em).getTime() < 24*3600*1000) : false;
   const horasRestantes = ultEntrada ? Math.max(0, 24 - Math.floor((Date.now() - new Date(ultEntrada.criado_em).getTime())/3600000)) : 0;
-  const modelosAprovados = templates.filter(t => t.status==='aprovado');
+  // Só modelos que a secretária consegue mandar à mão: sem variáveis além de {{nome}} (lembrete/confirmação são automáticos)
+  const modelosAprovados = templates.filter(t => t.status==='aprovado' && !/\{\{\s*(?!nome\s*\}\})[^}]*\}\}/i.test(t.conteudo || ''));
   const chaveSel = sel ? numKey(sel) : '';
   const botParado = statusPorChave && statusPorChave[chaveSel] === 'humano';
   const atendSel = useMemo(() => {
