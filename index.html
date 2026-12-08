@@ -462,6 +462,34 @@
   /* ASSISTENTE IA */
   .ai-fab { position:fixed; right:22px; bottom:22px; width:54px; height:54px; border-radius:50%; background:var(--pine); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 20px rgba(10,20,28,.3); z-index:60; transition:transform .15s, background .15s; }
   .cfg-mobile { display:none; gap:8px; margin-top:12px; }
+  .bot-intro { font-size:13.5px; color:var(--ink-soft); background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:12px 16px; margin-bottom:14px; }
+  .bot-grupo { margin-bottom:22px; }
+  .bot-grupo-tit { font-size:11.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-faint); margin:0 0 8px 2px; }
+  .bot-item { background:var(--card); border:1px solid var(--line); border-radius:12px; margin-bottom:8px; overflow:hidden; transition:border-color .15s, box-shadow .15s; }
+  .bot-item.open { border-color:var(--pine); box-shadow:var(--shadow); }
+  .bot-item-head { width:100%; display:flex; align-items:center; gap:12px; padding:13px 16px; text-align:left; font-family:inherit; }
+  .bot-item-head:hover { background:var(--line-soft); }
+  .bot-item-tit { font-size:14px; font-weight:600; color:var(--ink); display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .bot-item-prev { font-size:12.5px; color:var(--ink-faint); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .bot-tag { font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:10px; background:rgba(184,145,47,.16); color:var(--gold); }
+  .bot-chev { font-size:20px; color:var(--ink-faint); width:20px; text-align:center; flex-shrink:0; }
+  .bot-item-body { padding:2px 16px 16px; }
+  .bot-ajuda { font-size:12.5px; color:var(--ink-soft); margin-bottom:8px; }
+  .bot-aviso { font-size:12.5px; color:var(--ink-soft); background:rgba(31,93,76,.08); border-left:3px solid var(--pine); padding:8px 10px; border-radius:6px; margin-bottom:10px; }
+  .bot-alerta { font-size:12.5px; color:var(--rose); background:rgba(168,74,91,.08); padding:7px 10px; border-radius:6px; margin-top:8px; }
+  .bot-vars { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px; font-size:12px; color:var(--ink-faint); }
+  .bot-var { font-size:12px; font-family:ui-monospace,Menlo,monospace; padding:3px 8px; border-radius:8px; background:var(--line-soft); color:var(--ink); border:1px solid var(--line); }
+  .bot-var:hover { border-color:var(--pine); color:var(--pine); }
+  .bot-ta { width:100%; min-height:90px; resize:vertical; font-family:inherit; font-size:14px; line-height:1.5; padding:12px 14px; border-radius:10px; border:1px solid var(--line); background:var(--field); color:var(--ink); box-sizing:border-box; }
+  .bot-ta:focus { outline:none; border-color:var(--pine); box-shadow:0 0 0 3px rgba(31,93,76,.12); }
+  .bot-dica { font-size:11.5px; color:var(--ink-faint); margin-top:4px; font-family:ui-monospace,Menlo,monospace; }
+  .bot-prev-wrap { background:#e9e2d6; border-radius:10px; padding:14px; margin-top:10px; }
+  :root[data-theme="dark"] .bot-prev-wrap { background:#0b1a2c; }
+  .bot-prev { background:#fff; color:#111b21; border-radius:8px 8px 8px 2px; padding:9px 12px; max-width:420px; font-size:14px; line-height:1.45; box-shadow:0 1px 1px rgba(0,0,0,.12); }
+  :root[data-theme="dark"] .bot-prev { background:#1f2c34; color:#e9edef; }
+  .bot-acoes { display:flex; align-items:center; gap:8px; margin-top:12px; flex-wrap:wrap; }
+  .bot-acoes .btn-primary:disabled { opacity:.45; cursor:default; }
+  .bot-acoes .btn-primary, .bot-acoes .btn-ghost { width:auto; padding:9px 18px; margin:0; }
   @media (max-width:560px){ .cfg-mobile { display:flex; } .nav-extra, .side-foot .logout-btn { display:none !important; } .side-foot { flex:0 0 0 !important; } }
   .btn-primary > svg.ic, .btn-ghost > svg.ic { width:17px; height:17px; flex:none; }
   .alerta-ir { white-space:nowrap; }
@@ -517,7 +545,8 @@
   .conv-empty { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; color:var(--ink-faint); }
   .conv-empty svg { width:42px; height:42px; opacity:.45; }
   .thread-head { display:flex; align-items:center; gap:11px; padding:12px 16px; border-bottom:1px solid var(--line-soft); }
-  .thread-back { display:none; font-size:22px; line-height:1; color:var(--ink-soft); padding-right:2px; }
+  .thread-back { display:none; align-items:center; gap:4px; font-size:20px; line-height:1; color:var(--pine); font-weight:600; padding:6px 8px 6px 2px; margin-right:2px; }
+  .thread-back span { font-size:13px; }
   .thread-nome { font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .thread-num { font-size:11.5px; color:var(--ink-faint); }
   .janela { font-size:11px; font-weight:600; padding:4px 9px; border-radius:20px; white-space:nowrap; flex-shrink:0; }
@@ -563,7 +592,8 @@
     .conv-list { border-right:none; }
     .conversas-wrap.has-sel .conv-list { display:none; }
     .conversas-wrap:not(.has-sel) .conv-thread { display:none; }
-    .thread-back { display:block; }
+    .thread-back { display:flex; }
+    .conversas-wrap.has-sel .thread-head .conv-av { display:none; }
   }
 
   /* MODELOS / AUTOMAÇÕES */
@@ -614,6 +644,11 @@ const MED_CORES = ['#1f5d4c','#2f6f8f','#c2703d','#b8912f','#a84a5b','#6b4e8f','
 
 // Changelog mostrado na aba Atualizações. O id do topo controla o aviso de "novo".
 const ATUALIZACOES = [
+  { id: '2026-12-08', data: '8 dez 2026', titulo: 'Módulo Bot e WhatsApp oficial', itens: [
+    'Novo módulo Bot: edite qualquer mensagem que o bot manda no WhatsApp, com prévia e opção de voltar ao texto original',
+    'Conversas no celular: botão "Conversas" no topo da conversa, e o voltar do celular também retorna para a lista',
+    'Mensagens pela API oficial da Meta: entram no CRM e mostram enviada, entregue e lida',
+  ] },
   { id: '2026-12-03b', data: '3 dez 2026', titulo: 'Tudo leva para a conversa no CRM', itens: [
     'O botão de conversa nos atendimentos, pacientes e agenda abre o chat aqui dentro, não mais no WhatsApp',
     'Aviso de mensagem nova com botão "Abrir", direto na conversa certa',
@@ -1228,7 +1263,7 @@ function App({ user, onLogout }) {
   }
 
   // Médico não acessa o pipeline geral nem relatórios; se cair neles, manda pra agenda.
-  const viewAtual = (ehMedico && (view === 'pipeline' || view === 'relatorios' || view === 'home' || view === 'conversas')) ? 'calendario' : view;
+  const viewAtual = (ehMedico && (view === 'pipeline' || view === 'relatorios' || view === 'home' || view === 'conversas' || view === 'bot')) ? 'calendario' : view;
 
   return (
     <div className="shell">
@@ -1239,11 +1274,12 @@ function App({ user, onLogout }) {
         </div>
         {!ehMedico && <button className={'nav-item'+(viewAtual==='home'?' active':'')} onClick={()=>setView('home')}>{Ic.home}<span>Início</span></button>}
         {!ehMedico && <button className={'nav-item'+(viewAtual==='pipeline'?' active':'')} onClick={()=>setView('pipeline')}>{Ic.pipe}<span>Atendimentos</span></button>}
-        {!ehMedico && <button className={'nav-item'+(viewAtual==='conversas'?' active':'')} onClick={()=>setView('conversas')}>{Ic.conv}<span>Conversas</span>{naoLidasTotal>0 && <span className="nav-count">{naoLidasTotal}</span>}</button>}
+        {!ehMedico && <button className={'nav-item'+(viewAtual==='conversas'?' active':'')} onClick={()=>{ if (viewAtual==='conversas') setConvAlvo({ limpar:true, t:Date.now() }); setView('conversas'); }}>{Ic.conv}<span>Conversas</span>{naoLidasTotal>0 && <span className="nav-count">{naoLidasTotal}</span>}</button>}
         <button className={'nav-item'+(viewAtual==='calendario'?' active':'')} onClick={()=>setView('calendario')}>{Ic.cal}<span>{ehMedico?'Minha agenda':'Calendário'}</span></button>
         <button className={'nav-item'+(viewAtual==='pacientes'?' active':'')} onClick={()=>setView('pacientes')}>{Ic.users}<span>{ehMedico?'Meus pacientes':'Pacientes'}</span></button>
         {!ehMedico && <button className={'nav-item'+(viewAtual==='relatorios'?' active':'')} onClick={()=>setView('relatorios')}>{Ic.chart}<span>Relatórios</span></button>}
         <div className="nav-bottom">
+          {!ehMedico && <button className={'nav-item'+(viewAtual==='bot'?' active':'')} onClick={()=>setView('bot')}>{Ic.bot}<span>Bot</span></button>}
           <button className={'nav-item nav-extra'+(viewAtual==='novidades'?' active':'')} onClick={()=>{ setView('novidades'); marcarNovidades(); }}>{Ic.spark}<span>Atualizações</span>{!novSeen && <span className="nav-dot"></span>}</button>
           <button className={'nav-item'+(viewAtual==='config'?' active':'')} onClick={()=>setView('config')}>{Ic.cog}<span>Configurações</span></button>
         </div>
@@ -1258,6 +1294,7 @@ function App({ user, onLogout }) {
           viewAtual==='home' ? <Home user={user} atend={atend} agend={agend} medById={medById} medColor={medColor} naoLidas={naoLidasTotal} onView={setView} onNovoAgendamento={()=>setModal({type:'agendar'})} /> :
           viewAtual==='conversas' ? <Conversas mensagens={mensagens} conversas={conversas} pacientes={pacientes} atend={atend} templates={templates} alvo={convAlvo} statusPorChave={statusPorChave} onAlternarBot={alternarBot} onAbrirAtend={abrirDetalhes} onAgendar={(a)=>setModal({type:'agendar', atend:a})} onSelChange={(n)=>{ convAbertaRef.current = n ? numKey(n) : null; }} onEnviar={enviarMensagem} onReenviar={reenviarMensagem} onEnviarMidia={enviarMidia} onVista={marcarConversaVista} waConfigurado={!!waWebhook()} /> :
           viewAtual==='novidades' ? <Atualizacoes /> :
+          viewAtual==='bot' ? <BotTextos user={user} showToast={showToast} /> :
           viewAtual==='config' ? <Configuracoes user={user} templates={templates} automacoes={automacoes} onSalvarTemplate={salvarTemplate} onExcluirTemplate={excluirTemplate} onSalvarAutomacao={salvarAutomacao} onSair={sair} onAtualizacoes={()=>{ setView('novidades'); marcarNovidades(); }} /> :
           viewAtual==='pipeline' ? <Pipeline cols={cols} atend={atend} medById={medById} medicos={medicos} medColor={medColor} onMove={moverPipeline} onAgendar={(a)=>setModal({type:'agendar', atend:a})} onDetalhes={abrirDetalhes} statusPorNumero={statusPorChave} naoLidasPorChave={naoLidasPorChave} onAbrirConversa={abrirConversa} onAlternarBot={alternarBot} onEditarColunas={()=>setModal({type:'fases'})} /> :
           viewAtual==='relatorios' ? <Dashboard cols={cols} atend={atend} agend={agend} medicos={medicos} medById={medById} medColor={medColor} /> :
@@ -1467,6 +1504,126 @@ function Atualizacoes() {
   );
 }
 
+// ---------- BOT (textos que o bot manda no WhatsApp) ----------
+// Formatação do WhatsApp para a prévia: *negrito*, _itálico_, ~riscado~
+function waFormat(txt) {
+  const esc = (txt || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return esc
+    .replace(/\*([^*\n]+)\*/g, '<b>$1</b>')
+    .replace(/(^|[\s(])_([^_\n]+)_/g, '$1<i>$2</i>')
+    .replace(/~([^~\n]+)~/g, '<s>$1</s>')
+    .replace(/\n/g, '<br>');
+}
+const BOT_EXEMPLOS = { nome:'Maria', medico:'Dr. José Salvador', especialidade:'especialista em cirurgia de joelho, quadril e ombro', dor:'no joelho, quadril ou ombro', artigo:'o', opcoes:'1, 2 ou 3' };
+const numerosOpcoes = (t) => Array.from(new Set(((t||'').match(/^\s*(\d{1,2})\s*-/gm) || []).map(x => x.replace(/\D/g,''))));
+
+function BotTextoCard({ item, user, onSalvo, aberto, onToggle }) {
+  const [txt, setTxt] = useState(item.texto || '');
+  const [salvando, setSalvando] = useState(false);
+  const [prev, setPrev] = useState(false);
+  const taRef = useRef(null);
+  useEffect(() => { setTxt(item.texto || ''); }, [item.texto]);
+  useEffect(() => { const el = taRef.current; if (el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight + 2, 520) + 'px'; } }, [txt, aberto]);
+  const vars = Array.isArray(item.variaveis) ? item.variaveis : [];
+  const mudou = txt !== (item.texto || '');
+  const vazio = !txt.trim();
+  const diferenteDoPadrao = (item.texto || '') !== item.padrao;
+  const faltam = item.tem_opcoes ? numerosOpcoes(item.padrao).filter(n => !numerosOpcoes(txt).includes(n)) : [];
+  const desconhecidas = Array.from(new Set((txt.match(/\{(\w+)\}/g) || []).map(v => v.slice(1,-1)).filter(v => !vars.includes(v))));
+  const faltandoVar = vars.filter(v => item.padrao.includes('{'+v+'}') && !txt.includes('{'+v+'}'));
+  const preview = txt.replace(/\{(\w+)\}/g, (m,k) => BOT_EXEMPLOS[k] !== undefined && vars.includes(k) ? BOT_EXEMPLOS[k] : m);
+
+  function inserir(v) {
+    const el = taRef.current; const tag = '{' + v + '}';
+    if (!el) { setTxt(t => t + tag); return; }
+    const a = el.selectionStart ?? txt.length, b = el.selectionEnd ?? txt.length;
+    const novo = txt.slice(0, a) + tag + txt.slice(b);
+    setTxt(novo);
+    requestAnimationFrame(() => { el.focus(); el.selectionStart = el.selectionEnd = a + tag.length; });
+  }
+  async function salvar(valor) {
+    const v = valor !== undefined ? valor : txt;
+    if (!v.trim()) return;
+    setSalvando(true);
+    const { error } = await sb.from('bot_textos').update({ texto: v, atualizado_em: new Date().toISOString(), atualizado_por: user?.nome || null }).eq('chave', item.chave);
+    setSalvando(false);
+    onSalvo(item.chave, v, error);
+  }
+  return (
+    <div className={'bot-item'+(aberto?' open':'')}>
+      <button className="bot-item-head" onClick={onToggle}>
+        <div style={{minWidth:0,flex:1}}>
+          <div className="bot-item-tit">{item.titulo}{diferenteDoPadrao && <span className="bot-tag">editado</span>}</div>
+          {!aberto && <div className="bot-item-prev">{(item.texto||'').replace(/[*_~]/g,'').replace(/\n+/g,' · ')}</div>}
+        </div>
+        <span className="bot-chev">{aberto ? '−' : '+'}</span>
+      </button>
+      {aberto && (
+        <div className="bot-item-body">
+          {item.ajuda && <div className="bot-ajuda">{item.ajuda}</div>}
+          {item.tem_opcoes && <div className="bot-aviso">Pode mudar as palavras à vontade, mas mantenha os <b>números das opções</b>. O bot entende a resposta do paciente pelo número.</div>}
+          {vars.length>0 && <div className="bot-vars"><span>Inserir:</span>{vars.map(v => <button key={v} className="bot-var" onClick={()=>inserir(v)}>{'{'+v+'}'}</button>)}</div>}
+          <textarea ref={taRef} className="bot-ta" value={txt} onChange={e=>setTxt(e.target.value)} spellCheck="true" />
+          <div className="bot-dica">*negrito*  _itálico_  ~riscado~</div>
+          {faltam.length>0 && <div className="bot-alerta">Sumiu a opção {faltam.join(', ')} do texto. O bot continua aceitando esse número como resposta, então o paciente pode se confundir.</div>}
+          {faltandoVar.length>0 && <div className="bot-alerta">Você tirou {faltandoVar.map(v=>'{'+v+'}').join(', ')}. Tudo bem se foi de propósito.</div>}
+          {desconhecidas.length>0 && <div className="bot-alerta">{desconhecidas.map(v=>'{'+v+'}').join(', ')} não é preenchido pelo bot e vai aparecer assim para o paciente.</div>}
+          {vazio && <div className="bot-alerta">O texto não pode ficar vazio.</div>}
+          {prev && <div className="bot-prev-wrap"><div className="bot-prev" dangerouslySetInnerHTML={{__html: waFormat(preview)}}></div></div>}
+          <div className="bot-acoes">
+            <button className="btn-ghost" onClick={()=>setPrev(p=>!p)}>{prev?'Esconder prévia':'Ver prévia'}</button>
+            {diferenteDoPadrao && <button className="btn-ghost" onClick={()=>{ if (confirmarRestaurar()) { setTxt(item.padrao); salvar(item.padrao); } }}>Restaurar padrão</button>}
+            <div style={{flex:1}}></div>
+            {mudou && <button className="btn-ghost" onClick={()=>setTxt(item.texto||'')}>Desfazer</button>}
+            <button className="btn-primary" disabled={!mudou || vazio || salvando} onClick={()=>salvar()}>{salvando?'Salvando...':'Salvar'}</button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+function confirmarRestaurar() { try { return window.confirm('Voltar este texto para o original?'); } catch(_) { return true; } }
+
+function BotTextos({ user, showToast }) {
+  const [itens, setItens] = useState(null);
+  const [erro, setErro] = useState(false);
+  const [busca, setBusca] = useState('');
+  const [aberto, setAberto] = useState(null);
+  const carregar = useCallback(async () => {
+    const { data, error } = await sb.from('bot_textos').select('*').order('ordem');
+    if (error) { setErro(true); setItens([]); return; }
+    setErro(false); setItens(data || []);
+  }, []);
+  useEffect(() => { carregar(); }, [carregar]);
+  function onSalvo(chave, texto, error) {
+    if (error) { showToast('Não foi possível salvar. Tente de novo.'); return; }
+    setItens(prev => prev.map(i => i.chave === chave ? { ...i, texto } : i));
+    showToast('Salvo. O bot já usa o texto novo.');
+  }
+  const q = semAc(busca.trim());
+  const filtrados = (itens || []).filter(i => !q || semAc(i.titulo).includes(q) || semAc(i.texto).includes(q));
+  const grupos = [];
+  filtrados.forEach(i => { let g = grupos.find(x => x.nome === i.grupo); if (!g) { g = { nome: i.grupo, itens: [] }; grupos.push(g); } g.itens.push(i); });
+  const editados = (itens || []).filter(i => (i.texto||'') !== i.padrao).length;
+  return (
+    <>
+      <div className="topbar"><h2 className="serif">Bot</h2><p className="crumb">Mensagens que o bot manda no WhatsApp{editados>0 ? ' · '+editados+' editada'+(editados>1?'s':'') : ''}</p></div>
+      <div className="content" style={{maxWidth:860}}>
+        <div className="bot-intro">As alterações valem na hora, para a próxima mensagem que o bot mandar. Use <b>Ver prévia</b> para conferir como fica no WhatsApp.</div>
+        <input className="pipe-search" style={{width:'100%',marginBottom:16}} value={busca} onChange={e=>setBusca(e.target.value)} placeholder="Buscar mensagem (ex.: convênio, urgência, nome)" />
+        {itens===null ? <div className="dempty">Carregando mensagens do bot...</div> : erro ? <div className="dempty">Não foi possível carregar os textos do bot. <button className="btn-ghost" onClick={carregar}>Tentar de novo</button></div> :
+          grupos.length===0 ? <div className="dempty">Nada encontrado.</div> :
+          grupos.map(g => (
+            <div key={g.nome} className="bot-grupo">
+              <div className="bot-grupo-tit">{g.nome.replace(/^\d+\.\s*/,'')}</div>
+              {g.itens.map(i => <BotTextoCard key={i.chave} item={i} user={user} onSalvo={onSalvo} aberto={aberto===i.chave} onToggle={()=>setAberto(a => a===i.chave ? null : i.chave)} />)}
+            </div>
+          ))}
+      </div>
+    </>
+  );
+}
+
 // ---------- ASSISTENTE DE IA ----------
 function AssistenteIA({ esconder }) {
   const [aberto, setAberto] = useState(false);
@@ -1589,7 +1746,9 @@ function Conversas({ mensagens, conversas, pacientes, atend, templates, alvo, st
 
   // Veio de outra tela (card, ficha, aviso): abre a conversa daquele telefone
   useEffect(() => {
-    if (!alvo || !alvo.numero) return;
+    if (!alvo) return;
+    if (alvo.limpar) { setSel(null); return; }
+    if (!alvo.numero) return;
     const k = numKey(alvo.numero);
     const existente = Object.keys(porNumero).find(n => numKey(n) === k);
     setSel(existente || (alvo.numero || '').replace(/\D/g, ''));
@@ -1598,6 +1757,24 @@ function Conversas({ mensagens, conversas, pacientes, atend, templates, alvo, st
   }, [alvo && alvo.t]);
   useEffect(() => { onSelChange && onSelChange(sel); }, [sel]); // eslint-disable-line
   useEffect(() => () => { onSelChange && onSelChange(null); }, []); // eslint-disable-line
+  // No celular, abrir uma conversa cria um passo no histórico: o gesto/botão de voltar do aparelho volta para a lista
+  const ehCelular = () => window.matchMedia('(max-width: 860px)').matches;
+  const comHistorico = useRef(false);
+  useEffect(() => {
+    if (sel && ehCelular() && !comHistorico.current) {
+      try { history.pushState({ convAberta: true }, ''); comHistorico.current = true; } catch(_) {}
+    }
+    if (!sel) comHistorico.current = false;
+  }, [sel]);
+  useEffect(() => {
+    const aoVoltar = () => { if (comHistorico.current) { comHistorico.current = false; setSel(null); } };
+    window.addEventListener('popstate', aoVoltar);
+    return () => window.removeEventListener('popstate', aoVoltar);
+  }, []);
+  function voltarLista() {
+    if (comHistorico.current) { try { history.back(); return; } catch(_) {} }
+    setSel(null);
+  }
 
   const conversa = sel ? (porNumero[sel] || []) : [];
   const ultEntrada = sel ? [...conversa].reverse().find(m => m.direcao==='entrada') : null;
@@ -1656,7 +1833,7 @@ function Conversas({ mensagens, conversas, pacientes, atend, templates, alvo, st
           {!sel ? <div className="conv-empty">{Ic.conv}<p>Selecione uma conversa para começar</p></div> : (
             <>
               <div className="thread-head">
-                <button className="thread-back" onClick={()=>setSel(null)}>←</button>
+                <button className="thread-back" onClick={voltarLista} aria-label="Voltar para a lista de conversas">←<span>Conversas</span></button>
                 <div className="conv-av sm">{iniciais(nomeDe(sel))}</div>
                 <div style={{flex:1,minWidth:0}}>
                   <div className="thread-nome">{nomeDe(sel)}</div>
