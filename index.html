@@ -872,7 +872,7 @@ const ATUALIZACOES = [
 const LATEST_UPDATE = ATUALIZACOES[0].id;
 // Endereços do n8n. Ficam fixos aqui para valer em todos os computadores e celulares da clínica.
 // O campo em Configurações só sobrescreve neste navegador (uso de teste).
-const AI_WEBHOOK_PADRAO = '';
+const AI_WEBHOOK_PADRAO = 'https://n8n.duovinci.tech/webhook/assistente-ortosinos';
 const WA_WEBHOOK_PADRAO = 'https://n8n.duovinci.tech/webhook/ortosinos-enviar';
 function aiWebhook(){ try { return localStorage.getItem('orto_ai_webhook') || AI_WEBHOOK_PADRAO; } catch(_) { return AI_WEBHOOK_PADRAO; } }
 
@@ -1829,7 +1829,7 @@ function BotTextos({ user, showToast }) {
 // ---------- ASSISTENTE DE IA ----------
 function AssistenteIA({ esconder }) {
   const [aberto, setAberto] = useState(false);
-  const [msgs, setMsgs] = useState([{ de:'bot', txt:'Oi! Sou o assistente do sistema. Posso explicar como usar o CRM, onde fica cada coisa e o que cada parte faz. Como posso ajudar?' }]);
+  const [msgs, setMsgs] = useState([{ de:'bot', txt:'Oi! Sou o assistente do sistema. Explico como usar qualquer parte do CRM e respondo sobre a agenda, os atendimentos, os médicos, o bot e as automações. Não tenho acesso a dados de pacientes. Como posso ajudar?' }]);
   const [txt, setTxt] = useState('');
   const [carregando, setCarregando] = useState(false);
   const fimRef = useRef(null);
@@ -1842,7 +1842,9 @@ function AssistenteIA({ esconder }) {
     if(!url){ setMsgs([...novas, {de:'bot', txt:'O assistente ainda não foi configurado. A recepção pode colar o endereço do assistente em Configurações.'}]); setCarregando(false); return; }
     try {
       const historico = novas.slice(-8).map(x=>({ role: x.de==='user'?'user':'assistant', content: x.txt }));
-      const r = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ pergunta: p, historico }) });
+      let token = '';
+      try { const { data: sd } = await sb.auth.getSession(); token = (sd && sd.session && sd.session.access_token) || ''; } catch(_) {}
+      const r = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json', 'Authorization':'Bearer '+token}, body: JSON.stringify({ pergunta: p, historico }) });
       const data = await r.json().catch(()=>null);
       const resposta = (data && (data.resposta || data.output || data.text || data.answer)) || 'Não consegui responder agora. Tente novamente em instantes.';
       setMsgs(m=>[...m, {de:'bot', txt: resposta}]);
