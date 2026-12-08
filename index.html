@@ -680,6 +680,23 @@
   .cp-consulta span { font-size:12px; color:var(--ink-soft); }
   .cp-ult { font-size:12px; color:var(--ink-faint); margin-top:2px; }
   .th-btn.on { background:var(--pine); color:#fff; }
+  .thread-barra { display:flex; gap:6px; padding:8px 14px; border-bottom:1px solid var(--line-soft); overflow-x:auto; scrollbar-width:none; flex-shrink:0; background:var(--card); }
+  .thread-barra::-webkit-scrollbar { display:none; }
+  .tb-btn { display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; padding:7px 12px; border-radius:9px; border:1px solid var(--line); background:var(--card); color:var(--ink); white-space:nowrap; flex-shrink:0; transition:border-color .12s, background .12s; }
+  .tb-btn svg { width:15px; height:15px; }
+  .tb-btn:hover { border-color:var(--pine); color:var(--pine); }
+  .tb-btn.parar { border-color:rgba(168,74,91,.35); color:var(--rose); }
+  .tb-btn.parar:hover { background:rgba(168,74,91,.08); color:var(--rose); }
+  .tb-btn.concluir { background:var(--pine); border-color:var(--pine); color:#fff; }
+  .tb-btn.concluir:hover { filter:brightness(1.08); color:#fff; }
+  .tb-btn.destaque { border-color:var(--gold); color:var(--gold); background:rgba(184,145,47,.08); }
+  .bot-estado { font-size:11.5px; color:var(--ink-soft); flex:1; min-width:200px; }
+  .bot-estado.eq { color:var(--gold); }
+  .thread-sub { align-items:center; }
+  .thread-nc { color:var(--gold); font-weight:600; }
+  .cp-btn.destaque { border-color:var(--gold); color:var(--gold); background:rgba(184,145,47,.06); }
+  .cp-nota { width:100%; min-height:70px; resize:vertical; font-family:inherit; font-size:13px; padding:9px 11px; border-radius:9px; border:1px solid var(--line); background:var(--field); color:var(--ink); box-sizing:border-box; }
+  .cp-nota:focus { outline:none; border-color:var(--pine); }
   .thread-acoes { display:flex; gap:6px; flex-shrink:0; }
   .th-btn { display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:7px 11px; border-radius:20px; background:var(--line-soft); color:var(--ink-soft); white-space:nowrap; transition:background .13s, color .13s; }
   .th-btn svg { width:16px; height:16px; }
@@ -772,6 +789,8 @@ const ATUALIZACOES = [
     'Respostas rápidas: digite / ou toque no raio para inserir frases prontas (com o nome do paciente)',
     'Fotos e documentos: confirmação com prévia e legenda antes de enviar; também dá para colar ou arrastar',
     'Filtros na lista: não lidas, com a equipe e com o bot',
+    'Barra de ações na conversa: parar o bot, concluir e devolver ao bot, agendar, cadastrar paciente e abrir a ficha',
+    'Painel do paciente com cadastro e anotações internas da equipe',
   ] },
   { id: '2026-12-03b', data: '3 dez 2026', titulo: 'Tudo leva para a conversa no CRM', itens: [
     'O botão de conversa nos atendimentos, pacientes e agenda abre o chat aqui dentro, não mais no WhatsApp',
@@ -1418,7 +1437,7 @@ function App({ user, onLogout }) {
       <main className="main">
         {loading ? <Skeleton view={viewAtual} ncols={cols.length} /> : (
           viewAtual==='home' ? <Home user={user} atend={atend} agend={agend} medById={medById} medColor={medColor} naoLidas={naoLidasTotal} onView={setView} onNovoAgendamento={()=>setModal({type:'agendar'})} /> :
-          viewAtual==='conversas' ? <Conversas user={user} agend={agend} medById={medById} showToast={showToast} mensagens={mensagens} conversas={conversas} pacientes={pacientes} atend={atend} templates={templates} alvo={convAlvo} statusPorChave={statusPorChave} onAlternarBot={alternarBot} onAbrirAtend={abrirDetalhes} onAgendar={(a)=>setModal({type:'agendar', atend:a})} onSelChange={(n)=>{ convAbertaRef.current = n ? numKey(n) : null; }} onEnviar={enviarMensagem} onReenviar={reenviarMensagem} onEnviarMidia={enviarMidia} onVista={marcarConversaVista} waConfigurado={!!waWebhook()} /> :
+          viewAtual==='conversas' ? <Conversas onCadastrar={(pac, prefill)=>setModal(pac ? {type:'paciente', paciente:pac} : {type:'paciente', prefill})} onSalvarAtend={salvarAtendimento} user={user} agend={agend} medById={medById} showToast={showToast} mensagens={mensagens} conversas={conversas} pacientes={pacientes} atend={atend} templates={templates} alvo={convAlvo} statusPorChave={statusPorChave} onAlternarBot={alternarBot} onAbrirAtend={abrirDetalhes} onAgendar={(a)=>setModal({type:'agendar', atend:a})} onSelChange={(n)=>{ convAbertaRef.current = n ? numKey(n) : null; }} onEnviar={enviarMensagem} onReenviar={reenviarMensagem} onEnviarMidia={enviarMidia} onVista={marcarConversaVista} waConfigurado={!!waWebhook()} /> :
           viewAtual==='novidades' ? <Atualizacoes /> :
           viewAtual==='bot' ? <BotTextos user={user} showToast={showToast} /> :
           viewAtual==='config' ? <Configuracoes user={user} templates={templates} automacoes={automacoes} onSalvarTemplate={salvarTemplate} onExcluirTemplate={excluirTemplate} onSalvarAutomacao={salvarAutomacao} onSair={sair} onAtualizacoes={()=>{ setView('novidades'); marcarNovidades(); }} /> :
@@ -1899,7 +1918,7 @@ function RespostasRapidas({ itens, filtro, carregou, onUsar, onSalvar, onExcluir
   );
 }
 
-function Conversas({ user, mensagens, conversas, pacientes, atend, agend, medById, templates, alvo, statusPorChave, onAlternarBot, onAbrirAtend, onAgendar, onSelChange, onEnviar, onReenviar, onEnviarMidia, onVista, waConfigurado, showToast }) {
+function Conversas({ onCadastrar, onSalvarAtend, user, mensagens, conversas, pacientes, atend, agend, medById, templates, alvo, statusPorChave, onAlternarBot, onAbrirAtend, onAgendar, onSelChange, onEnviar, onReenviar, onEnviarMidia, onVista, waConfigurado, showToast }) {
   const [sel, setSel] = useState(null);
   const [busca, setBusca] = useState('');
   const [filtro, setFiltro] = useState('todas');
@@ -1913,6 +1932,7 @@ function Conversas({ user, mensagens, conversas, pacientes, atend, agend, medByI
   const [rrOk, setRrOk] = useState(false);
   const [perto, setPerto] = useState(true);          // rolagem perto do fim
   const [novasAbaixo, setNovasAbaixo] = useState(0);
+  const [nota, setNota] = useState('');
   const bodyRef = useRef(null);
   const fileRef = useRef(null);
   const inputRef = useRef(null);
@@ -2043,6 +2063,10 @@ function Conversas({ user, mensagens, conversas, pacientes, atend, agend, medByI
     const doNum = atend.filter(a => numKey(a.numero_whatsapp) === chaveSel).sort((a, b) => new Date(b.criado_em) - new Date(a.criado_em));
     return doNum.find(a => a.status_pipeline !== 'finalizado') || doNum[0] || null;
   }, [atend, chaveSel]);
+  const pacienteSel = useMemo(() => chaveSel ? (pacientes.find(p => numKey(p.numero_whatsapp) === chaveSel) || null) : null, [pacientes, chaveSel]);
+  useEffect(() => { setNota((atendSel && atendSel.observacoes) || ''); }, [atendSel && atendSel.id, atendSel && atendSel.observacoes]); // eslint-disable-line
+  function agendarAqui() { onAgendar(atendSel || { nome_paciente: (pacienteSel && pacienteSel.nome) || nomeSel, numero_whatsapp: sel }); }
+  function cadastrar() { if (pacienteSel) onCadastrar(pacienteSel); else onCadastrar(null, { nome: nomeSel, numero_whatsapp: sel }); }
   const consultasSel = useMemo(() => {
     if (!chaveSel) return { prox: [], ult: null };
     const agora = Date.now();
@@ -2159,6 +2183,29 @@ function Conversas({ user, mensagens, conversas, pacientes, atend, agend, medByI
         <div className="cp-sec"><div className="cp-tit">Triagem</div><div className="cp-vazio">Ainda sem triagem registrada.</div></div>
       )}
       <div className="cp-sec">
+        <div className="cp-tit">Cadastro</div>
+        {pacienteSel ? (
+          <>
+            {pacienteSel.convenio && <div className="cp-linha"><span>Atendimento</span><b>{pacienteSel.convenio === 'convenio' ? 'Convênio' : pacienteSel.convenio === 'particular' ? 'Particular' : pacienteSel.convenio}</b></div>}
+            {pacienteSel.data_nascimento && <div className="cp-linha"><span>Nascimento</span><b>{new Date(pacienteSel.data_nascimento + 'T12:00:00').toLocaleDateString('pt-BR')}</b></div>}
+            {pacienteSel.observacao && <div className="cp-resumo">{pacienteSel.observacao}</div>}
+            <button className="cp-btn" onClick={cadastrar}>{Ic.users}Ver ou editar cadastro</button>
+          </>
+        ) : (
+          <>
+            <div className="cp-vazio">Este contato ainda não está cadastrado no sistema.</div>
+            <button className="cp-btn destaque" onClick={cadastrar}>{Ic.users}Cadastrar paciente</button>
+          </>
+        )}
+      </div>
+      {atendSel && (
+        <div className="cp-sec">
+          <div className="cp-tit">Anotações internas</div>
+          <textarea className="cp-nota" value={nota} onChange={e => setNota(e.target.value)} placeholder="Só a equipe vê. Ex.: prefere horário de manhã." />
+          {nota !== (atendSel.observacoes || '') && <button className="cp-btn" onClick={() => onSalvarAtend(atendSel.id, { observacoes: nota })}>Salvar anotação</button>}
+        </div>
+      )}
+      <div className="cp-sec">
         <div className="cp-tit">Consultas</div>
         {consultasSel.prox.length === 0 && !consultasSel.ult && <div className="cp-vazio">Nenhuma consulta marcada.</div>}
         {consultasSel.prox.map(a => (
@@ -2168,7 +2215,7 @@ function Conversas({ user, mensagens, conversas, pacientes, atend, agend, medByI
           </div>
         ))}
         {consultasSel.ult && <div className="cp-ult">Última: {new Date(consultasSel.ult.inicio).toLocaleDateString('pt-BR')}</div>}
-        <button className="cp-btn" onClick={() => onAgendar(atendSel || { nome_paciente: nomeSel, numero_whatsapp: sel })}>{Ic.cal}Agendar consulta</button>
+        <button className="cp-btn" onClick={agendarAqui}>{Ic.cal}Agendar consulta</button>
       </div>
     </aside>
   );
@@ -2224,15 +2271,25 @@ function Conversas({ user, mensagens, conversas, pacientes, atend, agend, medByI
                   <div className="conv-av sm">{iniciais(nomeDe(sel))}</div>
                   <div style={{ minWidth: 0 }}>
                     <div className="thread-nome">{nomeDe(sel)}</div>
-                    <div className="thread-num">{fmtTel(sel)}{atendSel && atendSel.assunto === 'urgencia' ? <span className="thread-urg"> · urgência</span> : null}</div>
+                    <div className="thread-num">{fmtTel(sel)}{atendSel && atendSel.assunto === 'urgencia' ? <span className="thread-urg"> · urgência</span> : null}{!pacienteSel ? <span className="thread-nc"> · não cadastrado</span> : null}</div>
                   </div>
                 </button>
                 <div className="thread-acoes">
-                  <button className={'th-btn ' + (botParado ? 'bot-off' : 'bot-on')} onClick={() => onAlternarBot(sel, !botParado)} title={botParado ? 'Devolver a conversa para o bot' : 'Pausar o bot e assumir a conversa'}>{Ic.bot}<span>{botParado ? 'Equipe' : 'Bot ativo'}</span></button>
                   <button className={'th-btn' + (painel ? ' on' : '')} onClick={() => setPainel(p => !p)} title="Dados do paciente">{Ic.users}<span>Paciente</span></button>
                 </div>
               </div>
+              <div className="thread-barra">
+                {botParado
+                  ? <button className="tb-btn concluir" onClick={() => onAlternarBot(sel, false)} title="Terminei o atendimento: o bot volta a responder este número">✓ Concluir e devolver ao bot</button>
+                  : <button className="tb-btn parar" onClick={() => onAlternarBot(sel, true)} title="O bot para de responder este número e a equipe assume">{Ic.bot}Parar o bot</button>}
+                <button className="tb-btn" onClick={agendarAqui}>{Ic.cal}Agendar</button>
+                {pacienteSel
+                  ? <button className="tb-btn" onClick={cadastrar}>{Ic.users}Cadastro</button>
+                  : <button className="tb-btn destaque" onClick={cadastrar}>{Ic.users}Cadastrar paciente</button>}
+                {atendSel && <button className="tb-btn" onClick={() => onAbrirAtend(atendSel)}>{Ic.pipe}Ficha</button>}
+              </div>
               <div className="thread-sub">
+                <span className={'bot-estado ' + (botParado ? 'eq' : 'bt')}>{botParado ? 'Equipe atendendo. O bot volta sozinho após 12h sem resposta da equipe, ou ao tocar em Concluir.' : 'O bot está respondendo. Ao enviar uma mensagem, a equipe assume.'}</span>
                 <span className={'janela ' + (janelaAberta ? 'ok' : 'off')}>{janelaAberta ? 'Resposta livre por mais ' + horasRestantes + 'h' : (ultEntrada ? 'Mais de 24h sem resposta do paciente: só modelo aprovado' : 'Paciente ainda não escreveu: só modelo aprovado')}</span>
               </div>
               <div className="thread-body" ref={bodyRef} onScroll={aoRolar}>
@@ -2469,8 +2526,9 @@ function Pacientes({ pacientes, atend, agend, medicos, onNovo, onEdit, onAbrirCo
 
 function ModalPaciente({ base, agend, medById, onClose, onSave, onAbrirConversa, readOnly }) {
   const ed = base.paciente;
-  const [nome, setNome] = useState(ed?.nome || '');
-  const [tel, setTel] = useState(ed?.numero_whatsapp || '');
+  const pre = base.prefill || {};
+  const [nome, setNome] = useState(ed?.nome || pre.nome || '');
+  const [tel, setTel] = useState(ed?.numero_whatsapp || pre.numero_whatsapp || '');
   const [conv, setConv] = useState(ed?.convenio || 'convenio');
   const [tipo, setTipo] = useState(ed?.tipo_paciente || 'novo');
   const [nasc, setNasc] = useState(ed?.data_nascimento || '');
