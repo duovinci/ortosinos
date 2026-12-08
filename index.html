@@ -694,6 +694,14 @@
   .bot-estado.eq { color:var(--gold); }
   .thread-sub { align-items:center; }
   .thread-nc { color:var(--gold); font-weight:600; }
+  .thread-vp { color:var(--pine); font-weight:600; }
+  .cp-linha-btn { display:block; width:100%; text-align:left; padding:8px 10px; border-radius:8px; background:var(--paper); margin-bottom:6px; border:1px solid transparent; }
+  .cp-linha-btn:hover { border-color:var(--pine); }
+  .cp-linha-btn b { display:block; font-size:13px; }
+  .cp-linha-btn span { display:block; font-size:11.5px; color:var(--ink-faint); margin-top:1px; }
+  .cp-outros { margin-top:12px; }
+  .cp-sub { font-size:11px; font-weight:600; color:var(--ink-faint); margin-bottom:6px; }
+  .cp-link { display:block; margin-top:10px; font-size:12.5px; font-weight:600; color:var(--pine); }
   .cp-btn.destaque { border-color:var(--gold); color:var(--gold); background:rgba(184,145,47,.06); }
   .cp-nota { width:100%; min-height:70px; resize:vertical; font-family:inherit; font-size:13px; padding:9px 11px; border-radius:9px; border:1px solid var(--line); background:var(--field); color:var(--ink); box-sizing:border-box; }
   .cp-nota:focus { outline:none; border-color:var(--pine); }
@@ -956,12 +964,15 @@ function numKey(n){
   if (d.length < 10) return d.slice(-8);
   return d.slice(0, 2) + d.slice(-8);
 }
+// Nome do médico para exibir: o curto cadastrado (Dr. José Salvador) ou primeiro + último nome
+function medNome(m){ return m ? ((m.nome_curto && m.nome_curto.trim()) || primeiroUltimo(m.nome)) : ''; }
 // Busca sem acento e sem maiúscula: "joao" acha "João"
 function semAc(t){ return (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
 // Telefone legível: (51) 99268-9686
 function fmtTel(n){
   let d = (n || '').replace(/\D/g, '');
   if (d.length >= 12 && d.startsWith('55')) d = d.slice(2);
+  if (d.length === 10 && /[6-9]/.test(d[2])) d = d.slice(0,2) + '9' + d.slice(2); // celular sem o 9
   if (d.length === 11) return '(' + d.slice(0,2) + ') ' + d.slice(2,7) + '-' + d.slice(7);
   if (d.length === 10) return '(' + d.slice(0,2) + ') ' + d.slice(2,6) + '-' + d.slice(6);
   return n || '';
@@ -1493,7 +1504,7 @@ function Home({ user, atend, agend, medById, medColor, naoLidas, onView, onNovoA
                 <span className="prox-dot" style={{background:medColor(e.medico_id)}}></span>
                 <div style={{flex:1,minWidth:0}}>
                   <div style={{fontSize:14,fontWeight:600,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{e.status==='confirmado'?'✓ ':''}{e.nome_paciente||'Sem nome'}</div>
-                  <div style={{fontSize:12,color:'var(--ink-faint)'}}>{medById[e.medico_id]?primeiroUltimo(medById[e.medico_id].nome):'Sem médico'}</div>
+                  <div style={{fontSize:12,color:'var(--ink-faint)'}}>{medById[e.medico_id]?medNome(medById[e.medico_id]):'Sem médico'}</div>
                 </div>
                 <div style={{fontSize:12.5,color:'var(--ink-soft)',textAlign:'right',whiteSpace:'nowrap',lineHeight:1.35}}>{new Date(e.inicio).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}<br/>{fmtHora(e.inicio)}</div>
               </div>
@@ -2063,10 +2074,29 @@ function Conversas({ onCadastrar, onSalvarAtend, user, mensagens, conversas, pac
     const doNum = atend.filter(a => numKey(a.numero_whatsapp) === chaveSel).sort((a, b) => new Date(b.criado_em) - new Date(a.criado_em));
     return doNum.find(a => a.status_pipeline !== 'finalizado') || doNum[0] || null;
   }, [atend, chaveSel]);
-  const pacienteSel = useMemo(() => chaveSel ? (pacientes.find(p => numKey(p.numero_whatsapp) === chaveSel) || null) : null, [pacientes, chaveSel]);
+  // Um número pode ter vários pacientes (ex.: mãe que marca para os filhos): nunca escolhe um sozinho
+  const pacientesSel = useMemo(() => {
+    if (!chaveSel) return [];
+    const vistos = new Set();
+    return pacientes.filter(p => {
+      if (numKey(p.numero_whatsapp) !== chaveSel) return false;
+      const k = semAc((p.nome || '').trim());   // mesmo nome salvo com o número em formatos diferentes
+      if (vistos.has(k)) return false;
+      vistos.add(k); return true;
+    }).sort((a, b) => (a.nome || '').localeCompare(b.nome || ''));
+  }, [pacientes, chaveSel]);
+  const pacienteSel = pacientesSel.length === 1 ? pacientesSel[0] : null;
+  const atendsSel = useMemo(() => chaveSel ? atend.filter(a => numKey(a.numero_whatsapp) === chaveSel).sort((a, b) => new Date(b.criado_em) - new Date(a.criado_em)) : [], [atend, chaveSel]);
+  const variosPac = pacientesSel.length > 1 || new Set(atendsSel.map(a => semAc((a.nome_paciente || '').trim())).filter(Boolean)).size > 1;
   useEffect(() => { setNota((atendSel && atendSel.observacoes) || ''); }, [atendSel && atendSel.id, atendSel && atendSel.observacoes]); // eslint-disable-line
-  function agendarAqui() { onAgendar(atendSel || { nome_paciente: (pacienteSel && pacienteSel.nome) || nomeSel, numero_whatsapp: sel }); }
-  function cadastrar() { if (pacienteSel) onCadastrar(pacienteSel); else onCadastrar(null, { nome: nomeSel, numero_whatsapp: sel }); }
+  function agendarAqui() { onAgendar(atendSel || { nome_paciente: pacienteSel ? pacienteSel.nome : (pacientesSel.length > 1 ? '' : nomeSel), numero_whatsapp: sel }); }
+  function cadastrar() {
+    if (pacientesSel.length === 1) onCadastrar(pacientesSel[0]);
+    else if (pacientesSel.length > 1) setPainel(true);
+    else onCadastrar(null, { nome: nomeSel, numero_whatsapp: sel });
+  }
+  function cadastrarOutro() { onCadastrar(null, { nome: '', numero_whatsapp: sel }); }
+  function abrirFicha() { if (atendsSel.length > 1) setPainel(true); else if (atendSel) onAbrirAtend(atendSel); }
   const consultasSel = useMemo(() => {
     if (!chaveSel) return { prox: [], ult: null };
     const agora = Date.now();
@@ -2172,31 +2202,48 @@ function Conversas({ onCadastrar, onSalvarAtend, user, mensagens, conversas, pac
       {atendSel ? (
         <div className="cp-sec">
           <div className="cp-tit">Triagem {atendSel.status_pipeline && <span className="cp-pill">{ROT_FASE[atendSel.status_pipeline] || atendSel.status_pipeline}</span>}</div>
-          {atendSel.medico_id && medById[atendSel.medico_id] && <div className="cp-linha"><span>Médico</span><b>{medById[atendSel.medico_id].nome}</b></div>}
+          <div className="cp-linha"><span>Paciente</span><b>{atendSel.nome_paciente || 'Sem nome'}</b></div>
+          {atendSel.medico_id && medById[atendSel.medico_id] && <div className="cp-linha"><span>Médico</span><b>{medNome(medById[atendSel.medico_id])}</b></div>}
           {atendSel.assunto && <div className="cp-linha"><span>Assunto</span><b className={atendSel.assunto === 'urgencia' ? 'urg' : ''}>{ROT_ASSUNTO[atendSel.assunto] || atendSel.assunto}</b></div>}
           {atendSel.convenio && <div className="cp-linha"><span>Atendimento</span><b>{atendSel.convenio === 'convenio' ? 'Convênio' : atendSel.convenio === 'particular' ? 'Particular' : atendSel.convenio}</b></div>}
-          {atendSel.tipo_paciente && <div className="cp-linha"><span>Paciente</span><b>{{ novo: 'Primeira vez', retorno: 'Já é paciente', pos_operatorio: 'Pós-operatório' }[atendSel.tipo_paciente] || atendSel.tipo_paciente}</b></div>}
+          {atendSel.tipo_paciente && <div className="cp-linha"><span>Tipo</span><b>{{ novo: 'Primeira vez', retorno: 'Já é paciente', pos_operatorio: 'Pós-operatório' }[atendSel.tipo_paciente] || atendSel.tipo_paciente}</b></div>}
           {atendSel.resumo_triagem && <div className="cp-resumo">{atendSel.resumo_triagem}</div>}
           <button className="cp-btn" onClick={() => onAbrirAtend(atendSel)}>{Ic.pipe}Abrir ficha completa</button>
+          {atendsSel.length > 1 && (
+            <div className="cp-outros">
+              <div className="cp-sub">Outras triagens deste número</div>
+              {atendsSel.filter(a => a.id !== atendSel.id).slice(0, 5).map(a => (
+                <button key={a.id} className="cp-linha-btn" onClick={() => onAbrirAtend(a)}>
+                  <b>{a.nome_paciente || 'Sem nome'}</b>
+                  <span>{(ROT_ASSUNTO[a.assunto] || a.assunto || 'Atendimento')} · {ROT_FASE[a.status_pipeline] || a.status_pipeline} · {new Date(a.criado_em).toLocaleDateString('pt-BR')}</span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       ) : (
         <div className="cp-sec"><div className="cp-tit">Triagem</div><div className="cp-vazio">Ainda sem triagem registrada.</div></div>
       )}
       <div className="cp-sec">
-        <div className="cp-tit">Cadastro</div>
-        {pacienteSel ? (
+        <div className="cp-tit">{pacientesSel.length > 1 ? 'Pacientes deste número (' + pacientesSel.length + ')' : 'Cadastro'}</div>
+        {pacientesSel.length === 0 && <div className="cp-vazio">Este contato ainda não está cadastrado no sistema.</div>}
+        {pacientesSel.length === 1 && (
           <>
+            <div className="cp-linha"><span>Nome</span><b>{pacienteSel.nome}</b></div>
             {pacienteSel.convenio && <div className="cp-linha"><span>Atendimento</span><b>{pacienteSel.convenio === 'convenio' ? 'Convênio' : pacienteSel.convenio === 'particular' ? 'Particular' : pacienteSel.convenio}</b></div>}
             {pacienteSel.data_nascimento && <div className="cp-linha"><span>Nascimento</span><b>{new Date(pacienteSel.data_nascimento + 'T12:00:00').toLocaleDateString('pt-BR')}</b></div>}
             {pacienteSel.observacao && <div className="cp-resumo">{pacienteSel.observacao}</div>}
-            <button className="cp-btn" onClick={cadastrar}>{Ic.users}Ver ou editar cadastro</button>
-          </>
-        ) : (
-          <>
-            <div className="cp-vazio">Este contato ainda não está cadastrado no sistema.</div>
-            <button className="cp-btn destaque" onClick={cadastrar}>{Ic.users}Cadastrar paciente</button>
           </>
         )}
+        {pacientesSel.length > 1 && pacientesSel.map(p => (
+          <button key={p.id} className="cp-linha-btn" onClick={() => onCadastrar(p)}>
+            <b>{p.nome}</b>
+            <span>{[p.convenio === 'convenio' ? 'Convênio' : p.convenio === 'particular' ? 'Particular' : null, { novo: 'Primeira vez', retorno: 'Já é paciente', pos_operatorio: 'Pós-operatório' }[p.tipo_paciente]].filter(Boolean).join(' · ') || 'Ver cadastro'}</span>
+          </button>
+        ))}
+        {pacientesSel.length === 0 && <button className="cp-btn destaque" onClick={cadastrar}>{Ic.users}Cadastrar paciente</button>}
+        {pacientesSel.length === 1 && <button className="cp-btn" onClick={cadastrar}>{Ic.users}Ver ou editar cadastro</button>}
+        {pacientesSel.length > 0 && <button className="cp-link" onClick={cadastrarOutro}>+ Cadastrar outro paciente neste número</button>}
       </div>
       {atendSel && (
         <div className="cp-sec">
@@ -2211,7 +2258,7 @@ function Conversas({ onCadastrar, onSalvarAtend, user, mensagens, conversas, pac
         {consultasSel.prox.map(a => (
           <div className="cp-consulta" key={a.id}>
             <b>{new Date(a.inicio).toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit' })} · {fmtHora(a.inicio)}</b>
-            <span>{(medById[a.medico_id] && medById[a.medico_id].nome) || 'Médico'}{a.status === 'confirmado' ? ' · confirmada' : ''}</span>
+            <span>{variosPac && a.nome_paciente ? a.nome_paciente + ' · ' : ''}{medNome(medById[a.medico_id]) || 'Médico'}{a.status === 'confirmado' ? ' · confirmada' : ''}</span>
           </div>
         ))}
         {consultasSel.ult && <div className="cp-ult">Última: {new Date(consultasSel.ult.inicio).toLocaleDateString('pt-BR')}</div>}
@@ -2271,7 +2318,7 @@ function Conversas({ onCadastrar, onSalvarAtend, user, mensagens, conversas, pac
                   <div className="conv-av sm">{iniciais(nomeDe(sel))}</div>
                   <div style={{ minWidth: 0 }}>
                     <div className="thread-nome">{nomeDe(sel)}</div>
-                    <div className="thread-num">{fmtTel(sel)}{atendSel && atendSel.assunto === 'urgencia' ? <span className="thread-urg"> · urgência</span> : null}{!pacienteSel ? <span className="thread-nc"> · não cadastrado</span> : null}</div>
+                    <div className="thread-num">{fmtTel(sel)}{atendSel && atendSel.assunto === 'urgencia' ? <span className="thread-urg"> · urgência</span> : null}{pacientesSel.length === 0 ? <span className="thread-nc"> · não cadastrado</span> : (variosPac ? <span className="thread-vp"> · {Math.max(pacientesSel.length, 2)} pacientes neste número</span> : null)}</div>
                   </div>
                 </button>
                 <div className="thread-acoes">
@@ -2283,10 +2330,10 @@ function Conversas({ onCadastrar, onSalvarAtend, user, mensagens, conversas, pac
                   ? <button className="tb-btn concluir" onClick={() => onAlternarBot(sel, false)} title="Terminei o atendimento: o bot volta a responder este número">✓ Concluir e devolver ao bot</button>
                   : <button className="tb-btn parar" onClick={() => onAlternarBot(sel, true)} title="O bot para de responder este número e a equipe assume">{Ic.bot}Parar o bot</button>}
                 <button className="tb-btn" onClick={agendarAqui}>{Ic.cal}Agendar</button>
-                {pacienteSel
-                  ? <button className="tb-btn" onClick={cadastrar}>{Ic.users}Cadastro</button>
-                  : <button className="tb-btn destaque" onClick={cadastrar}>{Ic.users}Cadastrar paciente</button>}
-                {atendSel && <button className="tb-btn" onClick={() => onAbrirAtend(atendSel)}>{Ic.pipe}Ficha</button>}
+                {pacientesSel.length === 0
+                  ? <button className="tb-btn destaque" onClick={cadastrar}>{Ic.users}Cadastrar paciente</button>
+                  : <button className="tb-btn" onClick={cadastrar}>{Ic.users}{pacientesSel.length > 1 ? 'Pacientes (' + pacientesSel.length + ')' : 'Cadastro'}</button>}
+                {atendSel && <button className="tb-btn" onClick={abrirFicha}>{Ic.pipe}{atendsSel.length > 1 ? 'Fichas (' + atendsSel.length + ')' : 'Ficha'}</button>}
               </div>
               <div className="thread-sub">
                 <span className={'bot-estado ' + (botParado ? 'eq' : 'bt')}>{botParado ? 'Equipe atendendo. O bot volta sozinho após 12h sem resposta da equipe, ou ao tocar em Concluir.' : 'O bot está respondendo. Ao enviar uma mensagem, a equipe assume.'}</span>
@@ -2384,7 +2431,7 @@ function Pipeline({ cols, atend, medById, medicos, medColor, onMove, onAgendar, 
           <div className="selectbox">
             <select value={fMed} onChange={e=>setFMed(e.target.value)}>
               <option value="">Todos os médicos</option>
-              {medicos.map(m => <option key={m.id} value={m.id}>{primeiroUltimo(m.nome)}</option>)}
+              {medicos.map(m => <option key={m.id} value={m.id}>{medNome(m)}</option>)}
             </select>
           </div>
           <div className="selectbox">
@@ -2434,7 +2481,7 @@ function LeadCard({ a, cols, med, medColor, onAgendar, onDragStart, onDragEnd, d
       <div className="lead-top">
         <div>
           <div className="lead-name">{a.nome_paciente || 'Sem nome'}</div>
-          <div className="lead-sub">{med ? primeiroUltimo(med.nome) : 'Sem médico'}</div>
+          <div className="lead-sub">{med ? medNome(med) : 'Sem médico'}</div>
         </div>
         <span className="assunto-tag" style={{background:ass.bg,color:ass.fg}}>{ass.label}</span>
       </div>
@@ -2497,7 +2544,7 @@ function Pacientes({ pacientes, atend, agend, medicos, onNovo, onEdit, onAbrirCo
       <div className="content">
         <div className="pipe-tools">
           <div className="search"><span className="si">{Ic.search}</span><input placeholder="Buscar por nome ou telefone" value={q} onChange={e=>setQ(e.target.value)} /></div>
-          {!readOnly && <div className="selectbox"><select value={fMed} onChange={e=>setFMed(e.target.value)}><option value="">Todos os médicos</option>{(medicos||[]).map(m => <option key={m.id} value={m.id}>{primeiroUltimo(m.nome)}</option>)}</select></div>}
+          {!readOnly && <div className="selectbox"><select value={fMed} onChange={e=>setFMed(e.target.value)}><option value="">Todos os médicos</option>{(medicos||[]).map(m => <option key={m.id} value={m.id}>{medNome(m)}</option>)}</select></div>}
           {!readOnly && <button className="btn-primary" style={{width:'auto',padding:'9px 16px',display:'flex',alignItems:'center',gap:7,marginLeft:'auto'}} onClick={onNovo}>{Ic.plus}Novo paciente</button>}
         </div>
         {lista.length===0 ? <div className="empty"><span className="serif">Nenhum paciente encontrado</span>{q?'Tente outra busca.':readOnly?'Você ainda não tem pacientes com consulta registrada.':'Cadastre o primeiro paciente ou aguarde a triagem no WhatsApp.'}</div> : (
@@ -2537,13 +2584,15 @@ function ModalPaciente({ base, agend, medById, onClose, onSave, onAbrirConversa,
   // Historico de consultas do paciente: casa por telefone, senao por nome.
   const consultas = useMemo(() => {
     if (!ed) return { feitas: [], futuras: [] };
-    const telPac = (ed.numero_whatsapp||'').replace(/\D/g,'');
-    const nomePac = (ed.nome||'').trim().toLowerCase();
+    // O mesmo telefone pode ser de vários pacientes (ex.: mãe e filho): casa pelo nome e, havendo os dois, pelo telefone também
+    const kPac = numKey(ed.numero_whatsapp);
+    const nomePac = semAc((ed.nome||'').trim());
     const minhas = (agend||[]).filter(a => {
       if (a.status === 'cancelado') return false;
-      const telA = (a.numero_whatsapp||'').replace(/\D/g,'');
-      if (telPac && telA) return telA === telPac;
-      return nomePac && (a.nome_paciente||'').trim().toLowerCase() === nomePac;
+      const nomeA = semAc((a.nome_paciente||'').trim());
+      const mesmoTel = !!kPac && numKey(a.numero_whatsapp) === kPac;
+      if (nomePac && nomeA === nomePac) return !kPac || !a.numero_whatsapp || mesmoTel;
+      return mesmoTel && !nomeA;
     });
     const agora = Date.now();
     const feitas = minhas.filter(a => new Date(a.inicio) <= agora).sort((x,y)=> new Date(y.inicio)-new Date(x.inicio));
@@ -2552,7 +2601,7 @@ function ModalPaciente({ base, agend, medById, onClose, onSave, onAbrirConversa,
   }, [ed, agend]);
 
   function fmtData(iso){ return new Date(iso).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}); }
-  function nomeMed(id){ const m = (medById||{})[id]; return m ? primeiroUltimo(m.nome) : 'Médico não definido'; }
+  function nomeMed(id){ const m = (medById||{})[id]; return m ? medNome(m) : 'Médico não definido'; }
 
   function salvar(){
     if (!nome.trim()) return;
@@ -2694,7 +2743,7 @@ function Calendario({ agend, medicos, medById, medColor, onNovo, onEditar, soLei
           {!soLeitura && <div className="selectbox" style={{marginLeft:'auto'}}>
             <select value={fMed} onChange={e=>setFMed(e.target.value)}>
               <option value="">Todos os médicos</option>
-              {medicos.map(m => <option key={m.id} value={m.id}>{primeiroUltimo(m.nome)}</option>)}
+              {medicos.map(m => <option key={m.id} value={m.id}>{medNome(m)}</option>)}
             </select>
           </div>}
           {!soLeitura && <button className="btn-primary" style={{width:'auto',padding:'9px 16px',display:'flex',alignItems:'center',gap:7}} onClick={()=>onNovo(new Date(refDate.getFullYear(),refDate.getMonth(),refDate.getDate(),9,0))}>{Ic.plus}Nova consulta</button>}
@@ -2923,7 +2972,7 @@ function ModalAgendar({ medicos, agend, pacientes, user, base, onClose, onSave, 
     const conf = achaConflito(inicio, fim);
     if (conf && !aviso) {
       const med = medicos.find(m=>m.id===+medId);
-      setAviso(`${med?primeiroUltimo(med.nome):'Este médico'} já tem ${conf.nome_paciente} às ${fmtHora(conf.inicio)}. Deseja agendar mesmo assim?`);
+      setAviso(`${med?medNome(med):'Este médico'} já tem ${conf.nome_paciente} às ${fmtHora(conf.inicio)}. Deseja agendar mesmo assim?`);
       return;
     }
     confirmarSalvar(inicio, fim);
@@ -3107,7 +3156,7 @@ function Dashboard({ cols, atend, agend, medicos, medById, medColor }) {
             <div className="dtitle">Consultas por médico</div><div className="dsub">Agenda, sem canceladas</div>
             {d.ranking.length===0 ? <div className="dempty">Nenhuma consulta agendada ainda.</div> : d.ranking.map(r => (
               <div className="hbar-row" key={r.id}>
-                <span className="hbar-name">{medById[r.id]?primeiroUltimo(medById[r.id].nome):'—'}</span>
+                <span className="hbar-name">{medById[r.id]?medNome(medById[r.id]):'—'}</span>
                 <span className="hbar-track"><span className="hbar-fill" style={{width:(r.n/d.maxRank*100)+'%', background:medColor(r.id)}}></span></span>
                 <span className="hbar-val">{r.n}</span>
               </div>
