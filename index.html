@@ -529,50 +529,157 @@
   @media (max-width:920px){ .nav-count { position:absolute; top:4px; right:calc(50% - 17px); margin:0; } }
 
   /* CONVERSAS */
-  .conversas-wrap { padding:0 !important; display:grid; grid-template-columns:330px 1fr; height:calc(100dvh - 148px); min-height:440px; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--card); }
-  .conv-list { border-right:1px solid var(--line); overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:2px; }
-  .conv-item { display:flex; align-items:center; gap:11px; width:100%; padding:10px; border-radius:10px; text-align:left; position:relative; transition:background .12s; }
+  .conversas-wrap { padding:0 !important; display:grid; grid-template-columns:340px minmax(0,1fr); height:calc(100dvh - 148px); min-height:460px; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--card); position:relative; }
+  .conversas-wrap.com-painel { grid-template-columns:340px minmax(0,1fr) 300px; }
+  .conv-list { border-right:1px solid var(--line); display:flex; flex-direction:column; min-height:0; }
+  .conv-list-top { padding:12px 12px 8px; border-bottom:1px solid var(--line-soft); }
+  .conv-filtros { display:flex; gap:6px; margin-top:10px; overflow-x:auto; scrollbar-width:none; }
+  .conv-filtro { font-size:12px; font-weight:600; padding:5px 11px; border-radius:16px; background:var(--line-soft); color:var(--ink-soft); white-space:nowrap; display:flex; align-items:center; gap:5px; }
+  .conv-filtro span { font-size:10.5px; background:var(--card); color:var(--ink-soft); border-radius:8px; padding:0 5px; min-width:16px; text-align:center; }
+  .conv-filtro.on { background:var(--pine); color:#fff; }
+  .conv-filtro.on span { background:rgba(255,255,255,.22); color:#fff; }
+  .conv-list-itens { flex:1; min-height:0; overflow-y:auto; padding:6px 8px 12px; display:flex; flex-direction:column; gap:1px; }
+  .conv-item { display:flex; align-items:center; gap:11px; width:100%; padding:10px; border-radius:10px; text-align:left; position:relative; transition:background .12s; flex-shrink:0; }
   .conv-item:hover, .conv-item.on { background:var(--line-soft); }
-  .conv-av { width:40px; height:40px; border-radius:50%; background:var(--pine); color:#fff; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; flex-shrink:0; }
-  .conv-av.sm { width:36px; height:36px; font-size:12px; }
+  .conv-item.on { box-shadow:inset 3px 0 0 var(--pine); }
+  .conv-item.nova .conv-nome { font-weight:700; }
+  .conv-item.nova .conv-prev { color:var(--ink); }
+  .conv-av { width:42px; height:42px; border-radius:50%; background:var(--pine); color:#fff; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; flex-shrink:0; position:relative; }
+  .conv-av.sm { width:38px; height:38px; font-size:12px; }
+  .conv-av.lg { width:64px; height:64px; font-size:20px; }
+  .conv-av-eq { position:absolute; right:-1px; bottom:-1px; width:13px; height:13px; border-radius:50%; background:var(--gold); border:2px solid var(--card); }
   .conv-meta { flex:1; min-width:0; }
-  .conv-top { display:flex; justify-content:space-between; gap:8px; }
+  .conv-top { display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
   .conv-nome { font-size:13.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .conv-hora { font-size:11px; color:var(--ink-faint); flex-shrink:0; }
+  .conv-item.nova .conv-hora { color:var(--pine); font-weight:700; }
   .conv-prev { font-size:12.5px; color:var(--ink-faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
-  .conv-badge { min-width:18px; height:18px; padding:0 5px; border-radius:9px; background:var(--pine); color:#fff; font-size:10.5px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-  .conv-thread { display:flex; flex-direction:column; min-width:0; }
-  .conv-empty { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; color:var(--ink-faint); }
-  .conv-empty svg { width:42px; height:42px; opacity:.45; }
-  .thread-head { display:flex; align-items:center; gap:11px; padding:12px 16px; border-bottom:1px solid var(--line-soft); }
-  .thread-back { display:none; align-items:center; gap:4px; font-size:20px; line-height:1; color:var(--pine); font-weight:600; padding:6px 8px 6px 2px; margin-right:2px; }
+  .conv-tick { color:var(--ink-faint); font-weight:600; }
+  .conv-tick.lida { color:#4aa3df; }
+  .conv-badge { min-width:20px; height:20px; padding:0 6px; border-radius:10px; background:var(--pine); color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .conv-thread { display:flex; flex-direction:column; min-width:0; min-height:0; overflow:hidden; position:relative; }
+  .conv-empty { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; color:var(--ink-faint); text-align:center; padding:24px; }
+  .conv-empty svg { width:46px; height:46px; opacity:.4; margin-bottom:6px; }
+  .conv-empty p { margin:0; }
+  .conv-empty-sub { font-size:12.5px; max-width:340px; line-height:1.5; }
+  .thread-head { display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid var(--line-soft); flex-shrink:0; }
+  .thread-quem { display:flex; align-items:center; gap:10px; flex:1; min-width:0; text-align:left; padding:3px 6px 3px 3px; border-radius:10px; }
+  .thread-quem:hover { background:var(--line-soft); }
+  .thread-back { display:none; align-items:center; gap:4px; font-size:20px; line-height:1; color:var(--pine); font-weight:600; padding:6px 8px 6px 2px; margin-right:2px; flex-shrink:0; }
   .thread-back span { font-size:13px; }
-  .thread-nome { font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .thread-nome { font-size:14.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .thread-num { font-size:11.5px; color:var(--ink-faint); }
-  .janela { font-size:11px; font-weight:600; padding:4px 9px; border-radius:20px; white-space:nowrap; flex-shrink:0; }
-  .janela.ok { background:rgba(31,93,76,.14); color:var(--pine); }
-  .janela.off { background:rgba(184,145,47,.18); color:var(--gold); }
-  .thread-body { flex:1; overflow-y:auto; padding:18px 16px; display:flex; flex-direction:column; gap:7px; background:var(--paper); }
+  .thread-urg { color:var(--rose); font-weight:700; }
+  .janela { font-size:11px; font-weight:600; padding:4px 10px; border-radius:20px; }
+  .janela.ok { background:rgba(31,93,76,.12); color:var(--pine); }
+  .janela.off { background:rgba(184,145,47,.16); color:var(--gold); }
+  .thread-body { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:14px 18px 18px; display:flex; flex-direction:column; gap:5px; background:var(--paper); background-image:radial-gradient(rgba(31,93,76,.045) 1px, transparent 1px); background-size:18px 18px; }
+  .dia-sep, .novas-sep { display:flex; justify-content:center; margin:10px 0 6px; position:sticky; top:0; z-index:1; }
+  .dia-sep span { font-size:11px; font-weight:600; color:var(--ink-soft); background:var(--card); border:1px solid var(--line); padding:3px 11px; border-radius:12px; box-shadow:0 1px 2px rgba(0,0,0,.05); }
+  .novas-sep { position:static; }
+  .novas-sep span { font-size:11px; font-weight:700; color:var(--pine); background:rgba(31,93,76,.1); padding:3px 12px; border-radius:12px; }
   .bolha-row { display:flex; }
   .bolha-row.saida { justify-content:flex-end; }
-  .bolha { max-width:74%; padding:8px 11px; border-radius:12px; font-size:13.5px; line-height:1.4; box-shadow:0 1px 1px rgba(0,0,0,.05); }
-  .bolha.entrada { background:var(--card); border-bottom-left-radius:4px; }
-  .bolha.saida { background:var(--pine); color:#fff; border-bottom-right-radius:4px; }
+  .bolha { max-width:min(72%, 560px); padding:7px 10px 6px; border-radius:12px; font-size:13.8px; line-height:1.42; box-shadow:0 1px 1px rgba(0,0,0,.06); }
+  .bolha.entrada { background:var(--card); border-top-left-radius:4px; }
+  .bolha.saida { background:var(--pine); color:#fff; border-top-right-radius:4px; }
+  .bolha.saida.bot { background:#d7e7e0; color:#14201c; }
+  :root[data-theme="dark"] .bolha.saida.bot { background:#22413a; color:#e9eef7; }
+  .bolha.saida.bot .tick.lida { color:#2a86c7; }
   .bolha-txt { white-space:pre-wrap; word-break:break-word; }
-  .bolha-img { max-width:240px; width:100%; border-radius:8px; display:block; margin-bottom:4px; }
-  .bolha-audio { width:220px; max-width:100%; margin-bottom:2px; height:38px; }
-  .bolha-doc { display:flex; align-items:center; gap:8px; padding:4px 2px; color:inherit; font-size:13px; }
-  .bolha-meta { font-size:10.5px; opacity:.72; text-align:right; margin-top:3px; display:flex; gap:4px; justify-content:flex-end; align-items:center; }
+  .bolha-img { max-width:280px; width:100%; border-radius:8px; display:block; margin-bottom:4px; cursor:zoom-in; background:rgba(0,0,0,.05); }
+  .bolha-audio { width:240px; max-width:100%; margin-bottom:2px; height:38px; }
+  .bolha-doc { display:flex; align-items:center; gap:8px; padding:8px 10px; margin-bottom:3px; color:inherit; font-size:13px; background:rgba(0,0,0,.06); border-radius:8px; text-decoration:none; }
+  .bolha-doc svg { width:20px; height:20px; flex-shrink:0; }
+  .bolha-meta { font-size:10.5px; opacity:.72; text-align:right; margin-top:2px; display:flex; gap:3px; justify-content:flex-end; align-items:center; }
   .bolha-autor { font-weight:600; opacity:.9; }
-  .tick.lida { color:#8fd0ff; }
-  .thread-input { display:flex; gap:8px; align-items:center; padding:12px; border-top:1px solid var(--line-soft); }
-  .thread-input > input { flex:1; min-width:0; padding:11px 15px; border:1px solid var(--line); border-radius:22px; background:var(--field); color:var(--ink); }
-  .thread-input > input:focus { outline:none; border-color:var(--pine); }
-  .thread-attach { color:var(--ink-soft); flex-shrink:0; display:flex; padding:4px; }
-  .thread-attach:hover { color:var(--pine); }
+  .ir-fim { position:absolute; right:22px; bottom:86px; z-index:3; background:var(--pine); color:#fff; font-size:12.5px; font-weight:700; padding:8px 14px; border-radius:20px; box-shadow:0 4px 14px rgba(0,0,0,.18); }
+  .ir-fim.discreto { background:var(--card); color:var(--ink-soft); border:1px solid var(--line); width:38px; height:38px; padding:0; font-size:16px; border-radius:50%; }
+  .thread-input { display:flex; gap:6px; align-items:flex-end; padding:10px 12px; border-top:1px solid var(--line-soft); background:var(--card); position:relative; flex-shrink:0; }
+  .thread-input > textarea { flex:1; min-width:0; resize:none; max-height:160px; padding:10px 15px; border:1px solid var(--line); border-radius:20px; background:var(--field); color:var(--ink); font-family:inherit; font-size:14px; line-height:1.4; }
+  .thread-input > textarea:focus { outline:none; border-color:var(--pine); }
+  .thread-attach { color:var(--ink-soft); flex-shrink:0; display:flex; align-items:center; justify-content:center; width:38px; height:40px; border-radius:50%; font-size:17px; }
+  .thread-attach:hover, .thread-attach.on { color:var(--pine); background:var(--line-soft); }
   .thread-send { width:42px; height:42px; flex-shrink:0; background:var(--pine); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; }
-  .thread-send:disabled { opacity:.5; }
-  .thread-fechada { padding:14px 16px; border-top:1px solid var(--line-soft); background:var(--card); }
+  .thread-send:disabled { opacity:.45; }
+  .thread-fechada { padding:12px 14px; border-top:1px solid var(--line-soft); background:var(--card); flex-shrink:0; max-height:45%; overflow-y:auto; }
+  .tf-txt { font-size:12.5px; color:var(--ink-soft); line-height:1.45; }
+  .tf-modelo { display:flex; gap:10px; align-items:center; margin-top:10px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--paper); }
+  .tf-modelo-txt { flex:1; font-size:13px; line-height:1.4; }
+  .tf-enviar { background:var(--pine); color:#fff; font-weight:600; font-size:13px; padding:8px 16px; border-radius:8px; flex-shrink:0; }
+  .rr-pop { position:absolute; left:12px; right:12px; bottom:calc(100% + 6px); background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:0 12px 34px rgba(0,0,0,.16); z-index:5; max-height:340px; display:flex; flex-direction:column; overflow:hidden; }
+  .rr-head { display:flex; align-items:center; gap:10px; padding:10px 12px; border-bottom:1px solid var(--line-soft); font-size:13px; }
+  .rr-head b { flex:1; }
+  .rr-link { font-size:12.5px; font-weight:600; color:var(--pine); }
+  .rr-link.perigo { color:var(--rose); }
+  .rr-x { display:flex; color:var(--ink-faint); }
+  .rr-x svg { width:18px; height:18px; }
+  .rr-body { overflow-y:auto; padding:6px; }
+  .rr-item { display:block; width:100%; text-align:left; padding:8px 10px; border-radius:8px; }
+  .rr-item b { display:block; font-size:13px; }
+  .rr-item span { display:block; font-size:12px; color:var(--ink-faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .rr-item:hover, .rr-item.on { background:var(--line-soft); }
+  .rr-vazio, .rr-dica { font-size:12px; color:var(--ink-faint); padding:10px; }
+  .rr-dica { padding:6px 10px 4px; border-top:1px solid var(--line-soft); margin-top:4px; }
+  .rr-novo { width:100%; text-align:left; padding:10px; font-size:13px; font-weight:600; color:var(--pine); }
+  .rr-form { display:flex; flex-direction:column; gap:8px; padding:6px; }
+  .rr-form input, .rr-form textarea { font-family:inherit; font-size:13.5px; padding:9px 11px; border:1px solid var(--line); border-radius:8px; background:var(--field); color:var(--ink); }
+  .rr-form textarea { min-height:90px; resize:vertical; }
+  .rr-form-acoes { display:flex; gap:12px; align-items:center; }
+  .rr-salvar { background:var(--pine); color:#fff; font-weight:600; font-size:13px; padding:7px 14px; border-radius:8px; }
+  .rr-salvar:disabled { opacity:.45; }
+  .drop-ovl { position:absolute; inset:0; background:rgba(31,93,76,.12); border:2px dashed var(--pine); border-radius:8px; display:flex; align-items:center; justify-content:center; z-index:6; pointer-events:none; }
+  .drop-ovl div { background:var(--card); padding:12px 20px; border-radius:10px; font-weight:600; color:var(--pine); box-shadow:var(--shadow); }
+  .anexo-ovl, .foto-ovl { position:fixed; inset:0; background:rgba(6,14,26,.62); z-index:80; display:flex; align-items:center; justify-content:center; padding:20px; }
+  .anexo-box { background:var(--card); border-radius:16px; width:min(520px, 100%); max-height:92dvh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.3); }
+  .anexo-head { display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border-bottom:1px solid var(--line-soft); font-size:14px; }
+  .anexo-prev { background:var(--paper); display:flex; align-items:center; justify-content:center; min-height:160px; max-height:52dvh; overflow:hidden; }
+  .anexo-prev img, .anexo-prev video { max-width:100%; max-height:52dvh; object-fit:contain; display:block; }
+  .anexo-arq { display:flex; align-items:center; gap:12px; padding:24px; }
+  .anexo-arq svg { width:38px; height:38px; color:var(--pine); }
+  .anexo-arq b { display:block; font-size:14px; word-break:break-all; }
+  .anexo-arq span { font-size:12px; color:var(--ink-faint); }
+  .anexo-info { font-size:12px; color:var(--ink-faint); padding:8px 16px 0; word-break:break-all; }
+  .anexo-box .bot-alerta { margin:10px 16px 0; }
+  .anexo-leg { margin:12px 16px 0; padding:10px 13px; border:1px solid var(--line); border-radius:10px; background:var(--field); color:var(--ink); font-family:inherit; font-size:14px; }
+  .anexo-leg:focus { outline:none; border-color:var(--pine); }
+  .anexo-acoes { display:flex; justify-content:flex-end; gap:8px; padding:14px 16px; }
+  .anexo-acoes .btn-primary, .anexo-acoes .btn-ghost { width:auto; margin:0; padding:10px 20px; display:flex; align-items:center; gap:8px; }
+  .anexo-acoes .btn-primary svg { width:16px; height:16px; }
+  .foto-ovl { flex-direction:column; gap:14px; background:rgba(4,8,14,.9); }
+  .foto-ovl img { max-width:100%; max-height:82dvh; object-fit:contain; border-radius:6px; }
+  .foto-acoes { display:flex; gap:10px; }
+  .foto-acoes a, .foto-acoes button { color:#fff; font-size:13px; font-weight:600; padding:8px 16px; border-radius:20px; background:rgba(255,255,255,.14); text-decoration:none; }
+  .conv-painel { border-left:1px solid var(--line); overflow-y:auto; background:var(--card); min-height:0; }
+  .cp-top { display:flex; flex-direction:column; align-items:center; gap:6px; padding:22px 16px 16px; border-bottom:1px solid var(--line-soft); position:relative; text-align:center; }
+  .cp-fechar { position:absolute; top:10px; right:10px; color:var(--ink-faint); display:flex; }
+  .cp-fechar svg { width:18px; height:18px; }
+  .cp-nome { font-size:15.5px; font-weight:700; margin-top:4px; }
+  .cp-tel { font-size:12.5px; color:var(--ink-soft); }
+  .cp-tel span { font-size:11px; color:var(--pine); font-weight:600; margin-left:4px; }
+  .cp-sec { padding:14px 16px; border-bottom:1px solid var(--line-soft); }
+  .cp-tit { font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:9px; display:flex; align-items:center; gap:8px; }
+  .cp-pill { text-transform:none; letter-spacing:0; font-size:11px; background:rgba(31,93,76,.12); color:var(--pine); padding:2px 8px; border-radius:10px; }
+  .cp-bot { display:flex; gap:10px; align-items:flex-start; text-align:left; width:100%; padding:10px 12px; border-radius:10px; }
+  .cp-bot svg { width:20px; height:20px; flex-shrink:0; margin-top:1px; }
+  .cp-bot b { display:block; font-size:13px; }
+  .cp-bot span { display:block; font-size:11.5px; opacity:.85; margin-top:2px; line-height:1.35; }
+  .cp-bot.on { background:rgba(31,93,76,.1); color:var(--pine); }
+  .cp-bot.off { background:rgba(184,145,47,.14); color:var(--gold); }
+  .cp-linha { display:flex; justify-content:space-between; gap:10px; font-size:12.5px; padding:4px 0; }
+  .cp-linha span { color:var(--ink-faint); }
+  .cp-linha b { font-weight:600; text-align:right; }
+  .cp-linha b.urg { color:var(--rose); }
+  .cp-resumo { font-size:12.5px; line-height:1.45; background:var(--paper); border-radius:8px; padding:8px 10px; margin-top:6px; color:var(--ink-soft); }
+  .cp-btn { display:flex; align-items:center; gap:8px; width:100%; margin-top:10px; padding:9px 12px; border-radius:9px; border:1px solid var(--line); font-size:13px; font-weight:600; color:var(--ink); }
+  .cp-btn:hover { border-color:var(--pine); color:var(--pine); }
+  .cp-btn svg { width:16px; height:16px; }
+  .cp-vazio { font-size:12.5px; color:var(--ink-faint); }
+  .cp-consulta { padding:8px 10px; border-radius:8px; background:var(--paper); margin-bottom:6px; }
+  .cp-consulta b { display:block; font-size:13px; text-transform:capitalize; }
+  .cp-consulta span { font-size:12px; color:var(--ink-soft); }
+  .cp-ult { font-size:12px; color:var(--ink-faint); margin-top:2px; }
+  .th-btn.on { background:var(--pine); color:#fff; }
   .thread-acoes { display:flex; gap:6px; flex-shrink:0; }
   .th-btn { display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:7px 11px; border-radius:20px; background:var(--line-soft); color:var(--ink-soft); white-space:nowrap; transition:background .13s, color .13s; }
   .th-btn svg { width:16px; height:16px; }
@@ -595,6 +702,16 @@
     .conversas-wrap:not(.has-sel) .conv-thread { display:none; }
     .thread-back { display:flex; }
     .conversas-wrap.has-sel .thread-head .conv-av { display:none; }
+    .conversas-wrap.com-painel { grid-template-columns:1fr; }
+    .conv-painel { position:absolute; inset:0; z-index:8; border-left:none; }
+    .thread-body { padding:12px 10px 14px; }
+    .bolha { max-width:86%; }
+    .ir-fim { right:14px; bottom:78px; }
+    .thread-attach { width:34px; }
+  }
+  @media (min-width:861px) and (max-width:1240px){
+    .conversas-wrap.com-painel { grid-template-columns:300px minmax(0,1fr); }
+    .conv-painel { position:absolute; right:0; top:0; bottom:0; width:310px; z-index:8; box-shadow:-12px 0 30px rgba(0,0,0,.12); }
   }
 
   /* MODELOS / AUTOMAÇÕES */
@@ -616,7 +733,7 @@
 <body>
 <div id="root"></div>
 <script type="text/babel" data-presets="react">
-const { useState, useEffect, useMemo, useCallback, useRef } = React;
+const { useState, useEffect, useMemo, useCallback, useRef, useLayoutEffect } = React;
 
 // ---- CONFIG ----
 const SUPABASE_URL = "https://vmiptszijvmefnnmrfgy.supabase.co";
@@ -650,6 +767,11 @@ const ATUALIZACOES = [
     'Novo módulo Bot: edite qualquer mensagem que o bot manda no WhatsApp, com prévia e opção de voltar ao texto original',
     'Conversas no celular: botão "Conversas" no topo da conversa, e o voltar do celular também retorna para a lista',
     'Mensagens pela API oficial da Meta: entram no CRM e mostram enviada, entregue e lida',
+    'Conversas renovadas: rolagem corrigida, separador por dia, aviso de mensagens novas e botão para descer',
+    'Painel do paciente ao lado da conversa: triagem, próximas consultas, ficha e agendar',
+    'Respostas rápidas: digite / ou toque no raio para inserir frases prontas (com o nome do paciente)',
+    'Fotos e documentos: confirmação com prévia e legenda antes de enviar; também dá para colar ou arrastar',
+    'Filtros na lista: não lidas, com a equipe e com o bot',
   ] },
   { id: '2026-12-03b', data: '3 dez 2026', titulo: 'Tudo leva para a conversa no CRM', itens: [
     'O botão de conversa nos atendimentos, pacientes e agenda abre o chat aqui dentro, não mais no WhatsApp',
@@ -1049,23 +1171,17 @@ function App({ user, onLogout }) {
       await sb.from('atendimentos').update({ nova_mensagem_em: null }).in('id', ids);
     }
   }
-  async function enviarMidia(numero, file) {
+  async function enviarMidia(numero, file, legenda) {
     if (!file) return;
-    const mime = (file.type || '').toLowerCase();
-    // Formatos que o WhatsApp aceita em cada tipo; o resto vai como documento (ex.: foto HEIC do iPhone)
-    let tipo = 'documento';
-    if (['image/jpeg','image/png'].includes(mime)) tipo = 'imagem';
-    else if (['audio/aac','audio/mp4','audio/mpeg','audio/amr','audio/ogg'].includes(mime)) tipo = 'audio';
-    else if (['video/mp4','video/3gpp'].includes(mime)) tipo = 'video';
-    const limiteMB = { imagem: 5, audio: 16, video: 16, documento: 100 }[tipo];
-    if (file.size > limiteMB * 1024 * 1024) { showToast('Arquivo muito grande. O limite do WhatsApp para ' + (tipo==='imagem'?'fotos':tipo==='documento'?'documentos':tipo+'s') + ' é ' + limiteMB + ' MB.'); return; }
+    const c = classificarArquivo(file);
+    if (c.grandeDemais) { showToast('Arquivo muito grande. O limite do WhatsApp para este tipo é ' + c.limiteMB + ' MB.'); return; }
     const ext = ((file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g,'') || 'bin').slice(0,8);
     const path = 'saida/' + numero.replace(/\D/g,'') + '/' + Date.now() + '-' + Math.random().toString(36).slice(2,8) + '.' + ext;
     showToast('Enviando arquivo...');
-    const up = await sb.storage.from('midias').upload(path, file, { upsert: false, contentType: mime || 'application/octet-stream' });
+    const up = await sb.storage.from('midias').upload(path, file, { upsert: false, contentType: c.mime || 'application/octet-stream' });
     if (up.error) { showToast('Não foi possível subir o arquivo. Tente de novo.'); return; }
     const pub = sb.storage.from('midias').getPublicUrl(path);
-    await enviarMensagem({ numero, tipo, midia_url: pub.data && pub.data.publicUrl, midia_mime: mime, midia_nome: file.name });
+    await enviarMensagem({ numero, tipo: c.tipo, texto: legenda || null, midia_url: pub.data && pub.data.publicUrl, midia_mime: c.mime, midia_nome: file.name });
   }
   // CRUD de modelos e automações
   async function salvarTemplate(t) {
@@ -1302,7 +1418,7 @@ function App({ user, onLogout }) {
       <main className="main">
         {loading ? <Skeleton view={viewAtual} ncols={cols.length} /> : (
           viewAtual==='home' ? <Home user={user} atend={atend} agend={agend} medById={medById} medColor={medColor} naoLidas={naoLidasTotal} onView={setView} onNovoAgendamento={()=>setModal({type:'agendar'})} /> :
-          viewAtual==='conversas' ? <Conversas mensagens={mensagens} conversas={conversas} pacientes={pacientes} atend={atend} templates={templates} alvo={convAlvo} statusPorChave={statusPorChave} onAlternarBot={alternarBot} onAbrirAtend={abrirDetalhes} onAgendar={(a)=>setModal({type:'agendar', atend:a})} onSelChange={(n)=>{ convAbertaRef.current = n ? numKey(n) : null; }} onEnviar={enviarMensagem} onReenviar={reenviarMensagem} onEnviarMidia={enviarMidia} onVista={marcarConversaVista} waConfigurado={!!waWebhook()} /> :
+          viewAtual==='conversas' ? <Conversas user={user} agend={agend} medById={medById} showToast={showToast} mensagens={mensagens} conversas={conversas} pacientes={pacientes} atend={atend} templates={templates} alvo={convAlvo} statusPorChave={statusPorChave} onAlternarBot={alternarBot} onAbrirAtend={abrirDetalhes} onAgendar={(a)=>setModal({type:'agendar', atend:a})} onSelChange={(n)=>{ convAbertaRef.current = n ? numKey(n) : null; }} onEnviar={enviarMensagem} onReenviar={reenviarMensagem} onEnviarMidia={enviarMidia} onVista={marcarConversaVista} waConfigurado={!!waWebhook()} /> :
           viewAtual==='novidades' ? <Atualizacoes /> :
           viewAtual==='bot' ? <BotTextos user={user} showToast={showToast} /> :
           viewAtual==='config' ? <Configuracoes user={user} templates={templates} automacoes={automacoes} onSalvarTemplate={salvarTemplate} onExcluirTemplate={excluirTemplate} onSalvarAutomacao={salvarAutomacao} onSair={sair} onAtualizacoes={()=>{ setView('novidades'); marcarNovidades(); }} /> :
@@ -1682,32 +1798,141 @@ function AssistenteIA({ esconder }) {
 }
 
 // ---------- CONVERSAS (inbox) ----------
-function Bolha({ m, onReenviar }) {
+// Dia da mensagem para os separadores da conversa
+function diaRotulo(iso) {
+  const d = new Date(iso), hoje = new Date(), ontem = new Date(); ontem.setDate(hoje.getDate() - 1);
+  const mesmo = (a, b) => a.toDateString() === b.toDateString();
+  if (mesmo(d, hoje)) return 'Hoje';
+  if (mesmo(d, ontem)) return 'Ontem';
+  if ((hoje - d) / 86400000 < 6) { const s = d.toLocaleDateString('pt-BR', { weekday: 'long' }); return s.charAt(0).toUpperCase() + s.slice(1); }
+  return d.toLocaleDateString('pt-BR', d.getFullYear() === hoje.getFullYear() ? { day: '2-digit', month: 'long' } : { day: '2-digit', month: '2-digit', year: 'numeric' });
+}
+function tamanhoArq(b) { return b >= 1048576 ? (b / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
+// Tipo do arquivo para o WhatsApp e limite de tamanho (foto HEIC, webp etc. vão como documento)
+function classificarArquivo(file) {
+  const mime = (file.type || '').toLowerCase();
+  let tipo = 'documento';
+  if (['image/jpeg', 'image/png'].includes(mime)) tipo = 'imagem';
+  else if (['audio/aac', 'audio/mp4', 'audio/mpeg', 'audio/amr', 'audio/ogg'].includes(mime)) tipo = 'audio';
+  else if (['video/mp4', 'video/3gpp'].includes(mime)) tipo = 'video';
+  const limiteMB = { imagem: 5, audio: 16, video: 16, documento: 100 }[tipo];
+  return { tipo, mime, limiteMB, grandeDemais: file.size > limiteMB * 1048576 };
+}
+const ROT_FASE = { aguardando: 'Aguardando', agendado: 'Agendado', pos_consulta: 'Pós-consulta', finalizado: 'Finalizado' };
+const ROT_ASSUNTO = { agendamento: 'Agendamento', cirurgico: 'Cirurgia', documento: 'Documentos', revisao: 'Retorno', duvida: 'Dúvida', urgencia: 'Urgência', outro: 'Outro' };
+
+function Bolha({ m, onReenviar, onAbrirImagem }) {
   const saida = m.direcao === 'saida';
+  const ehBot = saida && m.autor === 'bot';
   const falhou = saida && m.status === 'falhou';
-  const tick = saida ? ({ enviando:'·', enviada:'✓', entregue:'✓✓', lida:'✓✓', falhou:'!' }[m.status||'enviada'] || '✓') : '';
+  const tick = saida ? ({ enviando: '·', enviada: '✓', entregue: '✓✓', lida: '✓✓', falhou: '!' }[m.status || 'enviada'] || '✓') : '';
+  const rotMidia = { imagem: 'Foto', audio: 'Áudio', video: 'Vídeo', documento: 'Documento' }[m.tipo] || 'Arquivo';
+  const baixando = m.tipo !== 'texto' && m.tipo !== 'template' && !m.midia_url && !(m.texto || '').includes('não pôde ser baixado');
   return (
-    <div className={'bolha-row '+(saida?'saida':'entrada')}>
-      <div className={'bolha '+(saida?'saida':'entrada')+(falhou?' falhou':'')} onClick={falhou && onReenviar ? ()=>onReenviar(m) : undefined} title={falhou?'Não enviada. Toque para tentar de novo':undefined}>
-        {m.tipo==='template' && <div className="bolha-tag">Modelo</div>}
-        {m.tipo==='imagem' && m.midia_url && <a href={m.midia_url} target="_blank" rel="noreferrer"><img src={m.midia_url} alt="" className="bolha-img" loading="lazy" /></a>}
-        {m.tipo!=='texto' && m.tipo!=='template' && !m.midia_url && !(m.texto||'').includes('não pôde ser baixado') && <div className="bolha-carregando">{({imagem:'Foto',audio:'Áudio',video:'Vídeo',documento:'Documento'}[m.tipo]||'Arquivo')}{m.direcao==='entrada' ? ' · carregando...' : ''}</div>}
-        {m.tipo==='audio' && m.midia_url && <audio controls src={m.midia_url} className="bolha-audio"></audio>}
-        {(m.tipo==='documento' || m.tipo==='video') && m.midia_url && <a href={m.midia_url} target="_blank" rel="noreferrer" className="bolha-doc">{Ic.doc}<span>{m.midia_nome || (m.tipo==='video'?'Vídeo':'Documento')}</span></a>}
+    <div className={'bolha-row ' + (saida ? 'saida' : 'entrada')}>
+      <div className={'bolha ' + (saida ? 'saida' : 'entrada') + (ehBot ? ' bot' : '') + (falhou ? ' falhou' : '')} onClick={falhou && onReenviar ? () => onReenviar(m) : undefined} title={falhou ? 'Não enviada. Toque para tentar de novo' : undefined}>
+        {m.tipo === 'template' && <div className="bolha-tag">Modelo</div>}
+        {m.tipo === 'imagem' && m.midia_url && <img src={m.midia_url} alt="" className="bolha-img" loading="lazy" onClick={(e) => { e.stopPropagation(); onAbrirImagem(m.midia_url); }} />}
+        {m.tipo === 'audio' && m.midia_url && <audio controls preload="none" src={m.midia_url} className="bolha-audio"></audio>}
+        {m.tipo === 'video' && m.midia_url && <video controls preload="metadata" src={m.midia_url} className="bolha-img"></video>}
+        {m.tipo === 'documento' && m.midia_url && <a href={m.midia_url} target="_blank" rel="noreferrer" className="bolha-doc" onClick={e => e.stopPropagation()}>{Ic.doc}<span>{m.midia_nome || 'Documento'}</span></a>}
+        {baixando && <div className="bolha-carregando">{rotMidia}{m.direcao === 'entrada' ? ' · carregando...' : ''}</div>}
         {m.texto && <div className="bolha-txt">{m.texto}</div>}
-        <div className="bolha-meta">{m.autor && saida && m.autor!=='bot' ? <span className="bolha-autor">{primeiroUltimo(m.autor)} · </span> : (m.autor==='bot' && saida ? <span className="bolha-autor">Bot · </span> : null)}{fmtHora(m.criado_em)}{saida && <span className={'tick '+(m.status==='lida'?'lida':'')+(falhou?' falhou':'')}>{tick}</span>}</div>
-        {falhou && <div className="bolha-falhou">Não enviada · tocar para reenviar</div>}
+        <div className="bolha-meta">{ehBot ? <span className="bolha-autor">Bot · </span> : (saida && m.autor ? <span className="bolha-autor">{primeiroUltimo(m.autor)} · </span> : null)}{fmtHora(m.criado_em)}{saida && <span className={'tick ' + (m.status === 'lida' ? 'lida' : '') + (falhou ? ' falhou' : '')}>{tick}</span>}</div>
+        {falhou && <div className="bolha-falhou">Não enviada · toque para reenviar</div>}
       </div>
     </div>
   );
 }
-function Conversas({ mensagens, conversas, pacientes, atend, templates, alvo, statusPorChave, onAlternarBot, onAbrirAtend, onAgendar, onSelChange, onEnviar, onReenviar, onEnviarMidia, onVista, waConfigurado }) {
+
+// Frases prontas: botão ⚡ ou "/" no começo da mensagem
+function RespostasRapidas({ itens, filtro, carregou, onUsar, onSalvar, onExcluir, onFechar }) {
+  const [gerenciar, setGerenciar] = useState(false);
+  const [edit, setEdit] = useState(null);
+  const [sel, setSel] = useState(0);
+  const q = semAc((filtro || '').trim());
+  const lista = (itens || []).filter(i => !q || semAc(i.titulo).includes(q) || semAc(i.texto).includes(q));
+  useEffect(() => { setSel(0); }, [filtro]);
+  useEffect(() => {
+    if (gerenciar) return;
+    const tecla = (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); onFechar(); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); setSel(s => Math.min(s + 1, lista.length - 1)); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setSel(s => Math.max(s - 1, 0)); }
+      else if (e.key === 'Enter' && !e.shiftKey && lista[sel]) { e.preventDefault(); e.stopPropagation(); onUsar(lista[sel].texto); }
+    };
+    window.addEventListener('keydown', tecla, true);
+    return () => window.removeEventListener('keydown', tecla, true);
+  }, [lista, sel, gerenciar, onUsar, onFechar]);
+  return (
+    <div className="rr-pop" onMouseDown={e => e.preventDefault()}>
+      <div className="rr-head"><b>{gerenciar ? 'Gerenciar respostas rápidas' : 'Respostas rápidas'}</b><button className="rr-link" onClick={() => { setGerenciar(g => !g); setEdit(null); }}>{gerenciar ? 'Voltar' : 'Gerenciar'}</button><button className="rr-x" onClick={onFechar}>{Ic.x}</button></div>
+      {!carregou ? <div className="rr-vazio">Respostas rápidas ainda não estão disponíveis.</div> : gerenciar ? (
+        <div className="rr-body" onMouseDown={e => e.stopPropagation()}>
+          {edit ? (
+            <div className="rr-form">
+              <input value={edit.titulo} onChange={e => setEdit({ ...edit, titulo: e.target.value })} placeholder="Nome (ex.: Saudação)" />
+              <textarea value={edit.texto} onChange={e => setEdit({ ...edit, texto: e.target.value })} placeholder="Texto. Use {nome} para o primeiro nome do paciente e {atendente} para o seu nome." />
+              <div className="rr-form-acoes">
+                {edit.id && <button className="rr-link perigo" onClick={() => { onExcluir(edit.id); setEdit(null); }}>Excluir</button>}
+                <div style={{ flex: 1 }}></div>
+                <button className="rr-link" onClick={() => setEdit(null)}>Cancelar</button>
+                <button className="rr-salvar" disabled={!edit.titulo.trim() || !edit.texto.trim()} onClick={() => { onSalvar(edit); setEdit(null); }}>Salvar</button>
+              </div>
+            </div>
+          ) : (
+            <>
+              {(itens || []).map(i => <button key={i.id} className="rr-item" onClick={() => setEdit(i)}><b>{i.titulo}</b><span>{i.texto}</span></button>)}
+              <button className="rr-novo" onClick={() => setEdit({ titulo: '', texto: '' })}>+ Nova resposta rápida</button>
+            </>
+          )}
+        </div>
+      ) : (
+        <div className="rr-body">
+          {lista.length === 0 ? <div className="rr-vazio">Nenhuma resposta encontrada.</div> : lista.map((i, idx) => (
+            <button key={i.id} className={'rr-item' + (idx === sel ? ' on' : '')} onMouseEnter={() => setSel(idx)} onClick={() => onUsar(i.texto)}><b>{i.titulo}</b><span>{i.texto}</span></button>
+          ))}
+          <div className="rr-dica">↑↓ para escolher · Enter para usar · Esc para fechar</div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Conversas({ user, mensagens, conversas, pacientes, atend, agend, medById, templates, alvo, statusPorChave, onAlternarBot, onAbrirAtend, onAgendar, onSelChange, onEnviar, onReenviar, onEnviarMidia, onVista, waConfigurado, showToast }) {
   const [sel, setSel] = useState(null);
   const [busca, setBusca] = useState('');
+  const [filtro, setFiltro] = useState('todas');
   const [txt, setTxt] = useState('');
-  const fimRef = useRef(null);
+  const [anexo, setAnexo] = useState(null);          // { file, url, tipo, legenda, erro }
+  const [arrastando, setArrastando] = useState(false);
+  const [imagem, setImagem] = useState(null);        // foto aberta em tela cheia
+  const [painel, setPainel] = useState(() => { try { return window.matchMedia('(min-width: 1280px)').matches; } catch (_) { return false; } });
+  const [rrAberto, setRrAberto] = useState(false);
+  const [rr, setRr] = useState([]);
+  const [rrOk, setRrOk] = useState(false);
+  const [perto, setPerto] = useState(true);          // rolagem perto do fim
+  const [novasAbaixo, setNovasAbaixo] = useState(0);
+  const bodyRef = useRef(null);
   const fileRef = useRef(null);
   const inputRef = useRef(null);
+  const rascunhos = useRef({});
+  const vistoAoAbrir = useRef(null);
+  const qtdAnterior = useRef(0);
+
+  // Respostas rápidas
+  const carregarRr = useCallback(async () => {
+    const { data, error } = await sb.from('respostas_rapidas').select('*').order('ordem').order('criado_em');
+    if (error) { setRrOk(false); return; }
+    setRr(data || []); setRrOk(true);
+  }, []);
+  useEffect(() => { carregarRr(); }, [carregarRr]);
+  async function salvarRr(i) {
+    if (i.id) { const { error } = await sb.from('respostas_rapidas').update({ titulo: i.titulo.trim(), texto: i.texto }).eq('id', i.id); if (error) return showToast('Não foi possível salvar'); }
+    else { const { error } = await sb.from('respostas_rapidas').insert({ titulo: i.titulo.trim(), texto: i.texto, ordem: rr.length + 1 }); if (error) return showToast('Não foi possível salvar'); }
+    showToast('Resposta rápida salva'); carregarRr();
+  }
+  async function excluirRr(id) { await sb.from('respostas_rapidas').delete().eq('id', id); carregarRr(); }
 
   // Nome por telefone (chave normalizada): conversa > atendimento > paciente
   const nomePorChave = useMemo(() => {
@@ -1721,41 +1946,50 @@ function Conversas({ mensagens, conversas, pacientes, atend, templates, alvo, st
   const porNumero = useMemo(() => {
     const g = {};
     mensagens.forEach(m => { (g[m.numero_whatsapp] = g[m.numero_whatsapp] || []).push(m); });
-    Object.values(g).forEach(arr => arr.sort((a,b)=>new Date(a.criado_em)-new Date(b.criado_em)));
+    Object.values(g).forEach(arr => arr.sort((a, b) => new Date(a.criado_em) - new Date(b.criado_em)));
     return g;
   }, [mensagens]);
   const vistoPorNumero = useMemo(() => Object.fromEntries(conversas.map(c => [c.numero_whatsapp, c.visto_em])), [conversas]);
-  const lista = useMemo(() => {
+  const todas = useMemo(() => {
     let out = Object.keys(porNumero).map(num => {
       const msgs = porNumero[num];
-      const ultima = msgs[msgs.length-1];
+      const ultima = msgs[msgs.length - 1];
       const visto = vistoPorNumero[num] ? new Date(vistoPorNumero[num]) : null;
-      const naoLidas = msgs.filter(m => m.direcao==='entrada' && (!visto || new Date(m.criado_em) > visto)).length;
-      return { num, nome: nomeDe(num), ultima, naoLidas };
-    }).sort((a,b)=>new Date(b.ultima.criado_em)-new Date(a.ultima.criado_em));
-    // Conversa aberta pelo card/ficha mas ainda sem mensagens: aparece no topo
-    if (sel && !porNumero[sel]) out = [{ num: sel, nome: nomeDe(sel), ultima: null, naoLidas: 0 }, ...out];
-    const q = semAc(busca.trim());
-    return q ? out.filter(c => semAc(c.nome).includes(q) || c.num.includes(q.replace(/\D/g,'')||'§')) : out;
+      const naoLidas = msgs.filter(m => m.direcao === 'entrada' && (!visto || new Date(m.criado_em) > visto)).length;
+      const equipe = statusPorChave && statusPorChave[numKey(num)] === 'humano';
+      return { num, nome: nomeDe(num), ultima, naoLidas, equipe };
+    }).sort((a, b) => new Date(b.ultima.criado_em) - new Date(a.ultima.criado_em));
+    if (sel && !porNumero[sel]) out = [{ num: sel, nome: nomeDe(sel), ultima: null, naoLidas: 0, equipe: statusPorChave && statusPorChave[numKey(sel)] === 'humano' }, ...out];
+    return out;
     // eslint-disable-next-line
-  }, [porNumero, nomePorChave, vistoPorNumero, busca, sel]);
-  // Na busca, pacientes que ainda não têm conversa (para iniciar com um modelo)
+  }, [porNumero, nomePorChave, vistoPorNumero, sel, statusPorChave]);
+  const contagem = useMemo(() => ({ todas: todas.length, naolidas: todas.filter(c => c.naoLidas > 0).length, equipe: todas.filter(c => c.equipe).length, bot: todas.filter(c => !c.equipe).length }), [todas]);
+  const lista = useMemo(() => {
+    const q = semAc(busca.trim());
+    return todas.filter(c => {
+      if (filtro === 'naolidas' && !(c.naoLidas > 0) && c.num !== sel) return false;
+      if (filtro === 'equipe' && !c.equipe) return false;
+      if (filtro === 'bot' && c.equipe) return false;
+      return !q || semAc(c.nome).includes(q) || c.num.includes(q.replace(/\D/g, '') || '§');
+    });
+  }, [todas, busca, filtro, sel]);
+  // Na busca, pacientes e leads que ainda não têm conversa (para iniciar com um modelo)
   const pacientesSemConversa = useMemo(() => {
     const q = semAc(busca.trim());
     if (q.length < 2) return [];
     const comConversa = new Set(Object.keys(porNumero).map(numKey));
     const vistos = new Set();
-    const candidatos = [...pacientes, ...atend.map(x => ({ id: 'a'+x.id, nome: x.nome_paciente, numero_whatsapp: x.numero_whatsapp }))];
+    const candidatos = [...pacientes, ...atend.map(x => ({ id: 'a' + x.id, nome: x.nome_paciente, numero_whatsapp: x.numero_whatsapp }))];
     return candidatos.filter(p => {
       const k = numKey(p.numero_whatsapp);
       if (!k || comConversa.has(k) || vistos.has(k)) return false;
-      const ok = semAc(p.nome).includes(q) || (p.numero_whatsapp||'').includes(q.replace(/\D/g,'')||'§');
+      const ok = semAc(p.nome).includes(q) || (p.numero_whatsapp || '').includes(q.replace(/\D/g, '') || '§');
       if (ok) vistos.add(k);
       return ok;
     }).slice(0, 6);
   }, [busca, pacientes, atend, porNumero]);
 
-  // Veio de outra tela (card, ficha, aviso): abre a conversa daquele telefone
+  // Abrir conversa vinda de outra tela (card, ficha, aviso) ou voltar para a lista
   useEffect(() => {
     if (!alvo) return;
     if (alvo.limpar) { setSel(null); return; }
@@ -1763,129 +1997,301 @@ function Conversas({ mensagens, conversas, pacientes, atend, templates, alvo, st
     const k = numKey(alvo.numero);
     const existente = Object.keys(porNumero).find(n => numKey(n) === k);
     setSel(existente || (alvo.numero || '').replace(/\D/g, ''));
-    setBusca('');
+    setBusca(''); setFiltro('todas');
     // eslint-disable-next-line
   }, [alvo && alvo.t]);
   useEffect(() => { onSelChange && onSelChange(sel); }, [sel]); // eslint-disable-line
   useEffect(() => () => { onSelChange && onSelChange(null); }, []); // eslint-disable-line
-  // No celular, abrir uma conversa cria um passo no histórico: o gesto/botão de voltar do aparelho volta para a lista
+
+  // Celular: abrir conversa cria um passo no histórico (o voltar do aparelho volta para a lista)
   const ehCelular = () => window.matchMedia('(max-width: 860px)').matches;
   const comHistorico = useRef(false);
   useEffect(() => {
-    if (sel && ehCelular() && !comHistorico.current) {
-      try { history.pushState({ convAberta: true }, ''); comHistorico.current = true; } catch(_) {}
-    }
+    if (sel && ehCelular() && !comHistorico.current) { try { history.pushState({ convAberta: true }, ''); comHistorico.current = true; } catch (_) {} }
     if (!sel) comHistorico.current = false;
   }, [sel]);
   useEffect(() => {
-    const aoVoltar = () => { if (comHistorico.current) { comHistorico.current = false; setSel(null); } };
+    const aoVoltar = () => { if (imagem) { setImagem(null); return; } if (comHistorico.current) { comHistorico.current = false; setSel(null); } };
     window.addEventListener('popstate', aoVoltar);
     return () => window.removeEventListener('popstate', aoVoltar);
-  }, []);
-  function voltarLista() {
-    if (comHistorico.current) { try { history.back(); return; } catch(_) {} }
-    setSel(null);
-  }
+  }, [imagem]);
+  function voltarLista() { if (comHistorico.current) { try { history.back(); return; } catch (_) {} } setSel(null); }
+
+  // Troca de conversa: guarda o rascunho da anterior, carrega o da nova, lembra até onde já tinha lido
+  const selAnterior = useRef(null);
+  useEffect(() => {
+    if (selAnterior.current) rascunhos.current[selAnterior.current] = txt;
+    selAnterior.current = sel;
+    setTxt(sel ? (rascunhos.current[sel] || '') : '');
+    vistoAoAbrir.current = sel ? (vistoPorNumero[sel] || null) : null;
+    setAnexo(null); setRrAberto(false); setNovasAbaixo(0);
+    qtdAnterior.current = 0;
+    // eslint-disable-next-line
+  }, [sel]);
 
   const conversa = sel ? (porNumero[sel] || []) : [];
-  const ultEntrada = sel ? [...conversa].reverse().find(m => m.direcao==='entrada') : null;
-  const janelaAberta = ultEntrada ? (Date.now() - new Date(ultEntrada.criado_em).getTime() < 24*3600*1000) : false;
-  const horasRestantes = ultEntrada ? Math.max(0, 24 - Math.floor((Date.now() - new Date(ultEntrada.criado_em).getTime())/3600000)) : 0;
-  // Só modelos que a secretária consegue mandar à mão: sem variáveis além de {{nome}} (lembrete/confirmação são automáticos)
-  const modelosAprovados = templates.filter(t => t.status==='aprovado' && !/\{\{\s*(?!nome\s*\}\})[^}]*\}\}/i.test(t.conteudo || ''));
+  const ultEntrada = sel ? [...conversa].reverse().find(m => m.direcao === 'entrada') : null;
+  const janelaAberta = ultEntrada ? (Date.now() - new Date(ultEntrada.criado_em).getTime() < 24 * 3600 * 1000) : false;
+  const horasRestantes = ultEntrada ? Math.max(0, 24 - Math.floor((Date.now() - new Date(ultEntrada.criado_em).getTime()) / 3600000)) : 0;
+  const modelosManuais = templates.filter(t => t.status === 'aprovado' && !/\{\{\s*(?!nome\s*\}\})[^}]*\}\}/i.test(t.conteudo || ''));
   const chaveSel = sel ? numKey(sel) : '';
   const botParado = statusPorChave && statusPorChave[chaveSel] === 'humano';
+  const nomeSel = sel ? (nomePorChave[chaveSel] || '') : '';
+  const primeiroNome = (nomeSel.trim().split(/\s+/)[0]) || '';
   const atendSel = useMemo(() => {
     if (!chaveSel) return null;
-    const doNum = atend.filter(a => numKey(a.numero_whatsapp) === chaveSel).sort((a,b)=>new Date(b.criado_em)-new Date(a.criado_em));
+    const doNum = atend.filter(a => numKey(a.numero_whatsapp) === chaveSel).sort((a, b) => new Date(b.criado_em) - new Date(a.criado_em));
     return doNum.find(a => a.status_pipeline !== 'finalizado') || doNum[0] || null;
   }, [atend, chaveSel]);
+  const consultasSel = useMemo(() => {
+    if (!chaveSel) return { prox: [], ult: null };
+    const agora = Date.now();
+    const doNum = (agend || []).filter(a => numKey(a.numero_whatsapp) === chaveSel && a.status !== 'cancelado').sort((a, b) => new Date(a.inicio) - new Date(b.inicio));
+    return { prox: doNum.filter(a => new Date(a.inicio).getTime() >= agora - 3600000).slice(0, 3), ult: doNum.filter(a => new Date(a.inicio).getTime() < agora - 3600000).pop() || null };
+  }, [agend, chaveSel]);
 
-  useEffect(() => { if (fimRef.current) fimRef.current.scrollIntoView(); }, [sel, conversa.length]);
+  // Itens da conversa com separadores de dia e marcador de "mensagens novas"
+  const itensConversa = useMemo(() => {
+    const out = []; let diaAnt = ''; let marcou = false;
+    const visto = vistoAoAbrir.current ? new Date(vistoAoAbrir.current) : null;
+    conversa.forEach(m => {
+      const dia = new Date(m.criado_em).toDateString();
+      if (dia !== diaAnt) { out.push({ sep: diaRotulo(m.criado_em), key: 'd' + dia }); diaAnt = dia; }
+      if (!marcou && visto && m.direcao === 'entrada' && new Date(m.criado_em) > visto) { out.push({ novas: true, key: 'novas' }); marcou = true; }
+      out.push({ m, key: m.id });
+    });
+    return out;
+    // eslint-disable-next-line
+  }, [conversa, sel]);
+
+  // Rolagem: abre no fim; mensagem nova desce sozinha só se você já estava no fim
+  function irParaFim(suave) { const el = bodyRef.current; if (el) el.scrollTo({ top: el.scrollHeight, behavior: suave ? 'smooth' : 'auto' }); setNovasAbaixo(0); }
+  function aoRolar() { const el = bodyRef.current; if (!el) return; const p = el.scrollHeight - el.scrollTop - el.clientHeight < 120; setPerto(p); if (p) setNovasAbaixo(0); }
+  useLayoutEffect(() => {
+    const n = conversa.length;
+    if (!sel) return;
+    if (qtdAnterior.current === 0) { requestAnimationFrame(() => irParaFim(false)); }
+    else if (n > qtdAnterior.current) {
+      const ultima = conversa[n - 1];
+      if (perto || (ultima && ultima.direcao === 'saida')) requestAnimationFrame(() => irParaFim(true));
+      else setNovasAbaixo(c => c + (n - qtdAnterior.current));
+    }
+    qtdAnterior.current = n;
+    // eslint-disable-next-line
+  }, [sel, conversa.length]);
+
   useEffect(() => { if (sel && conversa.length) onVista(sel, nomePorChave[chaveSel]); /* eslint-disable-next-line */ }, [sel, conversa.length]);
-  useEffect(() => { if (sel && janelaAberta && inputRef.current && window.matchMedia('(min-width: 861px)').matches) inputRef.current.focus(); }, [sel]); // eslint-disable-line
+  useEffect(() => { if (sel && janelaAberta && inputRef.current && !ehCelular()) inputRef.current.focus(); }, [sel]); // eslint-disable-line
+  // Caixa de texto cresce com o conteúdo
+  useLayoutEffect(() => { const el = inputRef.current; if (el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 160) + 'px'; } }, [txt, sel]);
 
-  function enviar() { const t = txt.trim(); if (!t || !sel) return; onEnviar({ numero: sel, texto: t, tipo:'texto' }); setTxt(''); }
-  function enviarModelo(tp) {
-    const primeiro = (nomePorChave[chaveSel] || '').trim().split(/\s+/)[0] || '';
-    const texto = tp.conteudo.replace(/\{\{\s*nome\s*\}\}/gi, primeiro);
-    const temNome = /\{\{\s*nome\s*\}\}/i.test(tp.conteudo);
-    onEnviar({ numero: sel, texto, tipo:'template', template: tp.nome, variaveis: temNome ? { nome: primeiro } : null });
+  function preencher(texto) { return texto.replace(/\{nome\}/g, primeiroNome || '').replace(/\{atendente\}/g, primeiroUltimo(user && user.nome || '')).replace(/\s+([,!.?])/g, '$1').replace(/,\s*,/g, ','); }
+  function usarResposta(texto) {
+    const t = preencher(texto);
+    setTxt(atual => atual.startsWith('/') ? t : (atual ? atual.replace(/\s*$/, ' ') + t : t));
+    setRrAberto(false);
+    requestAnimationFrame(() => { const el = inputRef.current; if (el) { el.focus(); el.selectionStart = el.selectionEnd = el.value.length; } });
   }
+  function aoDigitar(v) { setTxt(v); if (v.startsWith('/') && !v.includes('\n')) setRrAberto(true); else if (rrAberto && txt.startsWith('/')) setRrAberto(false); }
+  function enviar() {
+    const t = txt.trim();
+    if (!t || !sel) return;
+    onEnviar({ numero: sel, texto: t, tipo: 'texto' });
+    setTxt(''); rascunhos.current[sel] = '';
+  }
+  function enviarModelo(tp) {
+    const texto = tp.conteudo.replace(/\{\{\s*nome\s*\}\}/gi, primeiroNome);
+    const temNome = /\{\{\s*nome\s*\}\}/i.test(tp.conteudo);
+    onEnviar({ numero: sel, texto, tipo: 'template', template: tp.nome, variaveis: temNome ? { nome: primeiroNome } : null });
+  }
+
+  // Anexo: escolher, colar (Ctrl+V) ou arrastar. Sempre abre a confirmação antes de enviar.
+  function prepararAnexo(file) {
+    if (!file) return;
+    if (!janelaAberta) { showToast('Fora da janela de 24h só dá para enviar modelo aprovado'); return; }
+    const c = classificarArquivo(file);
+    setAnexo({ file, url: (c.tipo === 'imagem' || c.tipo === 'video' || file.type.startsWith('image/')) ? URL.createObjectURL(file) : null, tipo: c.tipo, legenda: '', erro: c.grandeDemais ? 'Arquivo muito grande. O limite do WhatsApp para este tipo é ' + c.limiteMB + ' MB.' : null });
+  }
+  function fecharAnexo() { if (anexo && anexo.url) URL.revokeObjectURL(anexo.url); setAnexo(null); }
+  function confirmarAnexo() {
+    if (!anexo || anexo.erro) return;
+    onEnviarMidia(sel, anexo.file, anexo.tipo === 'audio' ? '' : anexo.legenda.trim());
+    if (anexo.legenda.trim() && anexo.legenda.trim() === txt.trim()) { setTxt(''); rascunhos.current[sel] = ''; }
+    fecharAnexo();
+  }
+  useEffect(() => {
+    if (!anexo) return;
+    const tecla = (e) => { if (e.key === 'Escape') fecharAnexo(); };
+    window.addEventListener('keydown', tecla);
+    return () => window.removeEventListener('keydown', tecla);
+  }); // eslint-disable-line
+  function aoColar(e) { const f = e.clipboardData && e.clipboardData.files && e.clipboardData.files[0]; if (f) { e.preventDefault(); prepararAnexo(f); } }
+  function aoSoltar(e) { e.preventDefault(); setArrastando(false); const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) prepararAnexo(f); }
+
+  function copiarTel() { try { navigator.clipboard.writeText(fmtTel(sel)); showToast('Telefone copiado'); } catch (_) {} }
+  const FILTROS = [['todas', 'Todas'], ['naolidas', 'Não lidas'], ['equipe', 'Equipe'], ['bot', 'Bot']];
+
+  const Painel = () => (
+    <aside className="conv-painel">
+      <div className="cp-top">
+        <button className="cp-fechar" onClick={() => setPainel(false)} aria-label="Fechar">{Ic.x}</button>
+        <div className="conv-av lg">{iniciais(nomeDe(sel))}</div>
+        <div className="cp-nome">{nomeDe(sel)}</div>
+        <button className="cp-tel" onClick={copiarTel} title="Copiar telefone">{fmtTel(sel)} <span>copiar</span></button>
+      </div>
+      <div className="cp-sec">
+        <div className="cp-tit">Atendimento</div>
+        <button className={'cp-bot ' + (botParado ? 'off' : 'on')} onClick={() => onAlternarBot(sel, !botParado)}>
+          {Ic.bot}<div><b>{botParado ? 'Equipe atendendo' : 'Bot ativo'}</b><span>{botParado ? 'O bot não responde. Toque para devolver ao bot.' : 'O bot responde sozinho. Ao responder, a equipe assume.'}</span></div>
+        </button>
+      </div>
+      {atendSel ? (
+        <div className="cp-sec">
+          <div className="cp-tit">Triagem {atendSel.status_pipeline && <span className="cp-pill">{ROT_FASE[atendSel.status_pipeline] || atendSel.status_pipeline}</span>}</div>
+          {atendSel.medico_id && medById[atendSel.medico_id] && <div className="cp-linha"><span>Médico</span><b>{medById[atendSel.medico_id].nome}</b></div>}
+          {atendSel.assunto && <div className="cp-linha"><span>Assunto</span><b className={atendSel.assunto === 'urgencia' ? 'urg' : ''}>{ROT_ASSUNTO[atendSel.assunto] || atendSel.assunto}</b></div>}
+          {atendSel.convenio && <div className="cp-linha"><span>Atendimento</span><b>{atendSel.convenio === 'convenio' ? 'Convênio' : atendSel.convenio === 'particular' ? 'Particular' : atendSel.convenio}</b></div>}
+          {atendSel.tipo_paciente && <div className="cp-linha"><span>Paciente</span><b>{{ novo: 'Primeira vez', retorno: 'Já é paciente', pos_operatorio: 'Pós-operatório' }[atendSel.tipo_paciente] || atendSel.tipo_paciente}</b></div>}
+          {atendSel.resumo_triagem && <div className="cp-resumo">{atendSel.resumo_triagem}</div>}
+          <button className="cp-btn" onClick={() => onAbrirAtend(atendSel)}>{Ic.pipe}Abrir ficha completa</button>
+        </div>
+      ) : (
+        <div className="cp-sec"><div className="cp-tit">Triagem</div><div className="cp-vazio">Ainda sem triagem registrada.</div></div>
+      )}
+      <div className="cp-sec">
+        <div className="cp-tit">Consultas</div>
+        {consultasSel.prox.length === 0 && !consultasSel.ult && <div className="cp-vazio">Nenhuma consulta marcada.</div>}
+        {consultasSel.prox.map(a => (
+          <div className="cp-consulta" key={a.id}>
+            <b>{new Date(a.inicio).toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit' })} · {fmtHora(a.inicio)}</b>
+            <span>{(medById[a.medico_id] && medById[a.medico_id].nome) || 'Médico'}{a.status === 'confirmado' ? ' · confirmada' : ''}</span>
+          </div>
+        ))}
+        {consultasSel.ult && <div className="cp-ult">Última: {new Date(consultasSel.ult.inicio).toLocaleDateString('pt-BR')}</div>}
+        <button className="cp-btn" onClick={() => onAgendar(atendSel || { nome_paciente: nomeSel, numero_whatsapp: sel })}>{Ic.cal}Agendar consulta</button>
+      </div>
+    </aside>
+  );
 
   return (
     <>
       <div className="topbar"><h2 className="serif">Conversas</h2><p className="crumb">WhatsApp da clínica{!waConfigurado && ' · envio ainda não configurado'}</p></div>
-      <div className={'content conversas-wrap'+(sel?' has-sel':'')}>
+      <div className={'content conversas-wrap' + (sel ? ' has-sel' : '') + (sel && painel ? ' com-painel' : '')}>
         <div className="conv-list">
-          <input className="pipe-search" style={{width:'100%',marginBottom:10}} value={busca} onChange={e=>setBusca(e.target.value)} placeholder="Buscar conversa ou paciente" />
-          {lista.length===0 && pacientesSemConversa.length===0 ? <div className="dempty">{busca?'Nada encontrado.':'Nenhuma conversa ainda.'}</div> : lista.map(c => (
-            <button key={c.num} className={'conv-item'+(sel===c.num?' on':'')} onClick={()=>setSel(c.num)}>
-              <div className="conv-av">{iniciais(c.nome)}</div>
-              <div className="conv-meta">
-                <div className="conv-top"><span className="conv-nome">{c.nome}</span><span className="conv-hora">{c.ultima ? quando(c.ultima.criado_em) : ''}</span></div>
-                <div className="conv-prev">{c.ultima ? <>{c.ultima.direcao==='saida'?'Você: ':''}{previaMsg(c.ultima)}</> : 'Nova conversa'}</div>
-              </div>
-              {c.naoLidas>0 && <span className="conv-badge">{c.naoLidas}</span>}
-            </button>
-          ))}
-          {pacientesSemConversa.length>0 && (
-            <>
-              <div className="conv-sec">Iniciar conversa</div>
-              {pacientesSemConversa.map(p => (
-                <button key={p.id} className="conv-item" onClick={()=>{ setSel((p.numero_whatsapp||'').replace(/\D/g,'')); setBusca(''); }}>
-                  <div className="conv-av">{iniciais(p.nome)}</div>
-                  <div className="conv-meta"><div className="conv-top"><span className="conv-nome">{p.nome}</span></div><div className="conv-prev">{fmtTel(p.numero_whatsapp)}</div></div>
-                </button>
-              ))}
-            </>
-          )}
+          <div className="conv-list-top">
+            <input className="pipe-search" style={{ width: '100%' }} value={busca} onChange={e => setBusca(e.target.value)} placeholder="Buscar conversa ou paciente" />
+            <div className="conv-filtros">
+              {FILTROS.map(([k, r]) => <button key={k} className={'conv-filtro' + (filtro === k ? ' on' : '')} onClick={() => setFiltro(k)}>{r}{contagem[k] > 0 && k !== 'todas' ? <span>{contagem[k]}</span> : null}</button>)}
+            </div>
+          </div>
+          <div className="conv-list-itens">
+            {lista.length === 0 && pacientesSemConversa.length === 0 ? <div className="dempty">{busca ? 'Nada encontrado.' : filtro === 'naolidas' ? 'Nenhuma conversa sem ler.' : filtro === 'equipe' ? 'Nenhuma conversa com a equipe agora.' : 'Nenhuma conversa ainda.'}</div> : lista.map(c => (
+              <button key={c.num} className={'conv-item' + (sel === c.num ? ' on' : '') + (c.naoLidas > 0 ? ' nova' : '')} onClick={() => setSel(c.num)}>
+                <div className="conv-av">{iniciais(c.nome)}{c.equipe && <span className="conv-av-eq" title="Equipe atendendo"></span>}</div>
+                <div className="conv-meta">
+                  <div className="conv-top"><span className="conv-nome">{c.nome}</span><span className="conv-hora">{c.ultima ? quando(c.ultima.criado_em) : ''}</span></div>
+                  <div className="conv-prev">{c.ultima ? <>{c.ultima.direcao === 'saida' ? <span className={'conv-tick' + (c.ultima.status === 'lida' ? ' lida' : '')}>{c.ultima.autor === 'bot' ? 'Bot: ' : (c.ultima.status === 'falhou' ? '! ' : (c.ultima.status === 'entregue' || c.ultima.status === 'lida' ? '✓✓ ' : '✓ '))}</span> : null}{previaMsg(c.ultima)}</> : 'Nova conversa'}</div>
+                </div>
+                {c.naoLidas > 0 && <span className="conv-badge">{c.naoLidas}</span>}
+              </button>
+            ))}
+            {pacientesSemConversa.length > 0 && (
+              <>
+                <div className="conv-sec">Iniciar conversa</div>
+                {pacientesSemConversa.map(p => (
+                  <button key={p.id} className="conv-item" onClick={() => { setSel((p.numero_whatsapp || '').replace(/\D/g, '')); setBusca(''); }}>
+                    <div className="conv-av">{iniciais(p.nome)}</div>
+                    <div className="conv-meta"><div className="conv-top"><span className="conv-nome">{p.nome}</span></div><div className="conv-prev">{fmtTel(p.numero_whatsapp)}</div></div>
+                  </button>
+                ))}
+              </>
+            )}
+          </div>
         </div>
-        <div className="conv-thread">
-          {!sel ? <div className="conv-empty">{Ic.conv}<p>Selecione uma conversa para começar</p></div> : (
+
+        <div className="conv-thread" onDragOver={e => { if (sel && e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) { e.preventDefault(); setArrastando(true); } }} onDragLeave={e => { if (e.currentTarget === e.target) setArrastando(false); }} onDrop={aoSoltar}>
+          {!sel ? (
+            <div className="conv-empty">
+              {Ic.conv}
+              <p><b>Escolha uma conversa</b></p>
+              <p className="conv-empty-sub">Dicas: digite <b>/</b> para usar uma resposta rápida, cole (Ctrl+V) ou arraste uma foto para anexar.</p>
+            </div>
+          ) : (
             <>
               <div className="thread-head">
                 <button className="thread-back" onClick={voltarLista} aria-label="Voltar para a lista de conversas">←<span>Conversas</span></button>
-                <div className="conv-av sm">{iniciais(nomeDe(sel))}</div>
-                <div style={{flex:1,minWidth:0}}>
-                  <div className="thread-nome">{nomeDe(sel)}</div>
-                  <div className="thread-num">{fmtTel(sel)}</div>
-                </div>
+                <button className="thread-quem" onClick={() => setPainel(p => !p)} title="Dados do paciente">
+                  <div className="conv-av sm">{iniciais(nomeDe(sel))}</div>
+                  <div style={{ minWidth: 0 }}>
+                    <div className="thread-nome">{nomeDe(sel)}</div>
+                    <div className="thread-num">{fmtTel(sel)}{atendSel && atendSel.assunto === 'urgencia' ? <span className="thread-urg"> · urgência</span> : null}</div>
+                  </div>
+                </button>
                 <div className="thread-acoes">
-                  <button className={'th-btn '+(botParado?'bot-off':'bot-on')} onClick={()=>onAlternarBot(sel, !botParado)} title={botParado?'Devolver a conversa para o bot':'Pausar o bot e assumir a conversa'}>{Ic.bot}<span>{botParado?'Equipe atendendo':'Bot ativo'}</span></button>
-                  {atendSel
-                    ? <button className="th-btn" onClick={()=>onAbrirAtend(atendSel)} title="Ver ficha do atendimento">{Ic.pipe}<span>Ficha</span></button>
-                    : <button className="th-btn" onClick={()=>onAgendar({ nome_paciente: nomePorChave[chaveSel] || '', numero_whatsapp: sel })} title="Agendar consulta">{Ic.cal}<span>Agendar</span></button>}
+                  <button className={'th-btn ' + (botParado ? 'bot-off' : 'bot-on')} onClick={() => onAlternarBot(sel, !botParado)} title={botParado ? 'Devolver a conversa para o bot' : 'Pausar o bot e assumir a conversa'}>{Ic.bot}<span>{botParado ? 'Equipe' : 'Bot ativo'}</span></button>
+                  <button className={'th-btn' + (painel ? ' on' : '')} onClick={() => setPainel(p => !p)} title="Dados do paciente">{Ic.users}<span>Paciente</span></button>
                 </div>
               </div>
               <div className="thread-sub">
-                <span className={'janela '+(janelaAberta?'ok':'off')}>{janelaAberta ? 'Pode responder livremente por mais '+horasRestantes+'h' : 'Fora da janela de 24h: só modelo aprovado'}</span>
-                {botParado && <span className="janela off" style={{background:'transparent'}}>O bot não responde enquanto a equipe estiver atendendo</span>}
+                <span className={'janela ' + (janelaAberta ? 'ok' : 'off')}>{janelaAberta ? 'Resposta livre por mais ' + horasRestantes + 'h' : (ultEntrada ? 'Mais de 24h sem resposta do paciente: só modelo aprovado' : 'Paciente ainda não escreveu: só modelo aprovado')}</span>
               </div>
-              <div className="thread-body">
-                {conversa.length===0 && <div className="conv-empty" style={{minHeight:160}}><p>Ainda não há mensagens com este número.</p></div>}
-                {conversa.map(m => <Bolha key={m.id} m={m} onReenviar={onReenviar} />)}
-                <div ref={fimRef}></div>
+              <div className="thread-body" ref={bodyRef} onScroll={aoRolar}>
+                {conversa.length === 0 && <div className="conv-empty" style={{ minHeight: 160 }}><p>Ainda não há mensagens com este número.</p></div>}
+                {itensConversa.map(it => it.sep ? <div key={it.key} className="dia-sep"><span>{it.sep}</span></div>
+                  : it.novas ? <div key={it.key} className="novas-sep"><span>Mensagens novas</span></div>
+                  : <Bolha key={it.key} m={it.m} onReenviar={onReenviar} onAbrirImagem={setImagem} />)}
               </div>
+              {novasAbaixo > 0 && <button className="ir-fim" onClick={() => irParaFim(true)}>↓ {novasAbaixo} nova{novasAbaixo > 1 ? 's' : ''}</button>}
+              {!novasAbaixo && !perto && <button className="ir-fim discreto" onClick={() => irParaFim(true)} aria-label="Ir para o fim">↓</button>}
               {janelaAberta ? (
                 <div className="thread-input">
-                  <input ref={fileRef} type="file" accept="image/*,application/pdf,audio/*,video/*,.doc,.docx" style={{display:'none'}} onChange={e=>{ const f=e.target.files[0]; if(f) onEnviarMidia(sel, f); e.target.value=''; }} />
-                  <button className="thread-attach" title="Anexar arquivo" onClick={()=>fileRef.current && fileRef.current.click()}>{Ic.clip}</button>
-                  <input ref={inputRef} value={txt} onChange={e=>setTxt(e.target.value)} onKeyDown={e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); enviar(); } }} placeholder="Escreva uma mensagem..." />
-                  <button className="thread-send" onClick={enviar} disabled={!txt.trim()}>{Ic.send}</button>
+                  {rrAberto && <RespostasRapidas itens={rr} carregou={rrOk} filtro={txt.startsWith('/') ? txt.slice(1) : ''} onUsar={usarResposta} onSalvar={salvarRr} onExcluir={excluirRr} onFechar={() => { setRrAberto(false); if (txt.startsWith('/')) setTxt(''); }} />}
+                  <input ref={fileRef} type="file" accept="image/*,application/pdf,audio/*,video/*,.doc,.docx,.xls,.xlsx" style={{ display: 'none' }} onChange={e => { const f = e.target.files[0]; e.target.value = ''; prepararAnexo(f); }} />
+                  <button className="thread-attach" title="Anexar arquivo" onClick={() => fileRef.current && fileRef.current.click()}>{Ic.clip}</button>
+                  <button className={'thread-attach' + (rrAberto ? ' on' : '')} title="Respostas rápidas (ou digite /)" onClick={() => setRrAberto(a => !a)}>⚡</button>
+                  <textarea ref={inputRef} rows={1} value={txt} onChange={e => aoDigitar(e.target.value)} onPaste={aoColar}
+                    onKeyDown={e => { if (rrAberto) return; if (e.key === 'Enter' && !e.shiftKey && !ehCelular()) { e.preventDefault(); enviar(); } }}
+                    placeholder={ehCelular() ? 'Mensagem' : 'Mensagem  ·  digite / para respostas rápidas'} />
+                  <button className="thread-send" onClick={enviar} disabled={!txt.trim()} aria-label="Enviar">{Ic.send}</button>
                 </div>
               ) : (
                 <div className="thread-fechada">
-                  <div style={{fontSize:13,color:'var(--ink-soft)',marginBottom:8}}>{ultEntrada?'Passaram 24h desde a última mensagem do paciente. Pela regra da Meta, só dá para enviar um modelo aprovado. Quando ele responder, a conversa libera de novo.':'O paciente ainda não mandou mensagem para este número. Para iniciar, envie um modelo aprovado.'}</div>
-                  {modelosAprovados.length>0
-                    ? <select className="pipe-search" style={{width:'100%'}} defaultValue="" onChange={e=>{ const tp=modelosAprovados.find(t=>String(t.id)===e.target.value); if(tp) enviarModelo(tp); e.target.value=''; }}><option value="">Enviar um modelo...</option>{modelosAprovados.map(t=><option key={t.id} value={t.id}>{t.nome}</option>)}</select>
-                    : <div style={{fontSize:12.5,color:'var(--ink-faint)'}}>Nenhum modelo aprovado ainda. Cadastre em Configurações → Modelos de mensagem.</div>}
+                  <div className="tf-txt">{ultEntrada ? 'Já passaram 24h desde a última mensagem do paciente. Pela regra da Meta, só dá para chamar com um modelo aprovado. Quando ele responder, a conversa libera.' : 'Para iniciar a conversa, envie um modelo aprovado.'}</div>
+                  {modelosManuais.length > 0 ? modelosManuais.map(t => (
+                    <div className="tf-modelo" key={t.id}>
+                      <div className="tf-modelo-txt">{t.conteudo.replace(/\{\{\s*nome\s*\}\}/gi, primeiroNome || 'paciente')}</div>
+                      <button className="tf-enviar" onClick={() => enviarModelo(t)}>Enviar</button>
+                    </div>
+                  )) : <div className="tf-txt" style={{ marginTop: 6 }}>Nenhum modelo aprovado ainda. Eles aparecem aqui quando a Meta aprovar (veja em Configurações → Modelos de mensagem).</div>}
                 </div>
               )}
+              {arrastando && <div className="drop-ovl"><div>Solte o arquivo para anexar</div></div>}
             </>
           )}
         </div>
+        {sel && painel && Painel()}
       </div>
+
+      {anexo && (
+        <div className="anexo-ovl" onClick={fecharAnexo}>
+          <div className="anexo-box" onClick={e => e.stopPropagation()}>
+            <div className="anexo-head"><b>Enviar para {nomeDe(sel)}</b><button className="rr-x" onClick={fecharAnexo}>{Ic.x}</button></div>
+            <div className="anexo-prev">
+              {anexo.url && anexo.tipo !== 'video' && <img src={anexo.url} alt="" />}
+              {anexo.url && anexo.tipo === 'video' && <video src={anexo.url} controls />}
+              {!anexo.url && <div className="anexo-arq">{Ic.doc}<div><b>{anexo.file.name}</b><span>{tamanhoArq(anexo.file.size)}</span></div></div>}
+            </div>
+            {anexo.url && <div className="anexo-info">{anexo.file.name} · {tamanhoArq(anexo.file.size)}{anexo.tipo === 'documento' ? ' · vai como documento' : ''}</div>}
+            {anexo.erro && <div className="bot-alerta">{anexo.erro}</div>}
+            {anexo.tipo !== 'audio' && !anexo.erro && <input className="anexo-leg" autoFocus value={anexo.legenda} onChange={e => setAnexo({ ...anexo, legenda: e.target.value })} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); confirmarAnexo(); } }} placeholder="Escreva uma legenda (opcional)" />}
+            <div className="anexo-acoes">
+              <button className="btn-ghost" onClick={fecharAnexo}>Cancelar</button>
+              <button className="btn-primary" disabled={!!anexo.erro} onClick={confirmarAnexo}>{Ic.send}Enviar</button>
+            </div>
+          </div>
+        </div>
+      )}
+      {imagem && <div className="foto-ovl" onClick={() => setImagem(null)}><img src={imagem} alt="" onClick={e => e.stopPropagation()} /><div className="foto-acoes"><a href={imagem} target="_blank" rel="noreferrer" onClick={e => e.stopPropagation()}>Abrir original</a><button onClick={() => setImagem(null)}>Fechar</button></div></div>}
     </>
   );
 }
